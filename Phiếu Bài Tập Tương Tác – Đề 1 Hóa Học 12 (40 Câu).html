@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHIẾU BÀI TẬP TƯƠNG TÁC – ĐỀ SỐ 01 HÓA HỌC 12 (40 CÂU)</title>
+<style>
+:root{
+  --bg:#F7FAFC;--card:#FFFFFF;--text:#1E293B;--muted:#64748B;--bd:#E2E8F0;
+  --t1:#0D9488;--t1-bg:#CCFBF1;--t1-soft:#F0FDFA;
+  --t2:#2563EB;--t2-bg:#DBEAFE;--t2-soft:#EFF6FF;
+  --t3:#EA580C;--t3-bg:#FFEDD5;--t3-soft:#FFF7ED;
+  --ok:#10B981;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--ok-txt:#065F46;
+  --err:#EF4444;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--err-txt:#991B1B;
+  --exp-bg:#FFFBEB;--exp-bd:#F59E0B;--exp-txt:#B45309;
+  --ind:#4F46E5;--ind-bg:#EEF2FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:88px}
+sub,sup{font-size:.74em;line-height:0}
+.container{width:100%;max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#F0FDFA 0%,#EFF6FF 55%,#FFF7ED 100%);color:#0F172A;border-bottom:1px solid #E2E8F0;padding:18px 0}
+.hero-badge{display:inline-block;background:#E2E8F0;color:#334155;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:6px}
+.hero h1{font-size:clamp(18px,2.8vw,24px);font-weight:800;line-height:1.3}
+.hero p{font-size:13.5px;color:#475569;margin-top:4px}
+
+/* STICKY BAR */
+.sticky-bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);box-shadow:0 3px 12px rgba(15,23,42,.06);padding:10px 0}
+.bar-stack{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bar-brand{font-size:14px;font-weight:800;color:#0F172A;display:flex;align-items:center;gap:6px}
+.stu-inputs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px;justify-content:flex-end}
+.inp{padding:6px 11px;border:1.5px solid var(--bd);border-radius:10px;font-size:13.5px;background:#F8FAFC;color:var(--text);outline:none;font-family:inherit}
+.inp:focus{border-color:var(--t2);background:#fff}
+.inp-name{flex:2 1 160px;max-width:240px}
+.inp-cls{flex:1 1 84px;max-width:115px}
+
+/* TIMER */
+.timer-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#F8FAFC;border:1.5px solid var(--bd);border-radius:12px;padding:5px 9px}
+.timer-display{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;font-weight:800;color:#0F172A;min-width:54px;text-align:center;padding:2px 6px;border-radius:8px;background:#fff;border:1px solid var(--bd)}
+.timer-wrap.warn{background:#FFF7ED;border-color:#FB923C;animation:pulseWarn 1.2s infinite}
+.timer-wrap.warn .timer-display{color:#DC2626;border-color:#FCA5A5;background:#FEF2F2}
+@keyframes pulseWarn{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.28)}50%{box-shadow:0 0 0 5px rgba(239,68,68,.08)}}
+.t-btn{padding:4px 8px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.t-btn.active{background:#0F172A;color:#fff;border-color:#0F172A}
+.t-presets{display:none;align-items:center;gap:4px;flex-wrap:wrap}
+.t-presets.show{display:inline-flex}
+.t-custom{width:50px;padding:3px 6px;border-radius:7px;border:1px solid #CBD5E1;font-size:12px;font-family:inherit;text-align:center}
+
+/* STATS & ACTIONS */
+.stats-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;font-size:12.5px;font-weight:700;border:1.5px solid transparent}
+.pill-done{background:#F1F5F9;color:#334155;border-color:#CBD5E1}
+.pill-ok{background:var(--ok-bg);color:var(--ok-txt);border-color:var(--ok-bd)}
+.pill-wrong{background:var(--err-bg);color:var(--err-txt);border:1.5px solid var(--err-bd);cursor:pointer;font-family:inherit;transition:.16s}
+.pill-wrong:hover{background:#FEE2E2}
+.pill-wrong.has-err{border-color:var(--err);box-shadow:0 0 0 3px rgba(239,68,68,.16)}
+.pill-score{background:var(--ind);color:#fff}
+.wrong-tag{background:var(--err);color:#fff;font-size:10.5px;padding:1px 6px;border-radius:6px}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-qshuf{background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE}
+.btn-qshuf:hover{background:#EDE9FE}
+.btn-result{background:#ECFDF5;color:#047857;border-color:#6EE7B7}
+.btn-result:hover{background:#D1FAE5}
+.btn-reset{background:#F8FAFC;color:#475569;border-color:#CBD5E1}
+.btn-reset:hover{background:#E2E8F0;color:#0F172A}
+.btn-dark{background:#0F172A;color:#fff}
+
+/* TABS */
+.tabs-bar{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{padding:8px 13px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}
+.tab-btn:hover{background:#F8FAFC}
+.tab-btn.active-all{background:#E2E8F0;color:#0F172A;border-color:#94A3B8}
+.tab-btn.active-t1{background:var(--t1-soft);color:#0F766E;border-color:#5EEAD4}
+.tab-btn.active-t2{background:var(--t2-soft);color:#1D4ED8;border-color:#93C5FD}
+.tab-btn.active-t3{background:var(--t3-soft);color:#C2410C;border-color:#FDBA74}
+
+/* COLLAPSIBLE NOTE */
+.note-box{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.note-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#F8FAFC;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;color:#0F172A;text-align:left}
+.note-body{padding:14px 18px;border-top:1px solid var(--bd);font-size:14px;line-height:1.65;display:none}
+.note-body.open{display:block}
+.note-body ul{margin-left:18px}
+.note-body li{margin-bottom:5px}
+
+/* BANNERS */
+.retry-banner{margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--err-bg);border:1.5px solid var(--err-bd);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.retry-banner h3{font-size:15px;font-weight:800;color:var(--err-txt)}
+.retry-banner p{font-size:13px;color:#7F1D1D;margin-top:2px}
+.shuffle-banner{margin-top:12px;padding:10px 16px;border-radius:12px;background:#F5F3FF;border:1.5px solid #DDD6FE;color:#5B21B6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+
+/* SECTION BANNERS */
+.sec-banner{margin-top:16px;padding:11px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:14.5px}
+.sec-banner.t1{background:var(--t1-soft);border:1px solid #99F6E4;color:#0F766E}
+.sec-banner.t2{background:var(--t2-soft);border:1px solid #BFDBFE;color:#1D4ED8}
+.sec-banner.t3{background:var(--t3-soft);border:1px solid #FED7AA;color:#C2410C}
+
+/* CARDS */
+.quiz-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q-card{background:#FFFFFF;border-radius:16px;border:1.5px solid var(--bd);padding:18px 20px;box-shadow:0 2px 8px rgba(15,23,42,.03);transition:box-shadow .25s,border-color .25s,background-color .25s}
+.q-card.topic-t1{border-left:4px solid #5EEAD4}
+.q-card.topic-t2{border-left:4px solid #93C5FD}
+.q-card.topic-t3{border-left:4px solid #FDBA74}
+.q-card.st-card-ok{background:#F6FEF9;border-color:#6EE7B7;border-left-color:#10B981}
+.q-card.st-card-err{background:#FFF8F8;border-color:#FCA5A5;border-left-color:#EF4444}
+.q-card.st-card-unanswered{background:#F1F5F9;border-color:#94A3B8;border-left-color:#64748B}
+.q-card.q-flash{border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.25),0 8px 24px rgba(79,70,229,.15)}
+
+.q-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px}
+.q-badge{padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.q-badge.t1{background:var(--t1-bg);color:#0F766E}
+.q-badge.t2{background:var(--t2-bg);color:#1D4ED8}
+.q-badge.t3{background:var(--t3-bg);color:#C2410C}
+.q-text{font-size:15px;font-weight:700;color:#0F172A;line-height:1.55;padding-top:1px}
+
+/* 2x2 OPTIONS GRID */
+.mcq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+.opt-btn{display:flex;align-items:center;gap:11px;width:100%;height:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);background:#F8FAFC;color:var(--text);font-size:14.5px;line-height:1.45;font-family:inherit;cursor:pointer;transition:.15s}
+.opt-btn:hover:not(:disabled){background:#F1F5F9;border-color:#94A3B8}
+.opt-btn:disabled{cursor:default}
+.opt-key{width:28px;height:28px;border-radius:8px;background:#fff;border:1.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#334155;flex-shrink:0}
+.opt-mark{margin-left:auto;font-size:12.5px;font-weight:800;white-space:nowrap}
+.opt-btn.is-selected{border:2.5px solid #2563EB;background:#EFF6FF;box-shadow:0 0 0 3px rgba(37,99,235,.16);font-weight:700}
+.opt-btn.is-selected .opt-key{background:#2563EB;border-color:#2563EB;color:#fff}
+.opt-btn.is-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-txt);font-weight:600}
+.opt-btn.is-ok .opt-key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt-btn.is-err{background:var(--err-bg);border-color:var(--err);color:var(--err-txt);font-weight:600}
+.opt-btn.is-err .opt-key{background:var(--err);border-color:var(--err);color:#fff}
+.opt-btn.is-selected.is-ok{border:2.5px solid #059669;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+.opt-btn.is-selected.is-err{border:2.5px solid #DC2626;box-shadow:0 0 0 3px rgba(239,68,68,.22)}
+.opt-btn.is-dim{opacity:.62;background:#fff}
+
+/* STRUCTURED 3-PART EXPLANATION */
+.ok-bar{margin-top:11px;padding:9px 13px;border-radius:10px;background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok-txt);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.btn-exp-toggle{background:#fff;color:var(--exp-txt);border:1.5px solid #FDE68A;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.exp-box{margin-top:10px;padding:12px 15px;border-radius:12px;background:var(--exp-bg);border:1px solid #FDE68A;border-left:4px solid var(--exp-bd);color:#1E293B;font-size:13.8px;line-height:1.6}
+.exp-title{font-weight:800;color:var(--exp-txt);margin-bottom:6px;font-size:13.5px}
+.exp-struct{display:flex;flex-direction:column;gap:5px}
+.exp-row{line-height:1.55}
+.exp-lbl{font-weight:800;color:#0F172A}
+.exp-ans-val{font-weight:800;color:#0F766E;background:#fff;border:1px solid #FCD34D;padding:1px 8px;border-radius:6px;display:inline-block}
+.exp-note{margin-top:3px;padding-top:5px;border-top:1px dashed #FCD34D;color:#92400E}
+
+/* SUBMIT ZONE & EMPTY */
+.submit-zone{margin-top:22px;padding:18px 20px;border-radius:16px;background:#fff;border:1.5px solid var(--bd);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.btn-submit{background:#0D9488;color:#fff;padding:10px 18px;font-size:14px;border-radius:11px}
+.btn-submit:hover{background:#0F766E}
+.empty-box{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:36px 20px;text-align:center}
+
+/* MODALS & TOAST */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal-card{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(15,23,42,.22);max-height:92vh;overflow-y:auto}
+.modal-card.modal-dash{max-width:860px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.modal-card h3{font-size:17px;font-weight:800;margin-top:6px}
+.modal-card p{font-size:14px;color:#475569;margin-top:8px;line-height:1.5}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.quick-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qpill-btn{flex:1 1 180px;padding:8px 12px;border-radius:10px;border:1.5px solid #DDD6FE;background:#F5F3FF;color:#5B21B6;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;text-align:center}
+.qpill-btn:hover{background:#EDE9FE;border-color:#C4B5FD}
+.qpill-btn.active{background:#6D28D9;color:#fff;border-color:#6D28D9}
+.chk-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);background:#F8FAFC;cursor:pointer;font-size:13.5px;line-height:1.45}
+.chk-item input{margin-top:3px;width:16px;height:16px;accent-color:#6D28D9;flex-shrink:0}
+.chk-item.chk-warn{background:#FFF7ED;border-color:#FED7AA;color:#9A3412}
+
+/* DASHBOARD MODAL */
+.dash-head{background:#FFFFFF;color:#0F172A;padding:18px 24px 14px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.dash-head h2{font-size:18px;font-weight:800;color:#0F172A}
+.dash-close{background:#F1F5F9;color:#475569;border:none;width:32px;height:32px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer}
+.dash-close:hover{background:#E2E8F0;color:#0F172A}
+.dash-body{padding:20px 24px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;background:#FFFFFF}
+.dash-meta-line{font-size:13px;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.dash-metrics-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:4px 0}
+.metric-block{display:flex;flex-direction:column;gap:2px}
+.metric-lbl{font-size:14.5px;font-weight:500;color:#64748B}
+.metric-val-score{font-size:clamp(32px,4.5vw,40px);font-weight:800;color:#15803D;line-height:1.15;letter-spacing:-0.02em}
+.metric-val-done{font-size:clamp(32px,4.5vw,40px);font-weight:800;color:#0F172A;line-height:1.15;letter-spacing:-0.02em}
+.metric-sub{font-size:14px;color:#64748B;font-weight:500}
+
+.dash-sec-title{font-size:16.5px;font-weight:800;color:#0F172A;margin-bottom:12px}
+.topic-bars{display:flex;flex-direction:column;gap:14px}
+.tbar-item{display:flex;flex-direction:column;gap:6px}
+.tbar-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14.5px}
+.tbar-name{font-weight:700;color:#0F172A}
+.tbar-pct{font-weight:700;color:#0F172A;white-space:nowrap}
+.tbar-pct small{font-weight:500;color:#64748B;font-size:12.5px;margin-left:5px}
+.prog-track{width:100%;height:10px;background:#F1F5F9;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;transition:width .4s ease}
+
+.dash-divider{border:none;border-top:1px solid #E2E8F0;margin:2px 0}
+.action-pills{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.apill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid transparent;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.apill:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.97)}
+.apill:disabled{opacity:.48;cursor:not-allowed}
+.apill-ok{background:#DCFCE7;color:#15803D}
+.apill-ok.active{border-color:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.apill-err{background:#FEE2E2;color:#DC2626}
+.apill-err.active{border-color:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.16)}
+.apill-un{background:#E0F2FE;color:#0284C7}
+.apill-un.active{border-color:#0284C7;box-shadow:0 0 0 3px rgba(2,132,199,.16)}
+.apill-retry{background:#EDE9FE;color:#6D28D9}
+
+.qmap-drawer{margin-top:14px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0}
+.qmap-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px;font-weight:800;color:#0F172A;flex-wrap:wrap}
+.qmap-group{margin-bottom:10px}
+.qmap-group:last-child{margin-bottom:0}
+.qmap-gtitle{font-size:12px;font-weight:700;color:#64748B;margin-bottom:6px}
+.qmap-grid{display:flex;flex-wrap:wrap;gap:5px}
+.qmap-cell{min-width:34px;height:28px;padding:0 7px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;transition:.12s}
+.qmap-cell:hover{transform:scale(1.06);border-color:#2563EB}
+.qmap-cell.st-ok{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.qmap-cell.st-err{background:#FEE2E2;border-color:#FCA5A5;color:#DC2626}
+.qmap-cell.st-un{background:#E0F2FE;border-color:#7DD3FC;color:#0369A1}
+
+.hist-wrap{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px}
+.sum-tbl-wrap{overflow-x:auto}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.sum-tbl th,.sum-tbl td{border-bottom:1px solid var(--bd);padding:8px 9px;text-align:left}
+.sum-tbl th{background:#F1F5F9;color:#475569;font-weight:800}
+.inline-confirm{display:inline-flex;align-items:center;gap:6px;background:#FEF2F2;border:1px solid #FCA5A5;padding:4px 8px;border-radius:8px;font-size:12px;color:#991B1B;font-weight:700}
+.dash-foot{padding:12px 24px;background:#F8FAFC;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+
+/* FLOATING RESULT BUTTON & TOAST */
+.fab-result{position:fixed;bottom:18px;right:18px;z-index:85;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:#0F172A;color:#fff;border:1.5px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:800;box-shadow:0 8px 22px rgba(15,23,42,.24);cursor:pointer;font-family:inherit;transition:transform .16s,background .16s}
+.fab-result:hover{background:#1E293B;transform:translateY(-2px)}
+.fab-badge{background:#10B981;color:#fff;font-size:11.5px;padding:2px 7px;border-radius:999px;font-weight:800}
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:#0F172A;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 10px 25px rgba(15,23,42,.25);display:none;align-items:center;gap:8px;max-width:360px}
+.toast.show{display:flex}
+
+@media (max-width:639px){
+  .sticky-bar{padding:6px 0}
+  .bar-stack{gap:5px}
+  .bar-brand{font-size:13px}
+  .stu-inputs{flex:1 1 100%;display:grid;grid-template-columns:1.6fr 1fr;gap:6px}
+  .inp{padding:5px 8px;font-size:12.5px}
+  .inp-name,.inp-cls{max-width:none;width:100%}
+  .timer-wrap{width:100%;padding:4px 6px;gap:4px;justify-content:space-between}
+  .timer-display{font-size:13.5px;min-width:48px;padding:1px 5px}
+  .t-btn{padding:3px 6px;font-size:11px}
+  .stats-group{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .pill{padding:4px 4px;font-size:11px;justify-content:center;text-align:center;flex-direction:column;gap:1px;border-radius:8px}
+  .wrong-tag{display:none!important}
+  .actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .actions .btn{padding:6px 4px;font-size:11.5px;width:100%}
+  .tabs-bar{gap:5px}
+  .tab-btn{padding:6px 9px;font-size:12px}
+  .q-card{padding:14px}
+  .mcq-grid{grid-template-columns:1fr}
+  .fab-result{bottom:12px;right:12px;padding:9px 13px;font-size:12.5px}
+  .toast{left:12px;right:12px;bottom:56px;max-width:none}
+}
+@media print{
+  .sticky-bar,.tabs-bar,.actions,.retry-banner,.shuffle-banner,.dash-foot,.dash-close,.fab-result,.btn,.btn-exp-toggle{display:none!important}
+  body{background:#fff;padding:0}
+  .modal-bg.open{position:static;background:#fff;padding:0;display:block}
+  .modal-card.modal-dash{max-width:none;box-shadow:none;max-height:none}
+  .dash-body{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-badge">Hóa học 12 · Chương trình GDPT 2018 · Đề số 01 (40 câu trắc nghiệm)</span>
+    <h1>ĐỀ KIỂM TRA TỔNG HỢP MÔN HÓA HỌC – ĐỀ SỐ 01</h1>
+    <p>Cấu trúc: 10 câu Hợp chất chứa Nitrogen • 10 câu Polymer &amp; Vật liệu • 20 câu Pin điện &amp; Điện phân</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="container bar-stack">
+    <div class="bar-row">
+      <div class="bar-brand">📘 Đề số 01 – Hóa học 12</div>
+      <div class="stu-inputs">
+        <input type="text" id="stu-name" class="inp inp-name" placeholder="Nhập Họ và tên học sinh...">
+        <input type="text" id="stu-cls" class="inp inp-cls" placeholder="VD: 12A1">
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="timer-wrap" id="timer-wrap">
+        <span class="timer-display" id="timer-display">00:00</span>
+        <button type="button" class="t-btn" id="btn-timer-toggle">▶ Bắt đầu</button>
+        <button type="button" class="t-btn active" id="btn-mode-up" title="Đếm xuôi thời gian làm bài">⏱ Đếm xuôi</button>
+        <button type="button" class="t-btn" id="btn-mode-down" title="Đếm ngược thời gian làm bài">⏳ Đếm ngược</button>
+        <div class="t-presets" id="timer-presets">
+          <button type="button" class="t-btn" data-min="15">15p</button>
+          <button type="button" class="t-btn" data-min="30">30p</button>
+          <button type="button" class="t-btn" data-min="50">50p</button>
+          <button type="button" class="t-btn" data-min="60">60p</button>
+          <input type="number" id="custom-min" class="t-custom" min="1" max="180" value="50" title="Nhập số phút tùy chỉnh (1–180)">
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="pill pill-done">Đã làm: <span id="st-done">0</span>/40</div>
+        <div class="pill pill-ok">✅ Đúng: <span id="st-ok">0</span></div>
+        <button type="button" id="btn-wrong-filter" class="pill pill-wrong" title="Bấm để lọc và làm lại ngay các câu sai">
+          ❌ Làm sai: <span id="st-err">0</span>
+          <span class="wrong-tag" id="wrong-tag" style="display:none;">Bấm làm lại</span>
+        </button>
+        <div class="pill pill-score">⭐ Điểm: <span id="st-score">0,00</span>/10</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-qshuffle" class="btn btn-qshuf">🔀 Đảo đề</button>
+        <button type="button" id="btn-submit-all" class="btn btn-result">📩 Nộp bài</button>
+        <button type="button" id="btn-reset" class="btn btn-reset">🔄 Làm lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tabs-bar" id="tabs-bar">
+    <button type="button" class="tab-btn active-all" data-tab="all">📋 Tất cả (40 câu)</button>
+    <button type="button" class="tab-btn" data-tab="t1">🧬 Phần I · Hợp chất chứa Nitrogen (10)</button>
+    <button type="button" class="tab-btn" data-tab="t2">🧴 Phần II · Polymer &amp; Vật liệu (10)</button>
+    <button type="button" class="tab-btn" data-tab="t3">🔋 Phần III · Pin điện &amp; Điện phân (20)</button>
+  </div>
+
+  <div id="shuffle-banner-slot"></div>
+  <div id="retry-banner-slot"></div>
+  <div id="note-slot"></div>
+  <div id="quiz-root" class="quiz-list"></div>
+</main>
+
+<!-- MODAL ĐẢO ĐỀ & ĐÁP ÁN -->
+<div class="modal-bg" id="modal-qshuffle" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔀</div>
+    <h3>Tùy chọn đảo đề &amp; đáp án</h3>
+    <p>Chọn nhanh chế độ hoặc tick tùy chỉnh các phần em muốn xáo trộn:</p>
+    <div class="quick-pills">
+      <button type="button" class="qpill-btn active" id="btn-qmode-all">✨ Đảo toàn bộ (Câu + Đáp án)</button>
+      <button type="button" class="qpill-btn" id="btn-qmode-opts">🎯 Chỉ đảo đáp án A–D</button>
+    </div>
+    <div class="chk-list">
+      <label class="chk-item">
+        <input type="checkbox" id="chk-shuf-qs" checked>
+        <span><b>Đảo thứ tự câu hỏi</b> trong từng phần I, II, III và đánh số lại Câu 1 → Câu 40.</span>
+      </label>
+      <label class="chk-item">
+        <input type="checkbox" id="chk-shuf-opts" checked>
+        <span><b>Đảo vị trí đáp án A, B, C, D cân bằng đều</b> (tránh lặp quá 3 câu liên tiếp cùng một chữ cái).</span>
+      </label>
+      <label class="chk-item chk-warn" id="chk-reset-wrap" style="display:none;">
+        <input type="checkbox" id="chk-shuf-reset">
+        <span><b>Đặt lại các câu đã làm để luyện lại từ đầu</b> (bỏ chọn sẽ giữ nguyên trạng thái đúng/sai hiện có).</span>
+      </label>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="btn-restore-order" style="display:none;">↩️ Khôi phục gốc</button>
+      <button type="button" class="btn btn-reset" id="cancel-qshuffle">Hủy bỏ</button>
+      <button type="button" class="btn btn-qshuf" id="confirm-qshuffle">🔀 Áp dụng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BẢNG KẾT QUẢ HỌC TẬP -->
+<div class="modal-bg" id="modal-results" role="dialog" aria-modal="true">
+  <div class="modal-card modal-dash" id="results-dash-content"></div>
+</div>
+
+<!-- MODAL LÀM LẠI -->
+<div class="modal-bg" id="modal-reset" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔄</div>
+    <h3>Làm lại toàn bộ Đề số 01?</h3>
+    <p>Toàn bộ câu trả lời, điểm số và đồng hồ bấm giờ sẽ được đặt lại về 0 để em làm lại từ đầu.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="cancel-reset">Hủy bỏ</button>
+      <button type="button" class="btn btn-retry-big" style="background:#EF4444;color:#fff;" id="confirm-reset">Đồng ý làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HẾT GIỜ -->
+<div class="modal-bg" id="modal-timeout" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:30px;">⏰</div>
+    <h3>Đã hết thời gian làm bài!</h3>
+    <p>Đồng hồ đếm ngược đã về 00:00. Em hãy mở Bảng kết quả học tập để xem điểm số và ôn lại các câu còn sai nhé!</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="close-timeout">Đóng</button>
+      <button type="button" class="btn btn-dark" id="goto-summary">Xem kết quả</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="fab-result" id="btn-results" title="Xem bảng phân tích kết quả chi tiết">
+  <span>📊 Xem kết quả</span>
+  <span class="fab-badge" id="fab-score">0,00đ</span>
+</button>
+<div class="toast" id="toast"><span id="toast-ico">✅</span><span id="toast-txt"></span></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  const NOTES = {
+    t1: {
+      title: '📌 Kiến thức trọng tâm – Phần I: Hợp chất chứa Nitrogen',
+      html: `<ul>
+        <li><b>Bậc amine</b> = số nguyên tử H của NH<sub>3</sub> bị thay thế bởi gốc hydrocarbon (bậc 1: RNH<sub>2</sub>; bậc 2: R<sub>2</sub>NH; bậc 3: R<sub>3</sub>N).</li>
+        <li><b>Danh pháp amine:</b> tên thay thế (VD: CH<sub>3</sub>NH<sub>2</sub> là <i>methanamine</i>, CH<sub>3</sub>NHC<sub>2</sub>H<sub>5</sub> là <i>N-methylethanamine</i>); tên gốc – chức (VD: <i>methylamine</i>).</li>
+        <li><b>Tính base với quỳ tím:</b> Dung dịch alkylamine mạch ngắn làm quỳ tím hóa <b>xanh</b>; aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) có tính base rất yếu, <b>không</b> đổi màu quỳ tím.</li>
+        <li><b>Amino acid – Peptide – Protein:</b>
+          <br>• Glycine (Gly): H<sub>2</sub>N–CH<sub>2</sub>–COOH ; Alanine (Ala): CH<sub>3</sub>–CH(NH<sub>2</sub>)–COOH (2-aminopropanoic acid).
+          <br>• Tên peptide đọc từ <b>đầu N</b> sang <b>đầu C</b>; từ tripeptide trở lên (≥ 2 liên kết peptide) và protein cho <b>phản ứng màu biuret</b> màu <b>tím</b> với Cu(OH)<sub>2</sub>/OH<sup>−</sup>.</li>
+      </ul>`
+    },
+    t2: {
+      title: '📌 Kiến thức trọng tâm – Phần II: Polymer & Vật liệu',
+      html: `<ul>
+        <li><b>Khái niệm:</b> Polymer là hợp chất có phân tử khối <b>lớn</b> do nhiều đơn vị nhỏ gọi là <b>mắt xích</b> liên kết với nhau tạo nên.</li>
+        <li><b>Chất dẻo &amp; Nhựa nhiệt rắn:</b>
+          <br>• Nhựa nhiệt dẻo: PE (CH<sub>2</sub>=CH<sub>2</sub>), PP, PS, PMMA (CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>).
+          <br>• Nhựa nhiệt rắn (mạng không gian, không nóng chảy và không tái chế): nhựa PPF (poly(phenol–formaldehyde)).</li>
+        <li><b>Cao su &amp; Tơ:</b>
+          <br>• Cao su thiên nhiên là polyisoprene (C<sub>5</sub>H<sub>8</sub>)<sub>n</sub>; lưu hóa cao su tạo cầu nối disulfide (–S–S–) tạo mạng không gian.
+          <br>• Tơ tổng hợp: tơ nitron (polyacrylonitrile – trùng hợp), tơ capron, tơ nylon-6,6 (poly(hexamethylene adipamide) – trùng ngưng).</li>
+      </ul>`
+    },
+    t3: {
+      title: '📌 Kiến thức trọng tâm – Phần III: Pin điện & Điện phân',
+      html: `<ul>
+        <li><b>Thế điện cực chuẩn (E°):</b>
+          <br>• Quy ước <b>E°(2H<sup>+</sup>/H<sub>2</sub>) = 0,00 V</b>; E° càng nhỏ → tính khử kim loại càng mạnh: <b>Mg &gt; Al &gt; Zn &gt; Fe &gt; Ni &gt; Pb &gt; Cu &gt; Ag</b>.</li>
+        <li><b>Pin Galvani (Anode − | Cathode +):</b>
+          <br>• Anode (−): xảy ra sự oxi hóa (thanh kim loại tan dần, giảm khối lượng); Cathode (+): xảy ra sự khử.
+          <br>• <b>E°<sub>pin</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></b>; cầu muối dẫn <b>ion</b> (không dẫn electron).</li>
+        <li><b>Điện phân (Anode + | Cathode −):</b>
+          <br>• Cathode (−): khử cation từ mạnh đến yếu (Ag<sup>+</sup> &gt; Cu<sup>2+</sup> &gt; H<sup>+</sup> &gt; Pb<sup>2+</sup>); Na<sup>+</sup>, Ca<sup>2+</sup>, Al<sup>3+</sup> không bị khử trong dung dịch (điều chế bằng điện phân nóng chảy).
+          <br>• Anode (+): oxi hóa Cl<sup>−</sup> trước H<sub>2</sub>O; với gốc NO<sub>3</sub><sup>−</sup> thì H<sub>2</sub>O bị oxi hóa sinh O<sub>2</sub>.</li>
+      </ul>`
+    }
+  };
+
+  const KEYS = ['A','B','C','D'];
+  const RAW_MCQ = [
+    ['d1_q1','t1','Câu 1','Amine có công thức CH<sub>3</sub>NH<sub>2</sub> có tên thay thế và tên gốc – chức lần lượt là',
+      ['methanamine và methylamine.','methylamine và methanamine.','methanamine và ethylamine.','ethanamine và methylamine.'],0,
+      'Mạch chính có 1 carbon (methane) nên tên thay thế là <i>methanamine</i>; gốc CH<sub>3</sub>– là methyl nên tên gốc – chức là <i>methylamine</i>.',
+      'Chú ý đúng thứ tự đề hỏi: tên thay thế nêu trước, tên gốc – chức nêu sau.'],
+    ['d1_q2','t1','Câu 2','Dung dịch amine nào dưới đây <b>không</b> làm quỳ tím đổi sang màu xanh?',
+      ['Methylamine.','Dimethylamine.','Aniline.','Ethylamine.'],2,
+      'Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) có nhóm –NH<sub>2</sub> gắn trực tiếp vào vòng benzene nên tính base rất yếu, không làm đổi màu quỳ tím.',
+      'Các dung dịch alkylamine mạch ngắn (methylamine, dimethylamine, ethylamine) đều làm quỳ tím hóa xanh.'],
+    ['d1_q3','t1','Câu 3','Phát biểu nào sau đây đúng?',
+      ['Protein ít tan trong nước lạnh, tan nhiều trong nước nóng.','Trong phân tử Gly – Ala – Gly có 3 liên kết peptide.','Các protein đơn giản thủy phân đến cùng thu được các α-amino acid.','Dipeptide có phản ứng màu biuret.'],2,
+      'Protein đơn giản được cấu tạo từ các chuỗi polypeptide nên khi thủy phân hoàn toàn thu được các α-amino acid.',
+      'Protein bị đông tụ khi đun nóng; Gly–Ala–Gly chỉ có 2 liên kết peptide; dipeptide không có phản ứng màu biuret.'],
+    ['d1_q4','t1','Câu 4','Khi thay thế một nguyên tử hydrogen trong ammonia bằng một gốc hydrocarbon ta thu được hợp chất amine bậc mấy?',
+      ['4.','3.','1.','2.'],2,
+      'Bậc của amine bằng số nguyên tử H của NH<sub>3</sub> được thay thế bởi gốc hydrocarbon. Thay 1 nguyên tử H cho amine bậc 1 (R–NH<sub>2</sub>).',
+      'Tránh nhầm bậc amine với bậc carbon.'],
+    ['d1_q5','t1','Câu 5','Tên viết tắt của peptide: HOOC–CH<sub>2</sub>–NH–CO–CH(CH<sub>3</sub>)NH<sub>2</sub> là',
+      ['Gly-Ala.','Ala-Gly.','Val-Ala.','Ala-Val.'],1,
+      'Đọc từ đầu N sang đầu C: H<sub>2</sub>N–CH(CH<sub>3</sub>)–CO–NH–CH<sub>2</sub>–COOH. Gốc đầu N là Ala, gốc đầu C là Gly nên tên viết tắt là Ala-Gly.',
+      'Công thức trong đề viết ngược (đầu C bên trái, đầu N bên phải); luôn xác định đầu N (–NH<sub>2</sub>) trước để tránh nhầm Gly-Ala.'],
+    ['d1_q6','t1','Câu 6','Hợp chất CH<sub>3</sub>NHC<sub>2</sub>H<sub>5</sub> có tên thay thế là',
+      ['Ethylphenylamine.','N-Ethylaniline.','Ethylbenzylamine.','N-Methylethanamine.'],3,
+      'Mạch carbon dài hơn là C<sub>2</sub>H<sub>5</sub>– (<i>ethanamine</i>), nhóm thế CH<sub>3</sub>– gắn trên nguyên tử N gọi là <i>N-methyl</i> ⇒ N-Methylethanamine.',
+      'Mạch chính trong tên thay thế của amine bậc hai luôn là mạch hydrocarbon dài nhất gắn với nitrogen.'],
+    ['d1_q7','t1','Câu 7','Hợp chất H<sub>2</sub>NCH<sub>2</sub>COOH (Glycine) là amino acid đơn giản nhất, đóng vai trò quan trọng trong việc tổng hợp protein và hỗ trợ hệ thần kinh. Hợp chất H<sub>2</sub>NCH<sub>2</sub>COOH chứa nhóm chức nào sau đây?',
+      ['Alcohol và aldehyde.','Amino và carboxyl.','Amino và ester.','Aldehyde và ester.'],1,
+      'Phân tử H<sub>2</sub>NCH<sub>2</sub>COOH chứa đồng thời nhóm amino (–NH<sub>2</sub>) và nhóm carboxyl (–COOH).',
+      'Nhờ có cả nhóm –NH<sub>2</sub> và –COOH nên amino acid có tính lưỡng tính.'],
+    ['d1_q8','t1','Câu 8','Phản ứng màu biuret là phản ứng giúp nhận diện sự có mặt của các hợp chất chứa từ hai liên kết peptide trở lên nhờ tạo thành sản phẩm màu tím đặc trưng. Dung dịch chất nào sau đây tham gia phản ứng màu biuret?',
+      ['Alanine.','Lysine.','Aniline.','Albumin.'],3,
+      'Albumin (protein có trong lòng trắng trứng) chứa nhiều liên kết peptide nên tham gia phản ứng màu biuret tạo màu tím đặc trưng.',
+      'Alanine, lysine là amino acid đơn lẻ và aniline là amine, không có liên kết peptide.'],
+    ['d1_q9','t1','Câu 9','2-aminopropanoic acid có kí hiệu:',
+      ['Gly.','Ala.','Val.','Lys.'],1,
+      '2-aminopropanoic acid là CH<sub>3</sub>–CH(NH<sub>2</sub>)–COOH, tên thường là alanine, kí hiệu là Ala.',
+      'Gly là aminoethanoic acid (2C); Ala là 2-aminopropanoic acid (3C).'],
+    ['d1_q10','t1','Câu 10','Hợp chất nào sau đây là amino acid?',
+      ['CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub>.','H<sub>2</sub>NCH<sub>2</sub>COOH.','H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub>.','HOCH<sub>2</sub>COOH.'],1,
+      'H<sub>2</sub>NCH<sub>2</sub>COOH (glycine) là hợp chất hữu cơ tạp chức chứa cả nhóm amino (–NH<sub>2</sub>) và nhóm carboxyl (–COOH).',
+      'H<sub>2</sub>NCH<sub>2</sub>COOCH<sub>3</sub> là ester của amino acid; CH<sub>3</sub>NHCH<sub>2</sub>CH<sub>3</sub> là amine; HOCH<sub>2</sub>COOH là hydroxy acid.'],
+    ['d1_q11','t2','Câu 11','Polymer là những hợp chất có phân tử khối ……(1)…… do nhiều đơn vị nhỏ (gọi là …(2)….) liên kết với nhau tạo nên. Cụm từ thích hợp điền vào khoảng trống (1), (2) lần lượt là',
+      ['lớn, mắt xích.','nhỏ, monomer.','nhỏ, mắt xích.','lớn, monomer.'],0,
+      'Polymer là những hợp chất có phân tử khối <b>lớn</b> do nhiều đơn vị nhỏ (gọi là <b>mắt xích</b>) liên kết với nhau tạo nên.',
+      'Tránh nhầm giữa monomer (phân tử nhỏ ban đầu) và mắt xích (đơn vị cấu tạo lặp lại trong mạch polymer).'],
+    ['d1_q12','t2','Câu 12','Theo nguồn gốc, loại tơ cùng loại với tơ nitron là',
+      ['bông.','visco.','capron.','cellulose acetate.'],2,
+      'Tơ nitron (olon) và tơ capron đều thuộc loại <b>tơ tổng hợp</b>.',
+      'Bông là tơ tự nhiên; tơ visco và cellulose acetate là tơ nhân tạo (bán tổng hợp).'],
+    ['d1_q13','t2','Câu 13','Loại nhựa nào sau đây <b>không</b> phải nhựa nhiệt dẻo và không thể tái chế?',
+      ['Nhựa PE.','Nhựa PPF.','Nhựa PP.','Nhựa PS.'],1,
+      'Nhựa PPF (poly(phenol–formaldehyde)) có cấu trúc mạng không gian nên là <b>nhựa nhiệt rắn</b>, không nóng chảy và không tái chế được.',
+      'PE, PP, PS đều là nhựa nhiệt dẻo.'],
+    ['d1_q14','t2','Câu 14','Chất nào sau đây có thể tham gia phản ứng trùng hợp?',
+      ['HO–CH<sub>2</sub>–COOH.','H<sub>2</sub>N–CH<sub>2</sub>–COOH.','CH<sub>3</sub>–CH<sub>3</sub>.','CH<sub>2</sub>=CH<sub>2</sub>.'],3,
+      'Ethylene (CH<sub>2</sub>=CH<sub>2</sub>) có liên kết đôi C=C nên tham gia phản ứng trùng hợp tạo polyethylene (PE).',
+      'HO–CH<sub>2</sub>–COOH và H<sub>2</sub>N–CH<sub>2</sub>–COOH tham gia phản ứng trùng ngưng.'],
+    ['d1_q15','t2','Câu 15','Polymer nào sau đây <b>không</b> thuộc loại chất dẻo?',
+      ['Polystyrene.','Poly(vinyl chloride).','Polybuta-1,3-diene.','Poly(methyl methacrylate).'],2,
+      'Polybuta-1,3-diene là vật liệu có tính đàn hồi cao, thuộc loại <b>cao su</b> (cao su buna).',
+      'PS, PVC và PMMA đều là chất dẻo thông dụng.'],
+    ['d1_q16','t2','Câu 16','Công thức phân tử của cao su thiên nhiên là',
+      ['(C<sub>5</sub>H<sub>8</sub>)<sub>n</sub>.','(C<sub>4</sub>H<sub>8</sub>)<sub>n</sub>.','(C<sub>4</sub>H<sub>6</sub>)<sub>n</sub>.','(C<sub>2</sub>H<sub>4</sub>)<sub>n</sub>.'],0,
+      'Cao su thiên nhiên là polymer của isoprene (C<sub>5</sub>H<sub>8</sub>), có công thức phân tử (C<sub>5</sub>H<sub>8</sub>)<sub>n</sub>.',
+      'Tránh nhầm với (C<sub>4</sub>H<sub>6</sub>)<sub>n</sub> là cao su buna.'],
+    ['d1_q17','t2','Câu 17','Polymer nào sau đây là tơ được điều chế bằng phản ứng trùng hợp?',
+      ['PE.','Tơ visco.','Polyacrylonitrile.','Tơ nylon-6,6.'],2,
+      'Polyacrylonitrile được điều chế bằng phản ứng trùng hợp acrylonitrile (CH<sub>2</sub>=CH–CN) dùng sản xuất tơ nitron.',
+      'PE là chất dẻo; tơ nylon-6,6 điều chế bằng trùng ngưng; tơ visco là tơ nhân tạo.'],
+    ['d1_q18','t2','Câu 18','Phát biểu nào sau đây là bản chất của sự lưu hoá cao su?',
+      ['Làm cao su dễ ăn khuôn.','Giảm giá thành cao su.','Tạo cầu nối disulfide giữa các mạch phân tử cao su làm cho chúng tạo mạng không gian.','Tạo loại cao su nhẹ hơn.'],2,
+      'Lưu hóa cao su tạo cầu nối disulfide (–S–S–) gắn kết các mạch phân tử cao su thành mạng không gian.',
+      'Nhờ mạng không gian, cao su lưu hóa đàn hồi, bền nhiệt và khó tan hơn cao su ban đầu.'],
+    ['d1_q19','t2','Câu 19','Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?',
+      ['Poly(vinyl chloride).','Polyethylene.','Poly(hexamethylene adipamide).','Polybuta-1,3-diene.'],2,
+      'Poly(hexamethylene adipamide) (tơ nylon-6,6) điều chế từ đồng trùng ngưng hexamethylenediamine và adipic acid.',
+      'PVC, PE và polybuta-1,3-diene được điều chế bằng phản ứng trùng hợp.'],
+    ['d1_q20','t2','Câu 20','Poly(methyl methacrylate) (PMMA) cho ánh sáng truyền qua trên 90% nên được sử dụng làm thuỷ tinh hữu cơ. Thực hiện phản ứng trùng hợp monomer nào sau đây thu được PMMA?',
+      ['CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>.','CH<sub>2</sub>=CHCOOCH<sub>3</sub>.','CH<sub>2</sub>=CHC<sub>6</sub>H<sub>5</sub>.','CH<sub>2</sub>=CHCl.'],0,
+      'PMMA được trùng hợp từ methyl methacrylate: CH<sub>2</sub>=C(CH<sub>3</sub>)COOCH<sub>3</sub>.',
+      'Tránh nhầm với methyl acrylate CH<sub>2</sub>=CHCOOCH<sub>3</sub>.'],
+    ['d1_q21','t3','Câu 21','Bình điện phân được cấu tạo bởi hai điện cực nối với nguồn điện một chiều và cùng nhúng vào dung dịch chất điện li. Trong đó: điện cực nối với cực dương của dòng điện một chiều là ….(1)…. và dòng điện sẽ oxi hoá chất điện phân tại bề mặt điện cực; điện cực nối với cực âm của dòng điện một chiều là ….(2)…. và dòng điện sẽ khử chất điện phân tại bề mặt điện cực. Thông tin phù hợp điền vào (1) và (2) là',
+      ['(1): cathode và (2): anode.','(1): anode và (2): cathode.','(1): anode và (2): anode.','(1): cathode và (2): cathode.'],1,
+      'Trong bình điện phân: điện cực nối với cực dương là <b>anode</b> (oxi hóa); điện cực nối với cực âm là <b>cathode</b> (khử).',
+      'Dấu điện cực của bình điện phân ngược với pin Galvani.'],
+    ['d1_q22','t3','Câu 22','Kí hiệu cặp oxi hoá - khử ứng với quá trình khử: Fe<sup>3+</sup> + 1e ⟶ Fe<sup>2+</sup> là',
+      ['Fe<sup>3+</sup>/Fe<sup>2+</sup>.','Fe<sup>2+</sup>/Fe.','Fe<sup>3+</sup>/Fe.','Fe<sup>2+</sup>/Fe<sup>3+</sup>.'],0,
+      'Cặp oxi hóa – khử viết dạng oxi hóa trước, dạng khử sau: <b>Fe<sup>3+</sup>/Fe<sup>2+</sup></b>.',
+      'Tránh viết ngược dạng khử trước.'],
+    ['d1_q23','t3','Câu 23','Điện phân dung dịch CuSO<sub>4</sub>, ở cathode thu được chất nào sau đây?',
+      ['H<sub>2</sub>SO<sub>4</sub>.','O<sub>2</sub>.','Cu.','Cu(OH)<sub>2</sub>.'],2,
+      'Tại cathode xảy ra sự khử: Cu<sup>2+</sup> + 2e ⟶ Cu nên thu được kim loại Cu.',
+      'Khí O<sub>2</sub> và H<sub>2</sub>SO<sub>4</sub> tạo thành ở phía anode.'],
+    ['d1_q24','t3','Câu 24','Trong quá trình hoạt động của pin điện Ni-Cu, quá trình xảy ra ở anode là',
+      ['Ni ⟶ Ni<sup>2+</sup> + 2e.','Cu ⟶ Cu<sup>2+</sup> + 2e.','Cu<sup>2+</sup> + 2e ⟶ Cu.','Ni<sup>2+</sup> + 2e ⟶ Ni.'],0,
+      'Ni có tính khử mạnh hơn Cu nên Ni là anode (cực âm), xảy ra sự oxi hóa: Ni ⟶ Ni<sup>2+</sup> + 2e.',
+      'Tại cathode (Cu) xảy ra sự khử Cu<sup>2+</sup> + 2e ⟶ Cu.'],
+    ['d1_q25','t3','Câu 25','Giá trị thế điện cực chuẩn của cặp oxi hoá - khử nào được quy ước bằng 0 V?',
+      ['Na<sup>+</sup>/Na.','2H<sup>+</sup>/H<sub>2</sub>.','Al<sup>3+</sup>/Al.','Cl<sub>2</sub>/2Cl<sup>−</sup>.'],1,
+      'Thế điện cực chuẩn của điện cực hydrogen chuẩn (cặp <b>2H<sup>+</sup>/H<sub>2</sub></b>) được quy ước bằng 0,00 V.',
+      'Các cặp đứng trước H có E° &lt; 0 V, đứng sau có E° &gt; 0 V.'],
+    ['d1_q26','t3','Câu 26','Kim loại nào sau đây điều chế được bằng phương pháp điện phân nóng chảy?',
+      ['Fe.','Cu.','Al.','Ag.'],2,
+      'Al là kim loại hoạt động hóa học mạnh nên điều chế bằng phương pháp <b>điện phân nóng chảy</b> Al<sub>2</sub>O<sub>3</sub>.',
+      'Fe, Cu, Ag không điều chế bằng điện phân nóng chảy.'],
+    ['d1_q27','t3','Câu 27','Cặp oxi hoá - khử nào sau đây có giá trị thế điện cực chuẩn lớn hơn 0?',
+      ['K<sup>+</sup>/K.','Li<sup>+</sup>/Li.','Ba<sup>2+</sup>/Ba.','Cu<sup>2+</sup>/Cu.'],3,
+      'Cu đứng sau hydrogen nên E°(Cu<sup>2+</sup>/Cu) = +0,340 V &gt; 0 V.',
+      'Các kim loại kiềm, kiềm thổ (K, Li, Ba) đều có E° &lt; 0 V.'],
+    ['d1_q28','t3','Câu 28','Trong số các ion: Ag<sup>+</sup>, Al<sup>3+</sup>, Fe<sup>2+</sup>, Cu<sup>2+</sup>, ion nào có tính oxi hoá mạnh nhất ở điều kiện chuẩn?',
+      ['Cu<sup>2+</sup>.','Fe<sup>2+</sup>.','Ag<sup>+</sup>.','Al<sup>3+</sup>.'],2,
+      'Thứ tự tăng tính oxi hóa: Al<sup>3+</sup> &lt; Fe<sup>2+</sup> &lt; Cu<sup>2+</sup> &lt; <b>Ag<sup>+</sup></b> (E° = +0,799 V).',
+      'Kim loại có tính khử càng yếu thì ion của nó có tính oxi hóa càng mạnh.'],
+    ['d1_q29','t3','Câu 29','Khi điện phân CaCl<sub>2</sub> nóng chảy (điện cực trơ), ở anode xảy ra',
+      ['sự khử ion Cl<sup>−</sup>.','sự khử ion Ca<sup>2+</sup>.','sự oxi hoá ion Ca<sup>2+</sup>.','sự oxi hoá ion Cl<sup>−</sup>.'],3,
+      'Tại anode (cực dương) xảy ra sự oxi hóa: 2Cl<sup>−</sup> ⟶ Cl<sub>2</sub> + 2e.',
+      'Ở cathode mới xảy ra sự khử Ca<sup>2+</sup> + 2e ⟶ Ca.'],
+    ['d1_q30','t3','Câu 30','Trong quá trình hoạt động của pin điện Cu-Ag, điện cực đồng là',
+      ['điện cực dương.','cathode.','điện cực bị giảm dần khối lượng.','nơi xảy ra quá trình khử.'],2,
+      'Cu khử mạnh hơn Ag nên Cu là anode (cực âm), bị oxi hóa tan dần làm khối lượng điện cực đồng giảm dần.',
+      'Điện cực bạc là cathode (cực dương) có khối lượng tăng dần.'],
+    ['d1_q31','t3','Câu 31','Ở điều kiện chuẩn, kim loại nào sau đây khử được ion H<sup>+</sup> thành H<sub>2</sub>?',
+      ['Mg.','Cu.','Hg.','Au.'],0,
+      'Mg đứng trước hydrogen (E° = −2,356 V &lt; 0 V) nên khử được ion H<sup>+</sup> thành khí H<sub>2</sub>.',
+      'Cu, Hg, Au đứng sau H nên không khử được ion H<sup>+</sup>.'],
+    ['d1_q32','t3','Câu 32','Trong quá trình điện phân dung dịch NaCl (điện cực trơ), ở cathode xảy ra',
+      ['sự oxi hoá cation Na<sup>+</sup>.','sự oxi hoá phân tử H<sub>2</sub>O.','sự khử phân tử H<sub>2</sub>O.','sự khử cation Na<sup>+</sup>.'],2,
+      'Trong dung dịch nước, cation Na<sup>+</sup> không bị khử; phân tử H<sub>2</sub>O bị khử ở cathode: 2H<sub>2</sub>O + 2e ⟶ H<sub>2</sub> + 2OH<sup>−</sup>.',
+      'Ion Na<sup>+</sup> chỉ bị khử khi điện phân NaCl nóng chảy.'],
+    ['d1_q33','t3','Câu 33','Cho pin điện hoá Al-Pb. Quá trình xảy ra ở cực âm của pin là',
+      ['Al<sup>3+</sup> + 3e ⟶ Al.','Al ⟶ Al<sup>3+</sup> + 3e.','Pb<sup>2+</sup> + 2e ⟶ Pb.','Pb ⟶ Pb<sup>2+</sup> + 2e.'],1,
+      'Al khử mạnh hơn Pb nên Al là cực âm (anode), xảy ra sự oxi hóa: Al ⟶ Al<sup>3+</sup> + 3e.',
+      'Cực âm của pin Galvani luôn xảy ra sự oxi hóa.'],
+    ['d1_q34','t3','Câu 34','Khi điện phân dung dịch nào sau đây, tại anode xảy ra quá trình oxi hoá nước?',
+      ['Dung dịch ZnCl<sub>2</sub>.','Dung dịch CuCl<sub>2</sub>.','Dung dịch AgNO<sub>3</sub>.','Dung dịch MgCl<sub>2</sub>.'],2,
+      'Trong dung dịch AgNO<sub>3</sub>, anion NO<sub>3</sub><sup>−</sup> không bị oxi hóa nên H<sub>2</sub>O bị oxi hóa ở anode: 2H<sub>2</sub>O ⟶ O<sub>2</sub> + 4H<sup>+</sup> + 4e.',
+      'Các dung dịch muối chloride đều có Cl<sup>−</sup> bị oxi hóa trước H<sub>2</sub>O.'],
+    ['d1_q35','t3','Câu 35','Ở điều kiện chuẩn, Fe khử được ion kim loại nào sau đây trong dung dịch?',
+      ['Mg<sup>2+</sup>.','Al<sup>3+</sup>.','Na<sup>+</sup>.','Ag<sup>+</sup>.'],3,
+      'Fe đứng trước Ag (E°(Fe<sup>2+</sup>/Fe) = −0,440 V &lt; E°(Ag<sup>+</sup>/Ag) = +0,799 V) nên Fe khử được Ag<sup>+</sup> thành Ag.',
+      'Fe đứng sau Mg, Al, Na nên không khử được Mg<sup>2+</sup>, Al<sup>3+</sup>, Na<sup>+</sup>.'],
+    ['d1_q36','t3','Câu 36','Cho pin điện hoá Zn – Fe. Xác định các chất, ion đóng vai trò là chất khử, chất oxi hoá trong pin:',
+      ['Zn<sup>2+</sup> là chất oxi hoá, Fe là chất khử.','Zn là chất oxi hoá, Fe<sup>2+</sup> là chất khử.','Zn<sup>2+</sup> là chất khử, Fe là chất oxi hoá.','Zn là chất khử, Fe<sup>2+</sup> là chất oxi hoá.'],3,
+      'Phản ứng trong pin Zn – Fe: Zn + Fe<sup>2+</sup> ⟶ Zn<sup>2+</sup> + Fe. Trong đó Zn nhường electron là <b>chất khử</b>, Fe<sup>2+</sup> nhận electron là <b>chất oxi hóa</b>.',
+      'Phân biệt đúng nguyên tử kim loại (chất khử) và ion kim loại (chất oxi hóa).'],
+    ['d1_q37','t3','Câu 37','Điểm khác nhau cơ bản nhất của phản ứng hóa học xảy ra khi ắc quy phóng điện (kí hiệu là (1)) và phản ứng hóa học xảy ra khi ắc quy sạc điện (kí hiệu là (2)) là',
+      ['(1) xảy ra ở nhiệt độ thường và (2) xảy ra khi đun nóng.','(1) xảy ra với tốc độ lớn và (2) xảy ra với tốc độ nhỏ.','(1) xảy ra và giải phóng điện năng và (2) xảy ra và tiêu thụ điện năng.','(1) là phản ứng oxi hóa - khử và (2) không phải phản ứng oxi hóa - khử.'],2,
+      'Khi phóng điện (1), ắc quy biến hóa năng thành điện năng (giải phóng điện năng). Khi sạc điện (2), ắc quy hoạt động như bình điện phân (tiêu thụ điện năng).',
+      'Cả hai quá trình phóng điện và sạc điện đều là phản ứng oxi hóa – khử.'],
+    ['d1_q38','t3','Câu 38','Trong quá trình hoạt động của pin điện hoá Zn-Cu, nhận định về vai trò của cầu muối nào sau đây <b>không</b> đúng?',
+      ['Ngăn cách hai dung dịch chất điện li.','Cho dòng electron chạy qua.','Trung hòa điện ở mỗi dung dịch điện li.','Đóng kín mạch điện.'],1,
+      'Cầu muối chỉ cho <b>các ion</b> di chuyển qua để trung hòa điện tích và đóng kín mạch; dòng electron chỉ chạy ở dây dẫn mạch ngoài.',
+      'Không có electron tự do chạy bên trong cầu muối.'],
+    ['d1_q39','t3','Câu 39','Trong quá trình điện phân dung dịch Pb(NO<sub>3</sub>)<sub>2</sub> với các điện cực trơ, ion Pb<sup>2+</sup> di chuyển về',
+      ['cathode và bị oxi hóa.','anode và bị oxi hóa.','cathode và bị khử.','anode và bị khử.'],2,
+      'Cation Pb<sup>2+</sup> di chuyển về cực âm (<b>cathode</b>) và nhận electron (<b>bị khử</b>): Pb<sup>2+</sup> + 2e ⟶ Pb.',
+      'Ghi nhớ: Cation về Cathode và bị Khử.'],
+    ['d1_q40','t3','Câu 40','Cho biết sức điện động chuẩn của pin Cu-Ag là 0,459 V; thế điện cực chuẩn của các cặp Cu<sup>2+</sup>/Cu là +0,340 V; Fe<sup>2+</sup>/Fe là −0,440 V. Sức điện động chuẩn của pin Fe-Ag là',
+      ['0,581 V.','1,239 V.','0,262 V.','1,658 V.'],1,
+      '• Từ pin Cu–Ag: E°(Ag<sup>+</sup>/Ag) = 0,459 + 0,340 = +0,799 V.<br>• Sức điện động chuẩn của pin Fe–Ag: E°<sub>pin</sub> = 0,799 − (−0,440) = <b>1,239 V</b>.',
+      'Chú ý đổi dấu chính xác khi trừ giá trị âm E°(Fe<sup>2+</sup>/Fe) = −0,440 V.']
+  ];
+
+  const MCQS = RAW_MCQ.map(r => ({
+    id: r[0], tab: r[1], num: r[2], q: r[3],
+    opts: r[4].map((t, i) => ({ k: KEYS[i], t, isCorrect: i === r[5] })),
+    exp: r[6], note: r[7] || ''
+  }));
+  const TOTAL_ITEMS = MCQS.length;
+  const ORIG_MCQ_IDS = MCQS.map(q => q.id);
+  const ORIG_OPTS_MAP = {};
+  MCQS.forEach(q => { ORIG_OPTS_MAP[q.id] = q.opts.map(o => ({ k: o.k, t: o.t, isCorrect: Boolean(o.isCorrect) })); });
+  const HIST_KEY = 'hoa12_de01_40cau_hist_v1';
+
+  let curTab = 'all', filterWrong = false, statusFilter = 'none', retryIds = new Set();
+  let answers = {}, showExp = {}, noteOpen = {}, isSubmitted = false, isShuffledOrder = false, shuffleSummaryText = '';
+  let qmapFilter = 'none', showHistPanel = false, confirmClearHist = false, toastTimer = null;
+  let timerMode = 'up', timerRunning = false, timerInterval = null, elapsedSec = 0, countdownTarget = 50 * 60, remainingSec = 50 * 60;
+
+  function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function updateTimerUI() {
+    const disp = document.getElementById('timer-display'), wrap = document.getElementById('timer-wrap'), btn = document.getElementById('btn-timer-toggle');
+    disp.textContent = fmtTime(timerMode === 'up' ? elapsedSec : remainingSec);
+    btn.textContent = timerRunning ? '⏸ Tạm dừng' : (elapsedSec > 0 ? '▶ Tiếp tục' : '▶ Bắt đầu');
+    wrap.classList.toggle('warn', timerMode === 'down' && remainingSec < 300 && remainingSec > 0);
+  }
+  function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerRunning = false; updateTimerUI(); }
+  function startTimer() {
+    if (timerMode === 'down' && remainingSec <= 0) return;
+    if (timerInterval) clearInterval(timerInterval);
+    timerRunning = true;
+    timerInterval = setInterval(() => {
+      elapsedSec++;
+      if (timerMode === 'down') {
+        remainingSec--;
+        if (remainingSec <= 0) { remainingSec = 0; stopTimer(); document.getElementById('modal-timeout').classList.add('open'); updateStats(); return; }
+      }
+      updateTimerUI();
+    }, 1000);
+    updateTimerUI();
+  }
+  function resetTimer() { stopTimer(); elapsedSec = 0; remainingSec = countdownTarget; updateTimerUI(); }
+  function autoStartTimerIfNeeded() { if (!timerRunning && Object.keys(answers).length < TOTAL_ITEMS && (timerMode === 'up' || remainingSec > 0)) startTimer(); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function showToast(msg, ico) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-txt').textContent = msg; document.getElementById('toast-ico').textContent = ico || '✅';
+    t.classList.add('show'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+  function buildStructuredExp(q, correctFull) {
+    return `<div class="exp-struct">
+      <div class="exp-row"><span class="exp-lbl">1. Đáp án đúng:</span> <span class="exp-ans-val">${correctFull}</span></div>
+      <div class="exp-row"><span class="exp-lbl">2. Giải thích:</span> ${q.exp}</div>
+      ${q.note ? `<div class="exp-note"><span class="exp-lbl">3. Lưu ý:</span> ${q.note}</div>` : ''}
+    </div>`;
+  }
+
+  function buildMCQCard(q, badgeCls) {
+    const resp = answers[q.id], locked = Boolean(resp), correctOpt = q.opts.find(o => o.isCorrect);
+    const correctKey = correctOpt ? correctOpt.k : '', correctFull = correctOpt ? `${correctOpt.k}. ${correctOpt.t}` : correctKey;
+    const card = document.createElement('article');
+    let stCls = ' topic-' + badgeCls + (resp ? (resp.ok ? ' st-card-ok' : ' st-card-err') : (isSubmitted ? ' st-card-unanswered' : ''));
+    card.className = 'q-card' + stCls; card.id = 'card_' + q.id;
+    const optsHtml = q.opts.map(o => {
+      let cls = 'opt-btn', mark = '';
+      if (resp) {
+        if (o.k === resp.choice) cls += ' is-selected';
+        if (o.isCorrect) { cls += ' is-ok'; mark = '<span class="opt-mark" style="color:#059669;">✓ Đúng</span>'; }
+        else if (o.k === resp.choice && !resp.ok) { cls += ' is-err'; mark = '<span class="opt-mark" style="color:#DC2626;">✗ Sai</span>'; }
+        else cls += ' is-dim';
+      }
+      return `<button type="button" class="${cls}" data-act="mcq" data-id="${q.id}" data-key="${o.k}" ${locked ? 'disabled' : ''}>
+        <span class="opt-key">${o.k}</span><span>${o.t}</span>${mark}
+      </button>`;
+    }).join('');
+    let fbHtml = '';
+    if (resp) {
+      const structHtml = buildStructuredExp(q, correctFull);
+      if (resp.ok) {
+        const expOpen = Boolean(showExp[q.id]);
+        fbHtml = `<div class="ok-bar"><span>✓ Chính xác! Đáp án đúng là ${correctKey}.</span>
+          <button type="button" class="btn-exp-toggle" data-act="toggle-exp" data-id="${q.id}">${expOpen ? 'Ẩn giải thích' : '💡 Xem giải thích'}</button></div>
+          ${expOpen ? `<div class="exp-box">${structHtml}</div>` : ''}`;
+      } else {
+        fbHtml = `<div class="exp-box"><div class="exp-title">💡 Xem giải thích chi tiết (Em đã chọn: ${resp.choice})</div>${structHtml}</div>`;
+      }
+    }
+    card.innerHTML = `<div class="q-head"><span class="q-badge ${badgeCls}">${q.num}</span><div class="q-text">${q.q}</div></div><div class="mcq-grid">${optsHtml}</div>${fbHtml}`;
+    return card;
+  }
+
+  function render() {
+    document.querySelectorAll('#tabs-bar .tab-btn').forEach(b => {
+      const t = b.getAttribute('data-tab');
+      b.classList.remove('active-all','active-t1','active-t2','active-t3');
+      if (!filterWrong && statusFilter === 'none' && t === curTab) b.classList.add('active-' + t);
+    });
+    const shufSlot = document.getElementById('shuffle-banner-slot');
+    if (isShuffledOrder) {
+      shufSlot.innerHTML = `<div class="shuffle-banner"><span>🔀 Đang bật chế độ đảo đề: ${esc(shuffleSummaryText)}.</span><button type="button" class="btn btn-reset" id="btn-banner-restore">↩️ Khôi phục gốc</button></div>`;
+      document.getElementById('btn-banner-restore').addEventListener('click', restoreOriginalOrder);
+    } else shufSlot.innerHTML = '';
+
+    const retrySlot = document.getElementById('retry-banner-slot');
+    if (filterWrong) {
+      retrySlot.innerHTML = `<div class="retry-banner"><div><h3>🔄 Đang luyện lại các câu làm sai</h3><p>Chỉ các câu làm sai được mở khóa để em làm lại.</p></div><button type="button" class="btn btn-dark" id="btn-exit-retry">← Quay lại toàn bộ đề</button></div>`;
+      document.getElementById('btn-exit-retry').addEventListener('click', () => { filterWrong = false; retryIds.clear(); render(); });
+    } else if (statusFilter !== 'none') {
+      const lbl = { ok:'✅ Đang lọc: Các câu đã làm đúng', wrong:'❌ Đang lọc: Các câu làm sai', unanswered:'⏳ Đang lọc: Các câu chưa làm' }[statusFilter];
+      retrySlot.innerHTML = `<div class="shuffle-banner"><span>${lbl}</span><button type="button" class="btn btn-dark" id="btn-exit-sf">← Hiện tất cả câu hỏi</button></div>`;
+      document.getElementById('btn-exit-sf').addEventListener('click', () => { statusFilter = 'none'; render(); });
+    } else retrySlot.innerHTML = '';
+
+    const noteSlot = document.getElementById('note-slot');
+    if (!filterWrong && statusFilter === 'none' && NOTES[curTab]) {
+      const n = NOTES[curTab], isOpen = Boolean(noteOpen[curTab]);
+      noteSlot.innerHTML = `<div class="note-box"><button type="button" class="note-toggle" id="btn-note-toggle"><span>${n.title}</span><span>${isOpen ? '▲ Thu gọn' : '▼ Mở xem'}</span></button><div class="note-body ${isOpen ? 'open' : ''}">${n.html}</div></div>`;
+      document.getElementById('btn-note-toggle').addEventListener('click', () => { noteOpen[curTab] = !noteOpen[curTab]; render(); });
+    } else noteSlot.innerHTML = '';
+
+    const root = document.getElementById('quiz-root'); root.innerHTML = ''; let visibleCount = 0;
+    function matchSt(id) {
+      if (filterWrong) return retryIds.has(id);
+      if (statusFilter === 'ok') return Boolean(answers[id] && answers[id].ok);
+      if (statusFilter === 'wrong') return Boolean(answers[id] && !answers[id].ok);
+      if (statusFilter === 'unanswered') return !answers[id];
+      return true;
+    }
+    [{ key:'t1', title:'🧬 PHẦN I · HỢP CHẤT CHỨA NITROGEN' }, { key:'t2', title:'🧴 PHẦN II · POLYMER & VẬT LIỆU' }, { key:'t3', title:'🔋 PHẦN III · PIN ĐIỆN & ĐIỆN PHÂN' }].forEach(pm => {
+      if (!filterWrong && statusFilter === 'none' && curTab !== 'all' && curTab !== pm.key) return;
+      const list = MCQS.filter(q => q.tab === pm.key && matchSt(q.id));
+      if (!list.length) return;
+      visibleCount += list.length;
+      const sb = document.createElement('div'); sb.className = 'sec-banner ' + pm.key;
+      sb.innerHTML = `<span>${pm.title}</span><span>${list.length} câu</span>`;
+      root.appendChild(sb);
+      list.forEach(q => root.appendChild(buildMCQCard(q, pm.key)));
+    });
+
+    if ((filterWrong || statusFilter !== 'none') && visibleCount === 0) {
+      root.innerHTML = `<div class="empty-box"><div style="font-size:40px;margin-bottom:8px;">📋</div><h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Không có câu hỏi nào trong mục đang lọc!</h3><button type="button" class="btn btn-dark" id="btn-empty-back">← Quay lại toàn bộ đề</button></div>`;
+      document.getElementById('btn-empty-back').addEventListener('click', () => { filterWrong = false; statusFilter = 'none'; retryIds.clear(); render(); });
+    }
+    if (!filterWrong && statusFilter === 'none') {
+      const subZone = document.createElement('div'); subZone.className = 'submit-zone';
+      subZone.innerHTML = `<div><div style="font-weight:800;font-size:14.5px;color:#0F172A;">${isSubmitted ? '✅ Đã nộp bài! Câu đúng (xanh), sai (đỏ) và chưa làm (xám) đã được đánh dấu.' : '📝 Hoàn thành bài làm và bấm Nộp bài để đánh dấu trạng thái toàn bộ Đề số 01'}</div><div style="font-size:12.5px;color:#64748B;margin-top:2px;">Các câu chưa làm (màu xám) vẫn được mở khóa để em tiếp tục hoàn thiện.</div></div><button type="button" class="btn btn-submit" id="btn-bottom-submit">📩 Nộp bài &amp; Xem kết quả</button>`;
+      root.appendChild(subZone);
+      document.getElementById('btn-bottom-submit').addEventListener('click', submitQuiz);
+    }
+    updateStats();
+  }
+
+  function submitQuiz() { isSubmitted = true; stopTimer(); render(); openResultsModal(); showToast('Đã nộp bài Đề số 01!', '📩'); }
+  function calcGroup(list) { let done = 0, ok = 0, err = 0; list.forEach(q => { const r = answers[q.id]; if (r) { done++; if (r.ok) ok++; else err++; } }); return { total: list.length, done, ok, err }; }
+  function updateStats() {
+    const st = calcGroup(MCQS);
+    if (st.done === TOTAL_ITEMS && timerRunning) { stopTimer(); showToast('Chúc mừng em đã hoàn thành 100% Đề số 01!', '🎉'); }
+    const scoreStr = ((st.ok / TOTAL_ITEMS) * 10).toFixed(2).replace('.', ',');
+    document.getElementById('st-done').textContent = st.done;
+    document.getElementById('st-ok').textContent = st.ok;
+    document.getElementById('st-err').textContent = st.err;
+    document.getElementById('st-score').textContent = scoreStr;
+    document.getElementById('fab-score').textContent = scoreStr + 'đ';
+    document.getElementById('btn-wrong-filter').classList.toggle('has-err', st.err > 0);
+    document.getElementById('wrong-tag').style.display = st.err > 0 ? 'inline-block' : 'none';
+  }
+
+  function loadHistory() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveHistory(arr) { try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 20))); return true; } catch (e) { return false; } }
+  function getOverviewData() {
+    const parts = [
+      { key:'t1', label:'Phần I · Hợp chất chứa Nitrogen', color:'#0D9488', st:calcGroup(MCQS.filter(q => q.tab === 't1')) },
+      { key:'t2', label:'Phần II · Polymer & Vật liệu', color:'#2563EB', st:calcGroup(MCQS.filter(q => q.tab === 't2')) },
+      { key:'t3', label:'Phần III · Pin điện & Điện phân', color:'#EA580C', st:calcGroup(MCQS.filter(q => q.tab === 't3')) }
+    ];
+    let done = 0, ok = 0, err = 0; parts.forEach(p => { done += p.st.done; ok += p.st.ok; err += p.st.err; });
+    return { total: TOTAL_ITEMS, done, ok, err, un: TOTAL_ITEMS - done, score: (ok / TOTAL_ITEMS) * 10, parts };
+  }
+  function jumpToQuestion(cardId, tabKey) {
+    document.getElementById('modal-results').classList.remove('open');
+    filterWrong = false; statusFilter = 'none'; retryIds.clear();
+    if (curTab !== 'all' && curTab !== tabKey) curTab = tabKey;
+    render();
+    setTimeout(() => { const el = document.getElementById('card_' + cardId); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('q-flash'); setTimeout(() => el.classList.remove('q-flash'), 1500); } }, 60);
+  }
+  function copyReportText() {
+    const d = getOverviewData(), stuName = document.getElementById('stu-name').value.trim() || 'Chưa nhập tên', stuCls = document.getElementById('stu-cls').value.trim() || 'Chưa nhập lớp';
+    const lines = ['=== BẢNG KẾT QUẢ HỌC TẬP – ĐỀ SỐ 01 HÓA HỌC 12 ===', `Học sinh: ${stuName} | Lớp: ${stuCls}`, `Thời gian: ${fmtTime(elapsedSec)} | Điểm: ${d.score.toFixed(2).replace('.', ',')}/10 (${d.done}/40 câu)`];
+    d.parts.forEach(p => lines.push(`- ${p.label}: ${Math.round((p.st.ok / p.st.total) * 100)}% (${p.st.ok}/${p.st.total})`));
+    const ta = document.createElement('textarea'); ta.value = lines.join('\n'); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Đã sao chép báo cáo kết quả!', '📋'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function renderResultsDashboard() {
+    const d = getOverviewData(), stuName = document.getElementById('stu-name').value.trim() || 'Chưa nhập tên', stuCls = document.getElementById('stu-cls').value.trim() || 'Chưa nhập lớp', scoreStr = d.score.toFixed(2).replace('.', ',');
+    const topicBarsHtml = d.parts.map(p => {
+      const pctOk = Math.round((p.st.ok / p.st.total) * 100);
+      return `<div class="tbar-item"><div class="tbar-top"><span class="tbar-name">${p.label}</span><span class="tbar-pct">${pctOk}% <small>(${p.st.ok}/${p.st.total})</small></span></div><div class="prog-track"><div class="prog-fill" style="width:${pctOk}%;background:${p.color};"></div></div></div>`;
+    }).join('');
+    let drawerHtml = '';
+    if (qmapFilter !== 'none') {
+      const titles = { ok:`✅ Các câu đã làm đúng (${d.ok})`, wrong:`❌ Các câu làm sai (${d.err})`, unanswered:`⏳ Các câu chưa làm (${d.un})` };
+      const groups = d.parts.map(p => {
+        const cells = [];
+        MCQS.filter(q => q.tab === p.key).forEach(q => {
+          const st = answers[q.id] ? (answers[q.id].ok ? 'ok' : 'err') : 'unanswered';
+          if ((qmapFilter === 'ok' && st !== 'ok') || (qmapFilter === 'wrong' && st !== 'err') || (qmapFilter === 'unanswered' && st !== 'unanswered')) return;
+          cells.push(`<button type="button" class="qmap-cell ${st==='ok'?'st-ok':(st==='err'?'st-err':'st-un')}" data-jump="${q.id}" data-jtab="${p.key}">${q.num}</button>`);
+        });
+        return { title: p.label, html: cells.join('') };
+      }).filter(g => g.html.length > 0);
+      drawerHtml = `<div class="qmap-drawer" id="qmap-drawer-box"><div class="qmap-drawer-head"><span>${titles[qmapFilter]}</span><div style="display:flex;gap:6px;">${groups.length?'<button type="button" class="t-btn" id="btn-apply-sheet-filter" style="background:#0F172A;color:#fff;border-color:#0F172A;">📋 Lọc hiện trên phiếu</button>':''}<button type="button" class="t-btn" id="btn-close-qmap">✕ Đóng</button></div></div>${groups.length ? groups.map(g=>`<div class="qmap-group"><div class="qmap-gtitle">${g.title}</div><div class="qmap-grid">${g.html}</div></div>`).join('') : '<div style="font-size:13px;color:#64748B;">Không có câu hỏi nào trong mục này.</div>'}</div>`;
+    }
+    const hist = loadHistory();
+    let histDrawerHtml = '';
+    if (showHistPanel) {
+      const rows = hist.length ? `<div class="sum-tbl-wrap" style="margin-top:8px;"><table class="sum-tbl"><thead><tr><th>Thời điểm</th><th>Học sinh</th><th>Đã làm</th><th>Điểm</th><th>Thời gian</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.time)}</td><td>${esc(h.name)} (${esc(h.cls)})</td><td>${h.done}/40</td><td style="font-weight:800;color:#15803D;">${esc(h.score)}/10</td><td>${esc(h.dur)}</td></tr>`).join('')}</tbody></table></div>` : '<div style="font-size:13px;color:#64748B;margin-top:6px;">Chưa có lịch sử lưu.</div>';
+      const clr = hist.length ? (confirmClearHist ? '<span class="inline-confirm">Xóa? <button type="button" class="t-btn" id="btn-yes-clear-hist" style="background:#DC2626;color:#fff;">Xóa</button><button type="button" class="t-btn" id="btn-no-clear-hist">Hủy</button></span>' : '<button type="button" class="t-btn" id="btn-ask-clear-hist">🗑️ Xóa</button>') : '';
+      histDrawerHtml = `<div class="hist-wrap"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;"><span>🕒 Lịch sử Đề số 01</span><div style="display:flex;gap:6px;">${clr}<button type="button" class="t-btn" id="btn-hide-hist">Ẩn</button></div></div>${rows}</div>`;
+    }
+    const box = document.getElementById('results-dash-content');
+    box.innerHTML = `<div class="dash-head"><h2>📊 Bảng kết quả học tập · Đề số 01</h2><button type="button" class="dash-close" id="btn-close-dash">✕</button></div>
+      <div class="dash-body">
+        <div class="dash-meta-line"><span>👤 <b>${esc(stuName)}</b> • Lớp: <b>${esc(stuCls)}</b></span><span>⏱ Thời gian làm bài: <b>${fmtTime(elapsedSec)}</b></span></div>
+        <div class="dash-metrics-2col"><div class="metric-block"><div class="metric-lbl">Điểm số</div><div class="metric-val-score">${scoreStr}</div><div class="metric-sub">/ 10 điểm</div></div><div class="metric-block"><div class="metric-lbl">Hoàn thành</div><div class="metric-val-done">${d.done}/40</div><div class="metric-sub">Câu đã trả lời</div></div></div>
+        <div><div class="dash-sec-title">Kết quả theo chủ đề</div><div class="topic-bars">${topicBarsHtml}</div></div>
+        <hr class="dash-divider">
+        <div><div class="dash-sec-title">Thao tác nhanh</div><div class="action-pills">
+          <button type="button" class="apill apill-ok ${qmapFilter==='ok'?'active':''}" data-qmf="ok">Xem câu đúng (${d.ok})</button>
+          <button type="button" class="apill apill-err ${qmapFilter==='wrong'?'active':''}" data-qmf="wrong">Xem câu sai (${d.err})</button>
+          <button type="button" class="apill apill-un ${qmapFilter==='unanswered'?'active':''}" data-qmf="unanswered">Xem câu chưa làm (${d.un})</button>
+          <button type="button" class="apill apill-retry" id="btn-dash-retry" ${d.err===0?'disabled':''}>Luyện lại câu sai</button>
+        </div>${drawerHtml}</div>${histDrawerHtml}
+      </div>
+      <div class="dash-foot"><div style="display:flex;gap:6px;"><button type="button" class="t-btn" id="btn-save-hist">💾 Lưu kết quả</button><button type="button" class="t-btn" id="btn-toggle-hist">🕒 Lịch sử (${hist.length})</button></div><div style="display:flex;gap:6px;"><button type="button" class="t-btn" id="btn-dash-copy">📋 Sao chép</button><button type="button" class="t-btn" id="btn-dash-print">🖨️ In phiếu</button></div></div>`;
+    document.getElementById('btn-close-dash').addEventListener('click', () => document.getElementById('modal-results').classList.remove('open'));
+    document.getElementById('btn-dash-retry').addEventListener('click', () => { document.getElementById('modal-results').classList.remove('open'); activateWrongRetry(); });
+    document.getElementById('btn-dash-copy').addEventListener('click', copyReportText);
+    document.getElementById('btn-dash-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-toggle-hist').addEventListener('click', () => { showHistPanel = !showHistPanel; renderResultsDashboard(); });
+    if (document.getElementById('btn-hide-hist')) document.getElementById('btn-hide-hist').addEventListener('click', () => { showHistPanel = false; renderResultsDashboard(); });
+    document.getElementById('btn-save-hist').addEventListener('click', () => { const list = loadHistory(); list.unshift({ time: new Date().toLocaleString('vi-VN'), name: stuName, cls: stuCls, done: d.done, score: scoreStr, dur: fmtTime(elapsedSec) }); saveHistory(list); confirmClearHist = false; showHistPanel = true; renderResultsDashboard(); showToast('Đã lưu kết quả Đề số 01!', '💾'); });
+    if (document.getElementById('btn-ask-clear-hist')) document.getElementById('btn-ask-clear-hist').addEventListener('click', () => { confirmClearHist = true; renderResultsDashboard(); });
+    if (document.getElementById('btn-yes-clear-hist')) document.getElementById('btn-yes-clear-hist').addEventListener('click', () => { saveHistory([]); confirmClearHist = false; renderResultsDashboard(); });
+    if (document.getElementById('btn-no-clear-hist')) document.getElementById('btn-no-clear-hist').addEventListener('click', () => { confirmClearHist = false; renderResultsDashboard(); });
+    if (document.getElementById('btn-close-qmap')) document.getElementById('btn-close-qmap').addEventListener('click', () => { qmapFilter = 'none'; renderResultsDashboard(); });
+    if (document.getElementById('btn-apply-sheet-filter')) document.getElementById('btn-apply-sheet-filter').addEventListener('click', () => { statusFilter = qmapFilter; filterWrong = false; retryIds.clear(); document.getElementById('modal-results').classList.remove('open'); render(); window.scrollTo({ top:0, behavior:'smooth' }); });
+    box.querySelectorAll('.apill[data-qmf]').forEach(b => b.addEventListener('click', () => { const m = b.getAttribute('data-qmf'); qmapFilter = (qmapFilter === m) ? 'none' : m; renderResultsDashboard(); if (qmapFilter !== 'none') setTimeout(() => { const dr = document.getElementById('qmap-drawer-box'); if (dr) dr.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 30); }));
+    box.querySelectorAll('.qmap-cell').forEach(b => b.addEventListener('click', () => jumpToQuestion(b.getAttribute('data-jump'), b.getAttribute('data-jtab'))));
+  }
+  function openResultsModal() { confirmClearHist = false; qmapFilter = 'none'; renderResultsDashboard(); document.getElementById('modal-results').classList.add('open'); }
+
+  document.getElementById('quiz-root').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+    const act = btn.getAttribute('data-act'), id = btn.getAttribute('data-id');
+    if (act === 'mcq' && !answers[id]) {
+      const q = MCQS.find(x => x.id === id); if (!q) return;
+      autoStartTimerIfNeeded(); const key = btn.getAttribute('data-key'), chosen = q.opts.find(o => o.k === key);
+      answers[id] = { choice: key, ok: Boolean(chosen && chosen.isCorrect) }; render();
+    } else if (act === 'toggle-exp') { showExp[id] = !showExp[id]; render(); }
+  });
+  document.getElementById('tabs-bar').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (!b) return; filterWrong = false; statusFilter = 'none'; retryIds.clear(); curTab = b.getAttribute('data-tab'); render(); });
+  function activateWrongRetry() {
+    const wrongKeys = Object.keys(answers).filter(id => !answers[id].ok);
+    if (!wrongKeys.length) { showToast('Tuyệt vời! Hiện chưa có câu làm sai nào.', '🎉'); return; }
+    retryIds = new Set(wrongKeys); wrongKeys.forEach(id => { delete answers[id]; delete showExp[id]; }); filterWrong = true; statusFilter = 'none'; render(); window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  document.getElementById('btn-wrong-filter').addEventListener('click', activateWrongRetry);
+
+  function fisherYates(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+  function applyQuestionShuffle() {
+    const doQs = document.getElementById('chk-shuf-qs').checked, doOpts = document.getElementById('chk-shuf-opts').checked, doReset = document.getElementById('chk-shuf-reset').checked;
+    if (!doQs && !doOpts) { showToast('Chọn ít nhất 1 tùy chọn đảo đề!', '⚠️'); return; }
+    const tags = [];
+    if (doQs) {
+      const g1 = fisherYates(MCQS.filter(q => q.tab === 't1')), g2 = fisherYates(MCQS.filter(q => q.tab === 't2')), g3 = fisherYates(MCQS.filter(q => q.tab === 't3'));
+      MCQS.length = 0; g1.concat(g2, g3).forEach((q, idx) => { q.num = 'Câu ' + (idx + 1); MCQS.push(q); }); tags.push('Thứ tự câu hỏi');
+    }
+    if (doOpts) {
+      const targets = []; for (let i = 0; i < MCQS.length; i++) targets.push(i % 4); fisherYates(targets);
+      for (let i = 3; i < MCQS.length; i++) if (targets[i]===targets[i-1]&&targets[i]===targets[i-2]&&targets[i]===targets[i-3]) for (let k = i+1; k < MCQS.length; k++) if (targets[k]!==targets[i]) { [targets[i], targets[k]] = [targets[k], targets[i]]; break; }
+      MCQS.forEach((q, idx) => {
+        const cObj = q.opts.find(o => o.isCorrect), wObjs = fisherYates(q.opts.filter(o => !o.isCorrect)), placed = []; let w = 0;
+        for (let p = 0; p < 4; p++) { const it = (p === targets[idx]) ? cObj : wObjs[w++]; placed.push({ k: KEYS[p], t: it.t, isCorrect: Boolean(it.isCorrect) }); }
+        q.opts = placed;
+      });
+      tags.push('Đáp án A–D cân bằng');
+    }
+    if (doReset) { answers = {}; showExp = {}; filterWrong = false; statusFilter = 'none'; retryIds.clear(); isSubmitted = false; }
+    isShuffledOrder = true; shuffleSummaryText = tags.join(' • '); document.getElementById('modal-qshuffle').classList.remove('open'); render();
+  }
+  function restoreOriginalOrder() {
+    const map = {}; MCQS.forEach(q => map[q.id] = q); MCQS.length = 0;
+    ORIG_MCQ_IDS.forEach((id, idx) => { const q = map[id]; if (q) { q.num = 'Câu ' + (idx + 1); q.opts = ORIG_OPTS_MAP[id].map(o => ({ k: o.k, t: o.t, isCorrect: Boolean(o.isCorrect) })); MCQS.push(q); } });
+    isShuffledOrder = false; document.getElementById('modal-qshuffle').classList.remove('open'); render();
+  }
+
+  const mQ = document.getElementById('modal-qshuffle'), mRes = document.getElementById('modal-results'), mRst = document.getElementById('modal-reset'), mTo = document.getElementById('modal-timeout');
+  function syncPills() { const a = document.getElementById('chk-shuf-qs').checked, b = document.getElementById('chk-shuf-opts').checked; document.getElementById('btn-qmode-all').classList.toggle('active', a && b); document.getElementById('btn-qmode-opts').classList.toggle('active', !a && b); }
+  document.getElementById('btn-qmode-all').addEventListener('click', () => { document.getElementById('chk-shuf-qs').checked = true; document.getElementById('chk-shuf-opts').checked = true; syncPills(); });
+  document.getElementById('btn-qmode-opts').addEventListener('click', () => { document.getElementById('chk-shuf-qs').checked = false; document.getElementById('chk-shuf-opts').checked = true; syncPills(); });
+  ['chk-shuf-qs','chk-shuf-opts'].forEach(id => document.getElementById(id).addEventListener('change', syncPills));
+  document.getElementById('btn-qshuffle').addEventListener('click', () => { document.getElementById('chk-reset-wrap').style.display = Object.keys(answers).length ? 'flex' : 'none'; document.getElementById('btn-restore-order').style.display = isShuffledOrder ? 'inline-flex' : 'none'; syncPills(); mQ.classList.add('open'); });
+  document.getElementById('cancel-qshuffle').addEventListener('click', () => mQ.classList.remove('open'));
+  document.getElementById('confirm-qshuffle').addEventListener('click', applyQuestionShuffle);
+  document.getElementById('btn-restore-order').addEventListener('click', restoreOriginalOrder);
+  document.getElementById('btn-results').addEventListener('click', openResultsModal);
+  document.getElementById('btn-submit-all').addEventListener('click', submitQuiz);
+  document.getElementById('btn-reset').addEventListener('click', () => mRst.classList.add('open'));
+  document.getElementById('cancel-reset').addEventListener('click', () => mRst.classList.remove('open'));
+  document.getElementById('confirm-reset').addEventListener('click', () => { answers = {}; showExp = {}; filterWrong = false; statusFilter = 'none'; retryIds.clear(); isSubmitted = false; resetTimer(); mRst.classList.remove('open'); render(); window.scrollTo({ top:0, behavior:'smooth' }); });
+  document.getElementById('close-timeout').addEventListener('click', () => mTo.classList.remove('open'));
+  document.getElementById('goto-summary').addEventListener('click', () => { mTo.classList.remove('open'); openResultsModal(); });
+  [mQ, mRes, mRst, mTo].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+  document.getElementById('btn-timer-toggle').addEventListener('click', () => timerRunning ? stopTimer() : startTimer());
+  document.getElementById('btn-mode-up').addEventListener('click', function () { timerMode = 'up'; this.classList.add('active'); document.getElementById('btn-mode-down').classList.remove('active'); document.getElementById('timer-presets').classList.remove('show'); updateTimerUI(); });
+  document.getElementById('btn-mode-down').addEventListener('click', function () { timerMode = 'down'; this.classList.add('active'); document.getElementById('btn-mode-up').classList.remove('active'); document.getElementById('timer-presets').classList.add('show'); if (remainingSec <= 0) remainingSec = countdownTarget; updateTimerUI(); });
+  document.getElementById('timer-presets').addEventListener('click', e => { const b = e.target.closest('button[data-min]'); if (!b) return; const m = parseInt(b.getAttribute('data-min'), 10); document.getElementById('custom-min').value = m; countdownTarget = m * 60; remainingSec = countdownTarget; updateTimerUI(); });
+  document.getElementById('custom-min').addEventListener('change', function () { let m = Math.min(180, Math.max(1, parseInt(this.value, 10) || 50)); this.value = m; countdownTarget = m * 60; remainingSec = countdownTarget; updateTimerUI(); });
+
+  updateTimerUI(); render();
+});
+</script>
+</body>
+</html>

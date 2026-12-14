@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHIẾU BÀI TẬP TƯƠNG TÁC – ĐỀ SỐ 03 HÓA HỌC 12 (40 CÂU)</title>
+<style>
+:root{
+  --bg:#F7FAFC;--card:#FFFFFF;--text:#1E293B;--muted:#64748B;--bd:#E2E8F0;
+  --t1:#0D9488;--t1-bg:#CCFBF1;--t1-soft:#F0FDFA;
+  --t2:#2563EB;--t2-bg:#DBEAFE;--t2-soft:#EFF6FF;
+  --t3:#EA580C;--t3-bg:#FFEDD5;--t3-soft:#FFF7ED;
+  --ok:#10B981;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--ok-txt:#065F46;
+  --err:#EF4444;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--err-txt:#991B1B;
+  --exp-bg:#FFFBEB;--exp-bd:#F59E0B;--exp-txt:#B45309;
+  --ind:#4F46E5;--ind-bg:#EEF2FF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:88px}
+sub,sup{font-size:.74em;line-height:0}
+.container{width:100%;max-width:1020px;margin:0 auto;padding:0 16px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#FFF7ED 0%,#EFF6FF 55%,#F5F3FF 100%);color:#0F172A;border-bottom:1px solid #E2E8F0;padding:18px 0}
+.hero-badge{display:inline-block;background:#E2E8F0;color:#334155;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:6px}
+.hero h1{font-size:clamp(18px,2.8vw,24px);font-weight:800;line-height:1.3}
+.hero p{font-size:13.5px;color:#475569;margin-top:4px}
+
+/* STICKY BAR */
+.sticky-bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);box-shadow:0 3px 12px rgba(15,23,42,.06);padding:10px 0}
+.bar-stack{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bar-brand{font-size:14px;font-weight:800;color:#0F172A;display:flex;align-items:center;gap:6px}
+.stu-inputs{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px;justify-content:flex-end}
+.inp{padding:6px 11px;border:1.5px solid var(--bd);border-radius:10px;font-size:13.5px;background:#F8FAFC;color:var(--text);outline:none;font-family:inherit}
+.inp:focus{border-color:var(--t2);background:#fff}
+.inp-name{flex:2 1 160px;max-width:240px}
+.inp-cls{flex:1 1 84px;max-width:115px}
+
+/* TIMER */
+.timer-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#F8FAFC;border:1.5px solid var(--bd);border-radius:12px;padding:5px 9px}
+.timer-display{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;font-weight:800;color:#0F172A;min-width:54px;text-align:center;padding:2px 6px;border-radius:8px;background:#fff;border:1px solid var(--bd)}
+.timer-wrap.warn{background:#FFF7ED;border-color:#FB923C;animation:pulseWarn 1.2s infinite}
+.timer-wrap.warn .timer-display{color:#DC2626;border-color:#FCA5A5;background:#FEF2F2}
+@keyframes pulseWarn{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.28)}50%{box-shadow:0 0 0 5px rgba(239,68,68,.08)}}
+.t-btn{padding:4px 8px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.t-btn.active{background:#0F172A;color:#fff;border-color:#0F172A}
+.t-presets{display:none;align-items:center;gap:4px;flex-wrap:wrap}
+.t-presets.show{display:inline-flex}
+.t-custom{width:50px;padding:3px 6px;border-radius:7px;border:1px solid #CBD5E1;font-size:12px;font-family:inherit;text-align:center}
+
+/* STATS & ACTIONS */
+.stats-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;font-size:12.5px;font-weight:700;border:1.5px solid transparent}
+.pill-done{background:#F1F5F9;color:#334155;border-color:#CBD5E1}
+.pill-ok{background:var(--ok-bg);color:var(--ok-txt);border-color:var(--ok-bd)}
+.pill-wrong{background:var(--err-bg);color:var(--err-txt);border:1.5px solid var(--err-bd);cursor:pointer;font-family:inherit;transition:.16s}
+.pill-wrong:hover{background:#FEE2E2}
+.pill-wrong.has-err{border-color:var(--err);box-shadow:0 0 0 3px rgba(239,68,68,.16)}
+.pill-score{background:var(--ind);color:#fff}
+.wrong-tag{background:var(--err);color:#fff;font-size:10.5px;padding:1px 6px;border-radius:6px}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-qshuf{background:#F5F3FF;color:#6D28D9;border-color:#DDD6FE}
+.btn-qshuf:hover{background:#EDE9FE}
+.btn-result{background:#ECFDF5;color:#047857;border-color:#6EE7B7}
+.btn-result:hover{background:#D1FAE5}
+.btn-reset{background:#F8FAFC;color:#475569;border-color:#CBD5E1}
+.btn-reset:hover{background:#E2E8F0;color:#0F172A}
+.btn-dark{background:#0F172A;color:#fff}
+
+/* TABS */
+.tabs-bar{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{padding:8px 13px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}
+.tab-btn:hover{background:#F8FAFC}
+.tab-btn.active-all{background:#E2E8F0;color:#0F172A;border-color:#94A3B8}
+.tab-btn.active-t1{background:var(--t1-soft);color:#0F766E;border-color:#5EEAD4}
+.tab-btn.active-t2{background:var(--t2-soft);color:#1D4ED8;border-color:#93C5FD}
+.tab-btn.active-t3{background:var(--t3-soft);color:#C2410C;border-color:#FDBA74}
+
+/* COLLAPSIBLE NOTE */
+.note-box{margin-top:14px;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+.note-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#F8FAFC;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:800;color:#0F172A;text-align:left}
+.note-body{padding:14px 18px;border-top:1px solid var(--bd);font-size:14px;line-height:1.65;display:none}
+.note-body.open{display:block}
+.note-body ul{margin-left:18px}
+.note-body li{margin-bottom:5px}
+
+/* BANNERS */
+.retry-banner{margin-top:14px;padding:14px 18px;border-radius:14px;background:var(--err-bg);border:1.5px solid var(--err-bd);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.retry-banner h3{font-size:15px;font-weight:800;color:var(--err-txt)}
+.retry-banner p{font-size:13px;color:#7F1D1D;margin-top:2px}
+.shuffle-banner{margin-top:12px;padding:10px 16px;border-radius:12px;background:#F5F3FF;border:1.5px solid #DDD6FE;color:#5B21B6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+
+/* SECTION BANNERS */
+.sec-banner{margin-top:16px;padding:11px 16px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:14.5px}
+.sec-banner.t1{background:var(--t1-soft);border:1px solid #99F6E4;color:#0F766E}
+.sec-banner.t2{background:var(--t2-soft);border:1px solid #BFDBFE;color:#1D4ED8}
+.sec-banner.t3{background:var(--t3-soft);border:1px solid #FED7AA;color:#C2410C}
+
+/* CARDS */
+.quiz-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.q-card{background:#FFFFFF;border-radius:16px;border:1.5px solid var(--bd);padding:18px 20px;box-shadow:0 2px 8px rgba(15,23,42,.03);transition:box-shadow .25s,border-color .25s,background-color .25s}
+.q-card.topic-t1{border-left:4px solid #5EEAD4}
+.q-card.topic-t2{border-left:4px solid #93C5FD}
+.q-card.topic-t3{border-left:4px solid #FDBA74}
+.q-card.st-card-ok{background:#F6FEF9;border-color:#6EE7B7;border-left-color:#10B981}
+.q-card.st-card-err{background:#FFF8F8;border-color:#FCA5A5;border-left-color:#EF4444}
+.q-card.st-card-unanswered{background:#F1F5F9;border-color:#94A3B8;border-left-color:#64748B}
+.q-card.q-flash{border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.25),0 8px 24px rgba(79,70,229,.15)}
+
+.q-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px}
+.q-badge{padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.q-badge.t1{background:var(--t1-bg);color:#0F766E}
+.q-badge.t2{background:var(--t2-bg);color:#1D4ED8}
+.q-badge.t3{background:var(--t3-bg);color:#C2410C}
+.q-text{font-size:15px;font-weight:700;color:#0F172A;line-height:1.55;padding-top:1px}
+.rxn-block{margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;font-weight:600;font-size:14px;color:#0F172A;line-height:1.65}
+
+/* 2x2 OPTIONS GRID */
+.mcq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+.opt-btn{display:flex;align-items:center;gap:11px;width:100%;height:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);background:#F8FAFC;color:var(--text);font-size:14.5px;line-height:1.45;font-family:inherit;cursor:pointer;transition:.15s}
+.opt-btn:hover:not(:disabled){background:#F1F5F9;border-color:#94A3B8}
+.opt-btn:disabled{cursor:default}
+.opt-key{width:28px;height:28px;border-radius:8px;background:#fff;border:1.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#334155;flex-shrink:0}
+.opt-mark{margin-left:auto;font-size:12.5px;font-weight:800;white-space:nowrap}
+.opt-btn.is-selected{border:2.5px solid #2563EB;background:#EFF6FF;box-shadow:0 0 0 3px rgba(37,99,235,.16);font-weight:700}
+.opt-btn.is-selected .opt-key{background:#2563EB;border-color:#2563EB;color:#fff}
+.opt-btn.is-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-txt);font-weight:600}
+.opt-btn.is-ok .opt-key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt-btn.is-err{background:var(--err-bg);border-color:var(--err);color:var(--err-txt);font-weight:600}
+.opt-btn.is-err .opt-key{background:var(--err);border-color:var(--err);color:#fff}
+.opt-btn.is-selected.is-ok{border:2.5px solid #059669;box-shadow:0 0 0 3px rgba(16,185,129,.22)}
+.opt-btn.is-selected.is-err{border:2.5px solid #DC2626;box-shadow:0 0 0 3px rgba(239,68,68,.22)}
+.opt-btn.is-dim{opacity:.62;background:#fff}
+
+/* STRUCTURED 3-PART EXPLANATION */
+.ok-bar{margin-top:11px;padding:9px 13px;border-radius:10px;background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok-txt);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.btn-exp-toggle{background:#fff;color:var(--exp-txt);border:1.5px solid #FDE68A;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.exp-box{margin-top:10px;padding:12px 15px;border-radius:12px;background:var(--exp-bg);border:1px solid #FDE68A;border-left:4px solid var(--exp-bd);color:#1E293B;font-size:13.8px;line-height:1.6}
+.exp-title{font-weight:800;color:var(--exp-txt);margin-bottom:6px;font-size:13.5px}
+.exp-struct{display:flex;flex-direction:column;gap:5px}
+.exp-row{line-height:1.55}
+.exp-lbl{font-weight:800;color:#0F172A}
+.exp-ans-val{font-weight:800;color:#0F766E;background:#fff;border:1px solid #FCD34D;padding:1px 8px;border-radius:6px;display:inline-block}
+.exp-note{margin-top:3px;padding-top:5px;border-top:1px dashed #FCD34D;color:#92400E}
+
+/* SUBMIT ZONE & EMPTY */
+.submit-zone{margin-top:22px;padding:18px 20px;border-radius:16px;background:#fff;border:1.5px solid var(--bd);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.btn-submit{background:#0D9488;color:#fff;padding:10px 18px;font-size:14px;border-radius:11px}
+.btn-submit:hover{background:#0F766E}
+.empty-box{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:36px 20px;text-align:center}
+
+/* MODALS & TOAST */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal-card{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:22px;box-shadow:0 20px 40px rgba(15,23,42,.22);max-height:92vh;overflow-y:auto}
+.modal-card.modal-dash{max-width:860px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.modal-card h3{font-size:17px;font-weight:800;margin-top:6px}
+.modal-card p{font-size:14px;color:#475569;margin-top:8px;line-height:1.5}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.quick-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qpill-btn{flex:1 1 180px;padding:8px 12px;border-radius:10px;border:1.5px solid #DDD6FE;background:#F5F3FF;color:#5B21B6;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s;text-align:center}
+.qpill-btn:hover{background:#EDE9FE;border-color:#C4B5FD}
+.qpill-btn.active{background:#6D28D9;color:#fff;border-color:#6D28D9}
+.chk-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--bd);background:#F8FAFC;cursor:pointer;font-size:13.5px;line-height:1.45}
+.chk-item input{margin-top:3px;width:16px;height:16px;accent-color:#6D28D9;flex-shrink:0}
+.chk-item.chk-warn{background:#FFF7ED;border-color:#FED7AA;color:#9A3412}
+
+/* DASHBOARD MODAL */
+.dash-head{background:#FFFFFF;color:#0F172A;padding:18px 24px 14px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.dash-head h2{font-size:18px;font-weight:800;color:#0F172A}
+.dash-close{background:#F1F5F9;color:#475569;border:none;width:32px;height:32px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer}
+.dash-close:hover{background:#E2E8F0;color:#0F172A}
+.dash-body{padding:20px 24px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:20px;background:#FFFFFF}
+.dash-meta-line{font-size:13px;color:#64748B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.dash-metrics-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:4px 0}
+.metric-block{display:flex;flex-direction:column;gap:2px}
+.metric-lbl{font-size:14.5px;font-weight:500;color:#64748B}
+.metric-val-score{font-size:clamp(32px,4.5vw,40px);font-weight:800;color:#15803D;line-height:1.15;letter-spacing:-0.02em}
+.metric-val-done{font-size:clamp(32px,4.5vw,40px);font-weight:800;color:#0F172A;line-height:1.15;letter-spacing:-0.02em}
+.metric-sub{font-size:14px;color:#64748B;font-weight:500}
+
+.dash-sec-title{font-size:16.5px;font-weight:800;color:#0F172A;margin-bottom:12px}
+.topic-bars{display:flex;flex-direction:column;gap:14px}
+.tbar-item{display:flex;flex-direction:column;gap:6px}
+.tbar-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14.5px}
+.tbar-name{font-weight:700;color:#0F172A}
+.tbar-pct{font-weight:700;color:#0F172A;white-space:nowrap}
+.tbar-pct small{font-weight:500;color:#64748B;font-size:12.5px;margin-left:5px}
+.prog-track{width:100%;height:10px;background:#F1F5F9;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;transition:width .4s ease}
+
+.dash-divider{border:none;border-top:1px solid #E2E8F0;margin:2px 0}
+.action-pills{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.apill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1.5px solid transparent;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.apill:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.97)}
+.apill:disabled{opacity:.48;cursor:not-allowed}
+.apill-ok{background:#DCFCE7;color:#15803D}
+.apill-ok.active{border-color:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.apill-err{background:#FEE2E2;color:#DC2626}
+.apill-err.active{border-color:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.16)}
+.apill-un{background:#E0F2FE;color:#0284C7}
+.apill-un.active{border-color:#0284C7;box-shadow:0 0 0 3px rgba(2,132,199,.16)}
+.apill-retry{background:#EDE9FE;color:#6D28D9}
+
+.qmap-drawer{margin-top:14px;padding:14px 16px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0}
+.qmap-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px;font-weight:800;color:#0F172A;flex-wrap:wrap}
+.qmap-group{margin-bottom:10px}
+.qmap-group:last-child{margin-bottom:0}
+.qmap-gtitle{font-size:12px;font-weight:700;color:#64748B;margin-bottom:6px}
+.qmap-grid{display:flex;flex-wrap:wrap;gap:5px}
+.qmap-cell{min-width:34px;height:28px;padding:0 7px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;transition:.12s}
+.qmap-cell:hover{transform:scale(1.06);border-color:#2563EB}
+.qmap-cell.st-ok{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.qmap-cell.st-err{background:#FEE2E2;border-color:#FCA5A5;color:#DC2626}
+.qmap-cell.st-un{background:#E0F2FE;border-color:#7DD3FC;color:#0369A1}
+
+.hist-wrap{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px}
+.sum-tbl-wrap{overflow-x:auto}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.sum-tbl th,.sum-tbl td{border-bottom:1px solid var(--bd);padding:8px 9px;text-align:left}
+.sum-tbl th{background:#F1F5F9;color:#475569;font-weight:800}
+.inline-confirm{display:inline-flex;align-items:center;gap:6px;background:#FEF2F2;border:1px solid #FCA5A5;padding:4px 8px;border-radius:8px;font-size:12px;color:#991B1B;font-weight:700}
+.dash-foot{padding:12px 24px;background:#F8FAFC;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+
+/* FLOATING RESULT BUTTON & TOAST */
+.fab-result{position:fixed;bottom:18px;right:18px;z-index:85;display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;background:#0F172A;color:#fff;border:1.5px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:800;box-shadow:0 8px 22px rgba(15,23,42,.24);cursor:pointer;font-family:inherit;transition:transform .16s,background .16s}
+.fab-result:hover{background:#1E293B;transform:translateY(-2px)}
+.fab-badge{background:#10B981;color:#fff;font-size:11.5px;padding:2px 7px;border-radius:999px;font-weight:800}
+.toast{position:fixed;bottom:20px;right:20px;z-index:120;background:#0F172A;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 10px 25px rgba(15,23,42,.25);display:none;align-items:center;gap:8px;max-width:360px}
+.toast.show{display:flex}
+
+@media (max-width:639px){
+  .sticky-bar{padding:6px 0}
+  .bar-stack{gap:5px}
+  .bar-brand{font-size:13px}
+  .stu-inputs{flex:1 1 100%;display:grid;grid-template-columns:1.6fr 1fr;gap:6px}
+  .inp{padding:5px 8px;font-size:12.5px}
+  .inp-name,.inp-cls{max-width:none;width:100%}
+  .timer-wrap{width:100%;padding:4px 6px;gap:4px;justify-content:space-between}
+  .timer-display{font-size:13.5px;min-width:48px;padding:1px 5px}
+  .t-btn{padding:3px 6px;font-size:11px}
+  .stats-group{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .pill{padding:4px 4px;font-size:11px;justify-content:center;text-align:center;flex-direction:column;gap:1px;border-radius:8px}
+  .wrong-tag{display:none!important}
+  .actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .actions .btn{padding:6px 4px;font-size:11.5px;width:100%}
+  .tabs-bar{gap:5px}
+  .tab-btn{padding:6px 9px;font-size:12px}
+  .q-card{padding:14px}
+  .mcq-grid{grid-template-columns:1fr}
+  .fab-result{bottom:12px;right:12px;padding:9px 13px;font-size:12.5px}
+  .toast{left:12px;right:12px;bottom:56px;max-width:none}
+}
+@media print{
+  .sticky-bar,.tabs-bar,.actions,.retry-banner,.shuffle-banner,.dash-foot,.dash-close,.fab-result,.btn,.btn-exp-toggle{display:none!important}
+  body{background:#fff;padding:0}
+  .modal-bg.open{position:static;background:#fff;padding:0;display:block}
+  .modal-card.modal-dash{max-width:none;box-shadow:none;max-height:none}
+  .dash-body{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <span class="hero-badge">Hóa học 12 · Chương trình GDPT 2018 · Đề số 03 (40 câu trắc nghiệm)</span>
+    <h1>ĐỀ KIỂM TRA TỔNG HỢP MÔN HÓA HỌC – ĐỀ SỐ 03</h1>
+    <p>Thời gian làm bài: 50 phút • Cấu trúc: 10 câu Hợp chất chứa Nitrogen • 10 câu Polymer &amp; Vật liệu • 20 câu Pin điện &amp; Điện phân</p>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="container bar-stack">
+    <div class="bar-row">
+      <div class="bar-brand">📙 Đề số 03 – Hóa học 12</div>
+      <div class="stu-inputs">
+        <input type="text" id="stu-name" class="inp inp-name" placeholder="Nhập Họ và tên học sinh...">
+        <input type="text" id="stu-cls" class="inp inp-cls" placeholder="VD: 12A1">
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="timer-wrap" id="timer-wrap">
+        <span class="timer-display" id="timer-display">00:00</span>
+        <button type="button" class="t-btn" id="btn-timer-toggle">▶ Bắt đầu</button>
+        <button type="button" class="t-btn active" id="btn-mode-up" title="Đếm xuôi thời gian làm bài">⏱ Đếm xuôi</button>
+        <button type="button" class="t-btn" id="btn-mode-down" title="Đếm ngược thời gian làm bài">⏳ Đếm ngược</button>
+        <div class="t-presets" id="timer-presets">
+          <button type="button" class="t-btn" data-min="15">15p</button>
+          <button type="button" class="t-btn" data-min="30">30p</button>
+          <button type="button" class="t-btn" data-min="50">50p</button>
+          <button type="button" class="t-btn" data-min="60">60p</button>
+          <input type="number" id="custom-min" class="t-custom" min="1" max="180" value="50" title="Nhập số phút tùy chỉnh (1–180)">
+        </div>
+      </div>
+
+      <div class="stats-group">
+        <div class="pill pill-done">Đã làm: <span id="st-done">0</span>/40</div>
+        <div class="pill pill-ok">✅ Đúng: <span id="st-ok">0</span></div>
+        <button type="button" id="btn-wrong-filter" class="pill pill-wrong" title="Bấm để lọc và làm lại ngay các câu sai">
+          ❌ Làm sai: <span id="st-err">0</span>
+          <span class="wrong-tag" id="wrong-tag" style="display:none;">Bấm làm lại</span>
+        </button>
+        <div class="pill pill-score">⭐ Điểm: <span id="st-score">0,00</span>/10</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btn-qshuffle" class="btn btn-qshuf">🔀 Đảo đề</button>
+        <button type="button" id="btn-submit-all" class="btn btn-result">📩 Nộp bài</button>
+        <button type="button" id="btn-reset" class="btn btn-reset">🔄 Làm lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="tabs-bar" id="tabs-bar">
+    <button type="button" class="tab-btn active-all" data-tab="all">📋 Tất cả (40 câu)</button>
+    <button type="button" class="tab-btn" data-tab="t1">🧬 Phần I · Hợp chất chứa Nitrogen (10)</button>
+    <button type="button" class="tab-btn" data-tab="t2">🧴 Phần II · Polymer &amp; Vật liệu (10)</button>
+    <button type="button" class="tab-btn" data-tab="t3">🔋 Phần III · Pin điện &amp; Điện phân (20)</button>
+  </div>
+
+  <div id="shuffle-banner-slot"></div>
+  <div id="retry-banner-slot"></div>
+  <div id="note-slot"></div>
+  <div id="quiz-root" class="quiz-list"></div>
+</main>
+
+<!-- MODAL ĐẢO ĐỀ & ĐÁP ÁN -->
+<div class="modal-bg" id="modal-qshuffle" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔀</div>
+    <h3>Tùy chọn đảo đề &amp; đáp án</h3>
+    <p>Chọn nhanh chế độ hoặc tick tùy chỉnh các phần em muốn xáo trộn:</p>
+    <div class="quick-pills">
+      <button type="button" class="qpill-btn active" id="btn-qmode-all">✨ Đảo toàn bộ (Câu + Đáp án)</button>
+      <button type="button" class="qpill-btn" id="btn-qmode-opts">🎯 Chỉ đảo đáp án A–D</button>
+    </div>
+    <div class="chk-list">
+      <label class="chk-item">
+        <input type="checkbox" id="chk-shuf-qs" checked>
+        <span><b>Đảo thứ tự câu hỏi</b> trong từng phần I, II, III và đánh số lại Câu 1 → Câu 40.</span>
+      </label>
+      <label class="chk-item">
+        <input type="checkbox" id="chk-shuf-opts" checked>
+        <span><b>Đảo vị trí đáp án A, B, C, D cân bằng đều</b> (tránh lặp quá 3 câu liên tiếp cùng một chữ cái).</span>
+      </label>
+      <label class="chk-item chk-warn" id="chk-reset-wrap" style="display:none;">
+        <input type="checkbox" id="chk-shuf-reset">
+        <span><b>Đặt lại các câu đã làm để luyện lại từ đầu</b> (bỏ chọn sẽ giữ nguyên trạng thái đúng/sai hiện có).</span>
+      </label>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="btn-restore-order" style="display:none;">↩️ Khôi phục gốc</button>
+      <button type="button" class="btn btn-reset" id="cancel-qshuffle">Hủy bỏ</button>
+      <button type="button" class="btn btn-qshuf" id="confirm-qshuffle">🔀 Áp dụng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BẢNG KẾT QUẢ HỌC TẬP -->
+<div class="modal-bg" id="modal-results" role="dialog" aria-modal="true">
+  <div class="modal-card modal-dash" id="results-dash-content"></div>
+</div>
+
+<!-- MODAL LÀM LẠI -->
+<div class="modal-bg" id="modal-reset" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:28px;">🔄</div>
+    <h3>Làm lại toàn bộ Đề số 03?</h3>
+    <p>Toàn bộ câu trả lời, điểm số và đồng hồ bấm giờ sẽ được đặt lại về 0 để em làm lại từ đầu.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="cancel-reset">Hủy bỏ</button>
+      <button type="button" class="btn btn-retry-big" style="background:#EF4444;color:#fff;" id="confirm-reset">Đồng ý làm lại</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL HẾT GIỜ -->
+<div class="modal-bg" id="modal-timeout" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="font-size:30px;">⏰</div>
+    <h3>Đã hết thời gian làm bài!</h3>
+    <p>Đồng hồ đếm ngược đã về 00:00. Em hãy mở Bảng kết quả học tập để xem điểm số và ôn lại các câu còn sai nhé!</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-reset" id="close-timeout">Đóng</button>
+      <button type="button" class="btn btn-dark" id="goto-summary">Xem kết quả</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="fab-result" id="btn-results" title="Xem bảng phân tích kết quả chi tiết">
+  <span>📊 Xem kết quả</span>
+  <span class="fab-badge" id="fab-score">0,00đ</span>
+</button>
+<div class="toast" id="toast"><span id="toast-ico">✅</span><span id="toast-txt"></span></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  const NOTES = {
+    t1: {
+      title: '📌 Kiến thức trọng tâm – Phần I: Hợp chất chứa Nitrogen',
+      html: `<ul>
+        <li><b>Phản ứng đặc trưng của amine:</b>
+          <br>• Aniline tác dụng với nước bromine tạo kết tủa trắng; tác dụng với HNO<sub>2</sub> (0–5 °C) tạo <b>muối diazonium</b>.
+          <br>• Dung dịch alkylamine mạch ngắn (methylamine, ethylamine) hòa tan Cu(OH)<sub>2</sub> tạo phức chất tan màu <b>xanh lam</b>.</li>
+        <li><b>Amino acid:</b> Glycine (1 –NH<sub>2</sub>, 1 –COOH) không đổi màu quỳ tím; Glutamic acid (1 –NH<sub>2</sub>, 2 –COOH) làm quỳ tím hóa đỏ/hồng. Ở pH thấp (pH = 3 &lt; pI), leucine tạo <b>cation</b> di chuyển về cực âm.</li>
+        <li><b>Dipeptide:</b> Từ 2 α-amino acid (Gly và Ala) tạo được 2<sup>2</sup> = <b>4 dipeptide</b> mạch hở (Gly–Gly, Ala–Ala, Gly–Ala, Ala–Gly).</li>
+      </ul>`
+    },
+    t2: {
+      title: '📌 Kiến thức trọng tâm – Phần II: Polymer & Vật liệu',
+      html: `<ul>
+        <li><b>Cao su:</b> Cao su tự nhiên là <b>polyisoprene</b>; cao su buna-S đồng trùng hợp buta-1,3-diene và <b>styrene</b>; lưu hóa cao su thuộc phản ứng <b>tăng mạch polymer</b>.</li>
+        <li><b>Chất dẻo:</b> PVC ((–CH<sub>2</sub>–CHCl–)<sub>n</sub>), PP ((–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)<sub>n</sub> từ CH<sub>2</sub>=CH–CH<sub>3</sub>), Teflon/PTFE ((–CF<sub>2</sub>–CF<sub>2</sub>–)<sub>n</sub>), PS (chỉ chứa 2 nguyên tố C và H), nhựa PPF.</li>
+        <li><b>Polymer bán tổng hợp (nhân tạo):</b> Tơ visco, cellulose acetate, cellulose nitrate (điều chế từ cellulose thiên nhiên).</li>
+      </ul>`
+    },
+    t3: {
+      title: '📌 Kiến thức trọng tâm – Phần III: Pin điện & Điện phân',
+      html: `<ul>
+        <li><b>Dãy thế điện cực chuẩn (E°):</b>
+          <br>• Thứ tự tính khử giảm dần: <b>Mg &gt; Al &gt; Zn &gt; Cr &gt; Fe &gt; Ni &gt; Sn &gt; H<sub>2</sub> &gt; Cu &gt; Ag</b>.
+          <br>• Thứ tự tính oxi hóa giảm dần: <b>Cl<sub>2</sub> &gt; Ag<sup>+</sup> &gt; Fe<sup>3+</sup> &gt; Cu<sup>2+</sup> &gt; H<sup>+</sup> &gt; Pb<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup></b>.
+          <br>• Kim loại <b>Cu</b> lấy dư chỉ khử Fe<sup>3+</sup> về Fe<sup>2+</sup> (không khử tiếp Fe<sup>2+</sup> về Fe).</li>
+        <li><b>Pin Galvani:</b> Anode (−) oxi hóa (tạo ion dương, giảm khối lượng điện cực); Cathode (+) khử (tạo kim loại, tăng khối lượng điện cực).</li>
+        <li><b>Điện phân dung dịch (điện cực trơ):</b>
+          <br>• Cathode khử lần lượt: <b>Ag<sup>+</sup> → Fe<sup>3+</sup>(→Fe<sup>2+</sup>) → Cu<sup>2+</sup> → H<sup>+</sup> → Fe<sup>2+</sup>(→Fe)</b>.
+          <br>• Điện phân dung dịch <b>AgNO<sub>3</sub></b> (tạo HNO<sub>3</sub>) và <b>CuSO<sub>4</sub></b> (tạo H<sub>2</sub>SO<sub>4</sub>) làm dung dịch sau điện phân có <b>pH &lt; 7</b>.</li>
+      </ul>`
+    }
+  };
+
+  const KEYS = ['A','B','C','D'];
+  const RAW_MCQ = [
+    ['d3_q1','t1','Câu 1','Dung dịch nào sau đây <b>không</b> làm đổi màu quỳ tím?',
+      ['HCl.','H<sub>2</sub>NCH<sub>2</sub>COOH.','NaOH.','CH<sub>3</sub>NH<sub>2</sub>.'],1,
+      'Glycine (<b>H<sub>2</sub>NCH<sub>2</sub>COOH</b>) có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH nên môi trường gần như trung tính, không làm đổi màu quỳ tím.',
+      'HCl làm quỳ tím hóa đỏ; NaOH và CH<sub>3</sub>NH<sub>2</sub> làm quỳ tím hóa xanh.'],
+    ['d3_q2','t1','Câu 2','Nhỏ vài giọt nước bromine vào ống nghiệm chứa aniline, hiện tượng quan sát được là',
+      ['có kết tủa màu trắng.','xuất hiện màu xanh.','xuất hiện màu tím.','có bọt khí thoát ra.'],0,
+      'Aniline phản ứng nhanh với nước bromine ở điều kiện thường tạo 2,4,6-tribromoaniline là <b>kết tủa màu trắng</b>.',
+      'Phản ứng này dùng để nhận biết aniline.'],
+    ['d3_q3','t1','Câu 3','Glutamic acid đóng vai trò rất quan trọng trong quá trình trao đổi chất của cơ thể động vật, nhất là ở các cơ quan não bộ, gan, cơ. Số nhóm amino và số nhóm carboxyl có trong một phân tử glutamic acid tương ứng là',
+      ['2 và 2.','1 và 2.','1 và 1.','2 và 1.'],1,
+      'Glutamic acid có công thức HOOC–CH<sub>2</sub>–CH<sub>2</sub>–CH(NH<sub>2</sub>)–COOH nên chứa <b>1</b> nhóm amino (–NH<sub>2</sub>) và <b>2</b> nhóm carboxyl (–COOH).',
+      'Do có 2 nhóm –COOH và 1 nhóm –NH<sub>2</sub> nên dung dịch glutamic acid làm quỳ tím hóa đỏ/hồng.'],
+    ['d3_q4','t1','Câu 4','Cho ba dung dịch có cùng nồng độ mol sau: (1) CH<sub>3</sub>CH<sub>2</sub>COOH, (2) CH<sub>3</sub>CH(NH<sub>2</sub>)COOH, (3) CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>. Dãy sắp xếp theo chiều tăng dần pH của các dung dịch trên là',
+      ['(1), (2), (3).','(3), (2), (1).','(1), (3), (2).','(3), (1), (2).'],0,
+      '• (1) CH<sub>3</sub>CH<sub>2</sub>COOH là carboxylic acid ⇒ pH &lt; 7 (nhỏ nhất).<br>• (2) CH<sub>3</sub>CH(NH<sub>2</sub>)COOH (alanine) trung tính ⇒ pH ≈ 7.<br>• (3) CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> (ethylamine) có tính base ⇒ pH &gt; 7 (lớn nhất).<br>Chiều tăng dần pH: <b>(1), (2), (3)</b>.',
+      'Tính acid càng mạnh thì pH càng nhỏ; tính base càng mạnh thì pH càng lớn.'],
+    ['d3_q5','t1','Câu 5','Leucine là một amino acid thiết yếu có công thức cấu tạo: (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH(NH<sub>2</sub>)COOH. Chọn phát biểu <b>sai</b> về Leucine trong các phát biểu sau:',
+      ['Leucine có công thức phân tử C<sub>6</sub>H<sub>13</sub>O<sub>2</sub>N.','Leucine là một loại amino acid.','Leucine là một loại amino acid mà cơ thể người không tự tổng hợp được, đóng vai trò quan trọng trong việc phát triển cơ bắp ở người.','Ở pH = 3, Leucine tồn tại ở dạng anion và sẽ di chuyển về cực dương trong điện trường.'],3,
+      'Leucine có 1 nhóm –NH<sub>2</sub> và 1 nhóm –COOH nên pI ≈ 6. Ở môi trường acid mạnh (pH = 3 &lt; pI), Leucine nhận proton tồn tại ở dạng <b>cation</b> và di chuyển về <b>cực âm</b> (không phải anion về cực dương).',
+      'Trong môi trường pH thấp (acid mạnh), mọi amino acid đều nhận H<sup>+</sup> tạo cation.'],
+    ['d3_q6','t1','Câu 6','Amine nào sau đây phản ứng được với nitrous acid (HNO<sub>2</sub>) ở nhiệt độ từ 0–5°C tạo thành muối diazonium?',
+      ['Aniline.','Propylamine.','Methylamine.','Ethylamine.'],0,
+      'Arylamine bậc một như <b>aniline</b> (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>) phản ứng với nitrous acid (HNO<sub>2</sub>) ở 0–5 °C tạo muối diazonium ([C<sub>6</sub>H<sub>5</sub>N<sub>2</sub>]<sup>+</sup>Cl<sup>−</sup>).',
+      'Các alkylamine bậc một (propylamine, methylamine, ethylamine) tác dụng với HNO<sub>2</sub> giải phóng khí N<sub>2</sub> và tạo alcohol, không tạo muối diazonium bền.'],
+    ['d3_q7','t1','Câu 7','Cho các dung dịch sau: lòng trắng trứng, ethylamine, aniline, Ala-Gly-Gly. Số dung dịch hoà tan được Cu(OH)<sub>2</sub> trong môi trường kiềm là',
+      ['1.','2.','4.','3.'],3,
+      'Các dung dịch hòa tan được Cu(OH)<sub>2</sub> trong môi trường kiềm gồm:<br>• <b>Lòng trắng trứng</b> (protein) và <b>Ala-Gly-Gly</b> (tripeptide): có phản ứng màu biuret tạo dung dịch màu tím.<br>• <b>Ethylamine</b>: tạo phức chất tan màu xanh lam với Cu(OH)<sub>2</sub>.<br>Chỉ có aniline không phản ứng ⇒ có <b>3</b> dung dịch.',
+      'Dung dịch alkylamine mạch ngắn cũng tạo phức tan màu xanh lam với Cu(OH)<sub>2</sub> giống ammonia.'],
+    ['d3_q8','t1','Câu 8','Chất nào sau đây là amine bậc hai?',
+      ['CH<sub>3</sub>–NH<sub>2</sub>.','C<sub>6</sub>H<sub>5</sub>–NH<sub>2</sub>.','(CH<sub>3</sub>)<sub>3</sub>N.','CH<sub>3</sub>–NH–CH<sub>3</sub>.'],3,
+      '<b>CH<sub>3</sub>–NH–CH<sub>3</sub></b> có 2 gốc hydrocarbon gắn vào nguyên tử nitrogen nên là amine bậc hai.',
+      'CH<sub>3</sub>–NH<sub>2</sub> và C<sub>6</sub>H<sub>5</sub>–NH<sub>2</sub> là amine bậc một; (CH<sub>3</sub>)<sub>3</sub>N là amine bậc ba.'],
+    ['d3_q9','t1','Câu 9','Từ glycine và alanine có thể tạo nên bao nhiêu dipeptide mạch hở khác nhau?',
+      ['2.','3.','5.','4.'],3,
+      'Từ 2 α-amino acid (Gly và Ala) tạo được 2<sup>2</sup> = <b>4</b> dipeptide mạch hở khác nhau gồm: Gly–Gly, Ala–Ala, Gly–Ala và Ala–Gly.',
+      'Đề bài không yêu cầu dipeptide phải chứa đồng thời cả hai gốc nên phải tính cả 2 dipeptide tạo từ 1 loại gốc (Gly–Gly và Ala–Ala).'],
+    ['d3_q10','t1','Câu 10','Cho lượng dư methylamine vào dung dịch CuSO<sub>4</sub> thì thu được',
+      ['kết tủa màu đen.','kết tủa màu xanh lam.','dung dịch không màu.','dung dịch màu xanh lam.'],3,
+      'Ban đầu tạo kết tủa xanh nhạt Cu(OH)<sub>2</sub>, sau đó methylamine dư hòa tan kết tủa tạo phức chất tan cho <b>dung dịch màu xanh lam</b>.',
+      'Tính chất này tương tự khi cho dung dịch NH<sub>3</sub> dư vào dung dịch CuSO<sub>4</sub>.'],
+    ['d3_q11','t2','Câu 11','Cây cao su là loại cây công nghiệp có giá trị kinh tế cao. Chất lỏng thu được từ cây cao su giống như nhựa cây (gọi là mủ cao su) được dùng để sản xuất cao su tự nhiên. Polymer trong cao su tự nhiên là',
+      ['Polystyrene.','Polyisoprene.','Polyethylene.','Polybuta-1,3-diene.'],1,
+      'Cao su tự nhiên có thành phần chính là <b>polyisoprene</b> (cấu hình cis).',
+      'Polybuta-1,3-diene là cao su buna (cao su tổng hợp).'],
+    ['d3_q12','t2','Câu 12','Poly(vinyl chloride) có công thức là',
+      ['(–CH<sub>2</sub>–CHCl–)<sub>n</sub>.','(–CH<sub>2</sub>–CCl=CH–CH<sub>2</sub>–)<sub>n</sub>.','(–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)<sub>n</sub>.','(–CH<sub>2</sub>–CH=CH–CH<sub>2</sub>–)<sub>n</sub>.'],0,
+      'Trùng hợp vinyl chloride (CH<sub>2</sub>=CHCl) thu được poly(vinyl chloride) (PVC) có công thức <b>(–CH<sub>2</sub>–CHCl–)<sub>n</sub></b>.',
+      '(–CH<sub>2</sub>–CCl=CH–CH<sub>2</sub>–)<sub>n</sub> là cao su chloroprene; (–CH<sub>2</sub>–CH(CH<sub>3</sub>)–)<sub>n</sub> là polypropylene.'],
+    ['d3_q13','t2','Câu 13','Polymer X được dùng sản xuất một loại chất dẻo an toàn thực phẩm trong công nghệ chế tạo chai lọ đựng nước, bao bì đựng thực phẩm. Phân tích thành phần nguyên tố của monomer dùng điều chế X thu được kết quả: %C = 85,71%; %H = 14,29% (về khối lượng). Từ phổ khối lượng xác định được phân tử khối của monomer bằng 42. Tên của polymer X là',
+      ['Polypropylene.','Polyethylene.','Polymethylene.','Polybuta-1,3-diene.'],0,
+      'Số nguyên tử C = (42 × 85,71%) / 12 = 3; số nguyên tử H = (42 × 14,29%) / 1 = 6.<br>Monomer là C<sub>3</sub>H<sub>6</sub> (propylene) ⇒ Polymer X là <b>Polypropylene</b> (PP).',
+      'Ethylene có M = 28; buta-1,3-diene có M = 54.'],
+    ['d3_q14','t2','Câu 14','Polytetrafluoroethylene (PTFE), hay còn gọi là Teflon, là một loại polymer có tính chất chống dính rất tốt, được sử dụng rộng rãi trong các dụng cụ nhà bếp như chảo chống dính, nồi cơm điện. PTFE có công thức cấu tạo là',
+      ['(–CCl<sub>2</sub>–CCl<sub>2</sub>–)<sub>n</sub>.','(–CH<sub>2</sub>–CHCl–)<sub>n</sub>.','(–CH<sub>2</sub>–CH<sub>2</sub>–)<sub>n</sub>.','(–CF<sub>2</sub>–CF<sub>2</sub>–)<sub>n</sub>.'],3,
+      'PTFE được trùng hợp từ tetrafluoroethylene (CF<sub>2</sub>=CF<sub>2</sub>) nên có công thức cấu tạo <b>(–CF<sub>2</sub>–CF<sub>2</sub>–)<sub>n</sub></b>.',
+      'Chú ý nguyên tố fluorine (F), tránh nhầm với chlorine (Cl).'],
+    ['d3_q15','t2','Câu 15','Quá trình lưu hoá cao su thuộc loại phản ứng',
+      ['cắt mạch polymer.','tăng mạch polymer.','giữ nguyên mạch polymer.','phân huỷ polymer.'],1,
+      'Lưu hóa cao su tạo các cầu nối –S–S– nối các mạch polymer lại với nhau tạo mạng không gian nên thuộc phản ứng <b>tăng mạch polymer</b>.',
+      'Các phản ứng thủy phân tinh bột, cellulose, peptide thuộc loại cắt mạch polymer.'],
+    ['d3_q16','t2','Câu 16','Polymer nào sau đây trong thành phần hoá học chỉ có hai nguyên tố carbon và hydrogen?',
+      ['Poly(methyl methacrylate).','Poly(vinyl chloride).','Poly(phenol formaldehyde).','Polystyrene.'],3,
+      '<b>Polystyrene</b> (–CH<sub>2</sub>–CH(C<sub>6</sub>H<sub>5</sub>)–)<sub>n</sub> là hydrocarbon cao phân tử nên chỉ chứa hai nguyên tố C và H.',
+      'PMMA và PPF có thêm oxygen; PVC có thêm chlorine.'],
+    ['d3_q17','t2','Câu 17','Polypropylene là chất dẻo được sử dụng phổ biến thứ hai sau polyethylene. Trùng hợp chất nào sau đây thu được polypropylene?',
+      ['CH<sub>2</sub>=CH–Cl.','CH<sub>2</sub>=CH<sub>2</sub>.','CH<sub>2</sub>=CH–C<sub>6</sub>H<sub>5</sub>.','CH<sub>2</sub>=CH–CH<sub>3</sub>.'],3,
+      'Polypropylene (PP) được điều chế bằng phản ứng trùng hợp propylene (<b>CH<sub>2</sub>=CH–CH<sub>3</sub></b>).',
+      'CH<sub>2</sub>=CH<sub>2</sub> trùng hợp tạo PE (polyethylene).'],
+    ['d3_q18','t2','Câu 18','Cao su buna-S (hay còn gọi là cao su SBR) là loại cao su tổng hợp được sử dụng rất phổ biến, ước tính 50% lốp xe được làm từ SBR. Thực hiện phản ứng trùng hợp các chất nào dưới đây thu được sản phẩm là cao su buna-S?',
+      ['CH<sub>2</sub>=CHCH=CH<sub>2</sub> và C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>.','CH<sub>2</sub>=CHCH=CH<sub>2</sub> và sulfur.','CH<sub>2</sub>=CHCH=CH<sub>2</sub> và CH<sub>2</sub>=CHCl.','CH<sub>2</sub>=CHCH=CH<sub>2</sub> và CH<sub>2</sub>=CHCN.'],0,
+      'Cao su buna-S được điều chế bằng phản ứng đồng trùng hợp buta-1,3-diene (CH<sub>2</sub>=CHCH=CH<sub>2</sub>) và styrene (<b>C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub></b>).',
+      'Chữ "S" trong buna-S là viết tắt của styrene, không phải sulfur (lưu huỳnh).'],
+    ['d3_q19','t2','Câu 19','Dãy nào sau đây chỉ gồm các polymer được dùng làm chất dẻo?',
+      ['Poly(vinyl chloride), polyethylene, poly(phenol formaldehyde).','Polybuta-1,3-diene, polyacrylonitrile, poly(methyl methacrylate).','Cellulose, poly(phenol formaldehyde), polyacrylonitrile.','Poly(methyl methacrylate), polyethylene, poly(hexamethylene adipamide).'],0,
+      'PVC, PE và PPF đều là các polymer dùng làm <b>chất dẻo</b>.',
+      'Polybuta-1,3-diene là cao su; polyacrylonitrile, cellulose và poly(hexamethylene adipamide) dùng làm tơ sợi.'],
+    ['d3_q20','t2','Câu 20','Những polymer nào sau đây thuộc loại polymer nhân tạo (bán tổng hợp)?',
+      ['Polycaprolactam, polystyrene, tinh bột và cellulose.','Tơ visco, cellulose acetate, cellulose nitrate.','Polycaprolactam, tinh bột, cellulose.','Tơ tằm, tinh bột và cellulose.'],1,
+      '<b>Tơ visco, cellulose acetate, cellulose nitrate</b> được chế biến hóa học từ polymer thiên nhiên (cellulose) nên thuộc loại polymer nhân tạo (bán tổng hợp).',
+      'Polycaprolactam và polystyrene là polymer tổng hợp; tơ tằm, tinh bột và cellulose là polymer thiên nhiên.'],
+    ['d3_q21','t3','Câu 21','Trong pin Galvani X-Y có phản ứng chung là X(s) + Y<sup>2+</sup>(aq) → Y(s) + X<sup>2+</sup>(aq). Quá trình xảy ra tại cathode (hay cực dương) của pin là',
+      ['Y<sup>2+</sup>(aq) + 2e → Y(s).','Y(s) → Y<sup>2+</sup>(aq) + 2e.','X(s) → X<sup>2+</sup>(aq) + 2e.','X<sup>2+</sup>(aq) + 2e → X(s).'],0,
+      'Tại cathode (cực dương) luôn xảy ra quá trình khử: <b>Y<sup>2+</sup>(aq) + 2e → Y(s)</b>.',
+      'Quá trình X(s) → X<sup>2+</sup>(aq) + 2e xảy ra ở anode (cực âm).'],
+    ['d3_q22','t3','Câu 22','Cho biết: E°(X<sup>+</sup>/X) = −2,925 V; E°(Y<sup>+</sup>/Y) = +1,630 V. Nhận xét nào sau đây đúng?',
+      ['X có tính khử mạnh; Y có tính khử yếu.','X và Y đều có tính khử mạnh.','X và Y đều có tính khử yếu.','X có tính khử yếu; Y có tính khử mạnh.'],0,
+      'E°(X<sup>+</sup>/X) = −2,925 V rất nhỏ nên <b>X có tính khử mạnh</b>; E°(Y<sup>+</sup>/Y) = +1,630 V rất lớn nên <b>Y có tính khử yếu</b> (Y<sup>+</sup> có tính oxi hóa mạnh).',
+      'Thế điện cực chuẩn E° càng nhỏ thì dạng khử có tính khử càng mạnh.'],
+    ['d3_q23','t3','Câu 23','Điện phân điện cực trơ, có màng ngăn một dung dịch chứa các ion: Fe<sup>2+</sup>, Fe<sup>3+</sup>, Cu<sup>2+</sup>. Thứ tự điện phân xảy ra ở cathode là',
+      ['Fe<sup>2+</sup>, Fe<sup>3+</sup>, Cu<sup>2+</sup>.','Fe<sup>2+</sup>, Cu<sup>2+</sup>, Fe<sup>3+</sup>.','Fe<sup>3+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup>.','Fe<sup>3+</sup>, Fe<sup>2+</sup>, Cu<sup>2+</sup>.'],2,
+      'Thế điện cực chuẩn giảm dần: Fe<sup>3+</sup>/Fe<sup>2+</sup> (+0,771 V) &gt; Cu<sup>2+</sup>/Cu (+0,340 V) &gt; Fe<sup>2+</sup>/Fe (−0,440 V) ⇒ thứ tự khử ở cathode là <b>Fe<sup>3+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup></b>.',
+      'Ion Fe<sup>3+</sup> bị khử về Fe<sup>2+</sup> trước khi Cu<sup>2+</sup> bị khử; sau khi hết Cu<sup>2+</sup> thì Fe<sup>2+</sup> mới bị khử thành Fe.'],
+    ['d3_q24','t3','Câu 24','Cho các ion kim loại: Zn<sup>2+</sup>, Sn<sup>2+</sup>, Ni<sup>2+</sup>, Fe<sup>2+</sup>, Pb<sup>2+</sup>. Thứ tự tính oxi hoá giảm dần là',
+      ['Pb<sup>2+</sup> > Sn<sup>2+</sup> > Fe<sup>2+</sup> > Ni<sup>2+</sup> > Zn<sup>2+</sup>.','Sn<sup>2+</sup> > Ni<sup>2+</sup> > Zn<sup>2+</sup> > Pb<sup>2+</sup> > Fe<sup>2+</sup>.','Zn<sup>2+</sup> > Sn<sup>2+</sup> > Ni<sup>2+</sup> > Fe<sup>2+</sup> > Pb<sup>2+</sup>.','Pb<sup>2+</sup> > Sn<sup>2+</sup> > Ni<sup>2+</sup> > Fe<sup>2+</sup> > Zn<sup>2+</sup>.'],3,
+      'Thứ tự tính khử của kim loại tăng dần: Pb &lt; Sn &lt; Ni &lt; Fe &lt; Zn ⇒ tính oxi hóa của các cation giảm dần: <b>Pb<sup>2+</sup> &gt; Sn<sup>2+</sup> &gt; Ni<sup>2+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup></b>.',
+      'Chú ý vị trí cặp Ni<sup>2+</sup>/Ni (−0,257 V) đứng sau Fe<sup>2+</sup>/Fe (−0,440 V) và trước Sn<sup>2+</sup>/Sn (−0,137 V).'],
+    ['d3_q25','t3','Câu 25','Dung dịch X chứa hỗn hợp các muối: NaCl, CuCl<sub>2</sub>, FeCl<sub>3</sub> và ZnCl<sub>2</sub>. Kim loại tách ra đầu tiên ở cathode khi điện phân dung dịch là',
+      ['Fe.','Cu.','Zn.','Na.'],1,
+      'Ở cathode, ion Fe<sup>3+</sup> bị khử về Fe<sup>2+</sup> (chưa tạo kim loại), tiếp theo <b>Cu<sup>2+</sup></b> bị khử thành kim loại <b>Cu</b> tách ra đầu tiên.',
+      'Fe<sup>3+</sup> bị điện phân đầu tiên nhưng tạo ion Fe<sup>2+</sup> trong dung dịch, không phải kim loại Fe.'],
+    ['d3_q26','t3','Câu 26','Dãy gồm các ion đều oxi hóa được kim loại Fe là',
+      ['Zn<sup>2+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup>.','Cr<sup>2+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup>.','Cr<sup>2+</sup>, Au<sup>3+</sup>, Fe<sup>3+</sup>.','Fe<sup>3+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup>.'],3,
+      'Các ion đứng sau cặp Fe<sup>2+</sup>/Fe trong dãy điện hóa (<b>Fe<sup>3+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup></b>) đều oxi hóa được kim loại Fe.',
+      'Zn<sup>2+</sup> và Cr<sup>2+</sup> đứng trước Fe<sup>2+</sup>/Fe nên không oxi hóa được Fe.'],
+    ['d3_q27','t3','Câu 27','Cho các phản ứng sau:<div class="rxn-block">2FeCl<sub>3</sub> + 2KI → 2FeCl<sub>2</sub> + 2KCl + I<sub>2</sub> (1)<br>2FeCl<sub>2</sub> + Cl<sub>2</sub> → 2FeCl<sub>3</sub> (2)<br>Cl<sub>2</sub> + 2KI → 2KCl + I<sub>2</sub> (3)</div>Tính oxi hóa tăng dần của các cặp oxi hóa khử trên dãy điện hóa là thứ tự nào sau đây?',
+      ['I<sub>2</sub>/2I<sup>−</sup> < Cl<sub>2</sub>/2Cl<sup>−</sup> < Fe<sup>3+</sup>/Fe<sup>2+</sup>.','Fe<sup>3+</sup>/Fe<sup>2+</sup> < Cl<sub>2</sub>/2Cl<sup>−</sup> < I<sub>2</sub>/2I<sup>−</sup>.','I<sub>2</sub>/2I<sup>−</sup> < Fe<sup>3+</sup>/Fe<sup>2+</sup> < Cl<sub>2</sub>/2Cl<sup>−</sup>.','Cl<sub>2</sub>/2Cl<sup>−</sup> < Fe<sup>3+</sup>/Fe<sup>2+</sup> < I<sub>2</sub>/2I<sup>−</sup>.'],2,
+      '• Phản ứng (1): Fe<sup>3+</sup> oxi hóa I<sup>−</sup> ⇒ Fe<sup>3+</sup>/Fe<sup>2+</sup> &gt; I<sub>2</sub>/2I<sup>−</sup>.<br>• Phản ứng (2): Cl<sub>2</sub> oxi hóa Fe<sup>2+</sup> ⇒ Cl<sub>2</sub>/2Cl<sup>−</sup> &gt; Fe<sup>3+</sup>/Fe<sup>2+</sup>.<br>Thứ tự tăng dần tính oxi hóa: <b>I<sub>2</sub>/2I<sup>−</sup> &lt; Fe<sup>3+</sup>/Fe<sup>2+</sup> &lt; Cl<sub>2</sub>/2Cl<sup>−</sup></b>.',
+      'Chất oxi hóa mạnh hơn oxi hóa được chất khử của cặp yếu hơn.'],
+    ['d3_q28','t3','Câu 28','Một dung dịch A có chứa các ion sau: Fe<sup>2+</sup>, Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, Ag<sup>+</sup> và NO<sub>3</sub><sup>−</sup>. Khi điện phân dung dịch A thì thứ tự bị điện phân ở cathode của các ion lần lượt là',
+      ['Ag<sup>+</sup>, Fe<sup>3+</sup>, Fe<sup>2+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>.','Ag<sup>+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>3+</sup>, Fe<sup>2+</sup>.','Fe<sup>3+</sup>, Ag<sup>+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup>, H<sup>+</sup>.','Ag<sup>+</sup>, Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>2+</sup>.'],3,
+      'Thế điện cực chuẩn giảm dần: Ag<sup>+</sup>/Ag (+0,799 V) &gt; Fe<sup>3+</sup>/Fe<sup>2+</sup> (+0,771 V) &gt; Cu<sup>2+</sup>/Cu (+0,340 V) &gt; 2H<sup>+</sup>/H<sub>2</sub> (0,00 V) &gt; Fe<sup>2+</sup>/Fe (−0,440 V) ⇒ thứ tự khử ở cathode: <b>Ag<sup>+</sup>, Fe<sup>3+</sup>, Cu<sup>2+</sup>, H<sup>+</sup>, Fe<sup>2+</sup></b>.',
+      'Chú ý H<sup>+</sup> bị khử trước Fe<sup>2+</sup>.'],
+    ['d3_q29','t3','Câu 29','Thứ tự một số cặp oxi hoá - khử trong dãy điện hoá như sau: Mg<sup>2+</sup>/Mg; Fe<sup>2+</sup>/Fe; Cu<sup>2+</sup>/Cu; Fe<sup>3+</sup>/Fe<sup>2+</sup>; Ag<sup>+</sup>/Ag. Dãy chỉ gồm các chất, ion tác dụng được với ion Fe<sup>3+</sup> trong dung dịch là',
+      ['Mg, Fe, Cu.','Mg, Fe<sup>2+</sup>, Ag.','Mg, Cu, Cu<sup>2+</sup>.','Fe, Cu, Ag<sup>+</sup>.'],0,
+      'Các kim loại đứng trước cặp Fe<sup>3+</sup>/Fe<sup>2+</sup> gồm <b>Mg, Fe, Cu</b> đều khử được ion Fe<sup>3+</sup> trong dung dịch.',
+      'Ag đứng sau Fe<sup>3+</sup>/Fe<sup>2+</sup> nên không phản ứng với Fe<sup>3+</sup>; Cu<sup>2+</sup> và Ag<sup>+</sup> không phản ứng với Fe<sup>3+</sup>.'],
+    ['d3_q30','t3','Câu 30','Trong các phản ứng hoá học, vai trò của các kim loại và ion kim loại là',
+      ['Đều là tính khử.','Kim loại là chất khử; ion kim loại có thể là chất khử hoặc chất oxi hóa.','Kim loại là chất oxi hóa, ion kim loại là chất khử.','Kim loại là chất khử, ion kim loại là chất oxi hóa.'],1,
+      'Kim loại chỉ có số oxi hóa 0 nên chỉ nhường electron (là <b>chất khử</b>). Ion kim loại có thể nhận electron (chất oxi hóa, như Cu<sup>2+</sup>, Fe<sup>3+</sup>) hoặc nhường thêm electron nếu chưa đạt mức oxi hóa cao nhất (chất khử, như <b>Fe<sup>2+</sup></b> khi gặp Ag<sup>+</sup>, Cl<sub>2</sub>).',
+      'Tránh chọn D vì bỏ sót các ion trung gian như Fe<sup>2+</sup>, Cr<sup>2+</sup> vừa có tính oxi hóa vừa có tính khử.'],
+    ['d3_q31','t3','Câu 31','Cho biết giá trị thế điện cực chuẩn của các cặp: Mg<sup>2+</sup>/Mg (−2,356 V), Al<sup>3+</sup>/Al (−1,676 V), Zn<sup>2+</sup>/Zn (−0,763 V), Fe<sup>2+</sup>/Fe (−0,440 V), Cu<sup>2+</sup>/Cu (+0,340 V), Fe<sup>3+</sup>/Fe<sup>2+</sup> (+0,771 V). Kim loại nào sau đây khi lấy dư chỉ khử được Fe<sup>3+</sup> trong dung dịch Fe(NO<sub>3</sub>)<sub>3</sub> thành Fe<sup>2+</sup>?',
+      ['Zn.','Al.','Mg.','Cu.'],3,
+      '<b>Cu</b> có E° = +0,340 V nằm giữa E°(Fe<sup>2+</sup>/Fe) = −0,440 V và E°(Fe<sup>3+</sup>/Fe<sup>2+</sup>) = +0,771 V nên khi lấy dư chỉ khử Fe<sup>3+</sup> về Fe<sup>2+</sup> (không khử tiếp Fe<sup>2+</sup> thành Fe).',
+      'Mg, Al, Zn dư đều khử Fe<sup>3+</sup> xuống tận kim loại Fe.'],
+    ['d3_q32','t3','Câu 32','Cho các pin điện hoá và sức điện động chuẩn tương ứng:<div class="rxn-block">Pin Cu-X: 0,46 V; Pin Y-Cu: 1,10 V; Pin Z-Cu: 1,47 V (X, Y, Z là ba kim loại).</div>Dãy các kim loại xếp theo chiều tăng dần tính khử từ trái sang phải là',
+      ['X, Cu, Z, Y.','Y, Z, Cu, X.','X, Cu, Y, Z.','Z, Y, Cu, X.'],2,
+      '• Pin Cu–X (Cu là anode, X là cathode): E°(X) = 0,34 + 0,46 = +0,80 V.<br>• Pin Y–Cu (Y là anode, Cu là cathode): E°(Y) = 0,34 − 1,10 = −0,76 V.<br>• Pin Z–Cu (Z là anode, Cu là cathode): E°(Z) = 0,34 − 1,47 = −1,13 V.<br>E° giảm dần: X (+0,80 V) &gt; Cu (+0,34 V) &gt; Y (−0,76 V) &gt; Z (−1,13 V) ⇒ tính khử tăng dần: <b>X, Cu, Y, Z</b>.',
+      'Tên pin viết theo quy ước cực âm (anode) trước, cực dương (cathode) sau.'],
+    ['d3_q33','t3','Câu 33','Phát biểu <b>không</b> đúng là:',
+      ['Fe<sup>2+</sup> oxi hoá được Cu.','Tính oxi hóa của các ion tăng theo thứ tự: Fe<sup>2+</sup>, H<sup>+</sup>, Cu<sup>2+</sup>, Ag<sup>+</sup>.','Fe khử được Cu<sup>2+</sup> trong dung dịch.','Fe<sup>3+</sup> có tính oxi hóa mạnh hơn Cu<sup>2+</sup>.'],0,
+      'Cặp Fe<sup>2+</sup>/Fe đứng trước Cu<sup>2+</sup>/Cu nên Cu<sup>2+</sup> oxi hóa được Fe, còn <b>Fe<sup>2+</sup> không oxi hóa được Cu</b>.',
+      'Các phát biểu B, C, D đều đúng.'],
+    ['d3_q34','t3','Câu 34','Một pin điện hóa có điện cực Zn nhúng trong dung dịch ZnSO<sub>4</sub> và điện cực Cu nhúng trong dung dịch CuSO<sub>4</sub>. Sau một thời gian pin đó phóng điện thì',
+      ['Khối lượng điện cực Zn giảm còn khối lượng điện cực Cu tăng.','Khối lượng điện cực Zn tăng còn khối lượng điện cực Cu giảm.','Khối lượng cả hai điện cực Zn và Cu đều tăng.','Khối lượng cả hai điện cực Zn và Cu đều giảm.'],0,
+      'Trong pin Zn – Cu: Zn là anode bị oxi hóa tan ra (<b>khối lượng giảm</b>); Cu<sup>2+</sup> bị khử bám lên cathode Cu (<b>khối lượng tăng</b>).',
+      'Phản ứng trong pin: Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu.'],
+    ['d3_q35','t3','Câu 35','Cho các dung dịch sau: NaCl, K<sub>2</sub>SO<sub>4</sub>, CuCl<sub>2</sub>, AgNO<sub>3</sub> và CuSO<sub>4</sub>. Khi điện phân dung dịch muối nào thì dung dịch sau điện phân có môi trường pH &lt; 7?',
+      ['NaCl, K<sub>2</sub>SO<sub>4</sub>, CuCl<sub>2</sub>.','AgNO<sub>3</sub>, CuSO<sub>4</sub>.','K<sub>2</sub>SO<sub>4</sub>, CuCl<sub>2</sub>, AgNO<sub>3</sub>.','CuCl<sub>2</sub>, AgNO<sub>3</sub>, CuSO<sub>4</sub>.'],1,
+      'Khi điện phân <b>AgNO<sub>3</sub></b> (tạo HNO<sub>3</sub>) và <b>CuSO<sub>4</sub></b> (tạo H<sub>2</sub>SO<sub>4</sub>), nước bị oxi hóa ở anode sinh ion H<sup>+</sup> làm dung dịch sau điện phân có môi trường acid (<b>pH &lt; 7</b>).',
+      'Điện phân NaCl tạo NaOH (pH &gt; 7); K<sub>2</sub>SO<sub>4</sub> cho môi trường trung tính (pH = 7); CuCl<sub>2</sub> điện phân hết tạo nước trung tính (pH = 7).'],
+    ['d3_q36','t3','Câu 36','Một pin Galvani được cấu tạo bởi hai cặp oxi hoá - khử sau: Ag<sup>+</sup>/Ag (E° = 0,799 V) và Ni<sup>2+</sup>/Ni (E° = −0,257 V). Khi pin làm việc ở điều kiện chuẩn, nhận định nào sau đây là đúng?',
+      ['Ag được tạo ra ở cực dương, Ni được tạo ra ở cực âm.','Ag<sup>+</sup> được tạo ra ở cực âm và Ni được tạo ra ở cực dương.','Ag được tạo ra ở cực dương, Ni<sup>2+</sup> được tạo ra ở cực âm.','Ag<sup>+</sup> được tạo ra ở cực âm và Ni<sup>2+</sup> được tạo ra ở cực dương.'],2,
+      '• Cực âm (anode – Ni): Ni → <b>Ni<sup>2+</sup></b> + 2e (tạo ra Ni<sup>2+</sup>).<br>• Cực dương (cathode – Ag): Ag<sup>+</sup> + e → <b>Ag</b> (tạo ra Ag).',
+      'Cực âm xảy ra sự oxi hóa kim loại thành ion dương; cực dương xảy ra sự khử ion dương thành kim loại.'],
+    ['d3_q37','t3','Câu 37','Thứ tự một số cặp oxi hoá - khử trong dãy điện hoá như sau: Fe<sup>2+</sup>/Fe; Cu<sup>2+</sup>/Cu; Fe<sup>3+</sup>/Fe<sup>2+</sup>. Cặp chất <b>không</b> phản ứng với nhau là',
+      ['Fe và dung dịch CuCl<sub>2</sub>.','Fe và dung dịch FeCl<sub>3</sub>.','Cu và dung dịch FeCl<sub>3</sub>.','Dung dịch FeCl<sub>2</sub> và dung dịch CuCl<sub>2</sub>.'],3,
+      'Theo quy tắc alpha, Fe<sup>2+</sup> không khử được Cu<sup>2+</sup> và Cu<sup>2+</sup> không oxi hóa được Fe<sup>2+</sup> nên <b>dung dịch FeCl<sub>2</sub> và dung dịch CuCl<sub>2</sub> không phản ứng với nhau</b>.',
+      'Fe + CuCl<sub>2</sub> → FeCl<sub>2</sub> + Cu; Fe + 2FeCl<sub>3</sub> → 3FeCl<sub>2</sub>; Cu + 2FeCl<sub>3</sub> → CuCl<sub>2</sub> + 2FeCl<sub>2</sub>.'],
+    ['d3_q38','t3','Câu 38','Cho thế điện cực chuẩn của các cặp oxi hóa - khử: Fe<sup>2+</sup>/Fe (−0,44 V); Na<sup>+</sup>/Na (−2,713 V); Ag<sup>+</sup>/Ag (+0,799 V); Mg<sup>2+</sup>/Mg (−2,353 V); Cu<sup>2+</sup>/Cu (+0,340 V). Ở điều kiện chuẩn, kim loại Cu khử được ion kim loại nào sau đây?',
+      ['Na<sup>+</sup>.','Mg<sup>2+</sup>.','Fe<sup>2+</sup>.','Ag<sup>+</sup>.'],3,
+      'Cu có E° = +0,340 V &lt; E°(Ag<sup>+</sup>/Ag) = +0,799 V nên Cu khử được ion <b>Ag<sup>+</sup></b> thành kim loại Ag.',
+      'Cu không khử được Na<sup>+</sup>, Mg<sup>2+</sup>, Fe<sup>2+</sup>.'],
+    ['d3_q39','t3','Câu 39','Cho thứ tự sắp xếp một số cặp oxi hóa - khử trong dãy điện hóa: Al<sup>3+</sup>/Al; Fe<sup>2+</sup>/Fe; Sn<sup>2+</sup>/Sn; Cu<sup>2+</sup>/Cu. Cặp chất nào sau đây có phản ứng với nhau?',
+      ['Fe và dung dịch CuSO<sub>4</sub>.','Fe và dung dịch Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>.','Sn và dung dịch FeSO<sub>4</sub>.','Cu và dung dịch SnSO<sub>4</sub>.'],0,
+      'Fe đứng trước Cu<sup>2+</sup>/Cu nên <b>Fe phản ứng với dung dịch CuSO<sub>4</sub></b>: Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu.',
+      'Các cặp B, C, D kim loại đứng sau ion trong dãy điện hóa nên không xảy ra phản ứng.'],
+    ['d3_q40','t3','Câu 40','Cho phương trình hóa học của phản ứng: 2Cr + 3Sn<sup>2+</sup> → 2Cr<sup>3+</sup> + 3Sn. Nhận xét nào sau đây về phản ứng trên là đúng?',
+      ['Sn<sup>2+</sup> là chất khử, Cr<sup>3+</sup> là chất oxi hóa.','Cr là chất oxi hóa, Sn<sup>2+</sup> là chất khử.','Cr là chất khử, Sn<sup>2+</sup> là chất oxi hóa.','Cr<sup>3+</sup> là chất khử, Sn<sup>2+</sup> là chất oxi hóa.'],2,
+      'Trong phản ứng: Cr tăng số oxi hóa từ 0 lên +3 (nhường electron) nên <b>Cr là chất khử</b>; Sn<sup>2+</sup> giảm số oxi hóa từ +2 xuống 0 (nhận electron) nên <b>Sn<sup>2+</sup> là chất oxi hóa</b>.',
+      'Ghi nhớ: "Khử cho – O nhận".']
+  ];
+
+  const MCQS = RAW_MCQ.map(r => ({
+    id: r[0], tab: r[1], num: r[2], q: r[3],
+    opts: r[4].map((t, i) => ({ k: KEYS[i], t, isCorrect: i === r[5] })),
+    exp: r[6], note: r[7] || ''
+  }));
+  const TOTAL_ITEMS = MCQS.length;
+  const ORIG_MCQ_IDS = MCQS.map(q => q.id);
+  const ORIG_OPTS_MAP = {};
+  MCQS.forEach(q => { ORIG_OPTS_MAP[q.id] = q.opts.map(o => ({ k: o.k, t: o.t, isCorrect: Boolean(o.isCorrect) })); });
+  const HIST_KEY = 'hoa12_de03_40cau_hist_v1';
+
+  let curTab = 'all', filterWrong = false, statusFilter = 'none', retryIds = new Set();
+  let answers = {}, showExp = {}, noteOpen = {}, isSubmitted = false, isShuffledOrder = false, shuffleSummaryText = '';
+  let qmapFilter = 'none', showHistPanel = false, confirmClearHist = false, toastTimer = null;
+  let timerMode = 'up', timerRunning = false, timerInterval = null, elapsedSec = 0, countdownTarget = 50 * 60, remainingSec = 50 * 60;
+
+  function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  function updateTimerUI() {
+    const disp = document.getElementById('timer-display'), wrap = document.getElementById('timer-wrap'), btn = document.getElementById('btn-timer-toggle');
+    disp.textContent = fmtTime(timerMode === 'up' ? elapsedSec : remainingSec);
+    btn.textContent = timerRunning ? '⏸ Tạm dừng' : (elapsedSec > 0 ? '▶ Tiếp tục' : '▶ Bắt đầu');
+    wrap.classList.toggle('warn', timerMode === 'down' && remainingSec < 300 && remainingSec > 0);
+  }
+  function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timerRunning = false; updateTimerUI(); }
+  function startTimer() {
+    if (timerMode === 'down' && remainingSec <= 0) return;
+    if (timerInterval) clearInterval(timerInterval);
+    timerRunning = true;
+    timerInterval = setInterval(() => {
+      elapsedSec++;
+      if (timerMode === 'down') {
+        remainingSec--;
+        if (remainingSec <= 0) { remainingSec = 0; stopTimer(); document.getElementById('modal-timeout').classList.add('open'); updateStats(); return; }
+      }
+      updateTimerUI();
+    }, 1000);
+    updateTimerUI();
+  }
+  function resetTimer() { stopTimer(); elapsedSec = 0; remainingSec = countdownTarget; updateTimerUI(); }
+  function autoStartTimerIfNeeded() { if (!timerRunning && Object.keys(answers).length < TOTAL_ITEMS && (timerMode === 'up' || remainingSec > 0)) startTimer(); }
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function showToast(msg, ico) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-txt').textContent = msg; document.getElementById('toast-ico').textContent = ico || '✅';
+    t.classList.add('show'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+  function buildStructuredExp(q, correctFull) {
+    return `<div class="exp-struct">
+      <div class="exp-row"><span class="exp-lbl">1. Đáp án đúng:</span> <span class="exp-ans-val">${correctFull}</span></div>
+      <div class="exp-row"><span class="exp-lbl">2. Giải thích:</span> ${q.exp}</div>
+      ${q.note ? `<div class="exp-note"><span class="exp-lbl">3. Lưu ý:</span> ${q.note}</div>` : ''}
+    </div>`;
+  }
+
+  function buildMCQCard(q, badgeCls) {
+    const resp = answers[q.id], locked = Boolean(resp), correctOpt = q.opts.find(o => o.isCorrect);
+    const correctKey = correctOpt ? correctOpt.k : '', correctFull = correctOpt ? `${correctOpt.k}. ${correctOpt.t}` : correctKey;
+    const card = document.createElement('article');
+    let stCls = ' topic-' + badgeCls + (resp ? (resp.ok ? ' st-card-ok' : ' st-card-err') : (isSubmitted ? ' st-card-unanswered' : ''));
+    card.className = 'q-card' + stCls; card.id = 'card_' + q.id;
+    const optsHtml = q.opts.map(o => {
+      let cls = 'opt-btn', mark = '';
+      if (resp) {
+        if (o.k === resp.choice) cls += ' is-selected';
+        if (o.isCorrect) { cls += ' is-ok'; mark = '<span class="opt-mark" style="color:#059669;">✓ Đúng</span>'; }
+        else if (o.k === resp.choice && !resp.ok) { cls += ' is-err'; mark = '<span class="opt-mark" style="color:#DC2626;">✗ Sai</span>'; }
+        else cls += ' is-dim';
+      }
+      return `<button type="button" class="${cls}" data-act="mcq" data-id="${q.id}" data-key="${o.k}" ${locked ? 'disabled' : ''}>
+        <span class="opt-key">${o.k}</span><span>${o.t}</span>${mark}
+      </button>`;
+    }).join('');
+    let fbHtml = '';
+    if (resp) {
+      const structHtml = buildStructuredExp(q, correctFull);
+      if (resp.ok) {
+        const expOpen = Boolean(showExp[q.id]);
+        fbHtml = `<div class="ok-bar"><span>✓ Chính xác! Đáp án đúng là ${correctKey}.</span>
+          <button type="button" class="btn-exp-toggle" data-act="toggle-exp" data-id="${q.id}">${expOpen ? 'Ẩn giải thích' : '💡 Xem giải thích'}</button></div>
+          ${expOpen ? `<div class="exp-box">${structHtml}</div>` : ''}`;
+      } else {
+        fbHtml = `<div class="exp-box"><div class="exp-title">💡 Xem giải thích chi tiết (Em đã chọn: ${resp.choice})</div>${structHtml}</div>`;
+      }
+    }
+    card.innerHTML = `<div class="q-head"><span class="q-badge ${badgeCls}">${q.num}</span><div class="q-text">${q.q}</div></div><div class="mcq-grid">${optsHtml}</div>${fbHtml}`;
+    return card;
+  }
+
+  function render() {
+    document.querySelectorAll('#tabs-bar .tab-btn').forEach(b => {
+      const t = b.getAttribute('data-tab');
+      b.classList.remove('active-all','active-t1','active-t2','active-t3');
+      if (!filterWrong && statusFilter === 'none' && t === curTab) b.classList.add('active-' + t);
+    });
+    const shufSlot = document.getElementById('shuffle-banner-slot');
+    if (isShuffledOrder) {
+      shufSlot.innerHTML = `<div class="shuffle-banner"><span>🔀 Đang bật chế độ đảo đề: ${esc(shuffleSummaryText)}.</span><button type="button" class="btn btn-reset" id="btn-banner-restore">↩️ Khôi phục gốc</button></div>`;
+      document.getElementById('btn-banner-restore').addEventListener('click', restoreOriginalOrder);
+    } else shufSlot.innerHTML = '';
+
+    const retrySlot = document.getElementById('retry-banner-slot');
+    if (filterWrong) {
+      retrySlot.innerHTML = `<div class="retry-banner"><div><h3>🔄 Đang luyện lại các câu làm sai</h3><p>Chỉ các câu làm sai được mở khóa để em làm lại.</p></div><button type="button" class="btn btn-dark" id="btn-exit-retry">← Quay lại toàn bộ đề</button></div>`;
+      document.getElementById('btn-exit-retry').addEventListener('click', () => { filterWrong = false; retryIds.clear(); render(); });
+    } else if (statusFilter !== 'none') {
+      const lbl = { ok:'✅ Đang lọc: Các câu đã làm đúng', wrong:'❌ Đang lọc: Các câu làm sai', unanswered:'⏳ Đang lọc: Các câu chưa làm' }[statusFilter];
+      retrySlot.innerHTML = `<div class="shuffle-banner"><span>${lbl}</span><button type="button" class="btn btn-dark" id="btn-exit-sf">← Hiện tất cả câu hỏi</button></div>`;
+      document.getElementById('btn-exit-sf').addEventListener('click', () => { statusFilter = 'none'; render(); });
+    } else retrySlot.innerHTML = '';
+
+    const noteSlot = document.getElementById('note-slot');
+    if (!filterWrong && statusFilter === 'none' && NOTES[curTab]) {
+      const n = NOTES[curTab], isOpen = Boolean(noteOpen[curTab]);
+      noteSlot.innerHTML = `<div class="note-box"><button type="button" class="note-toggle" id="btn-note-toggle"><span>${n.title}</span><span>${isOpen ? '▲ Thu gọn' : '▼ Mở xem'}</span></button><div class="note-body ${isOpen ? 'open' : ''}">${n.html}</div></div>`;
+      document.getElementById('btn-note-toggle').addEventListener('click', () => { noteOpen[curTab] = !noteOpen[curTab]; render(); });
+    } else noteSlot.innerHTML = '';
+
+    const root = document.getElementById('quiz-root'); root.innerHTML = ''; let visibleCount = 0;
+    function matchSt(id) {
+      if (filterWrong) return retryIds.has(id);
+      if (statusFilter === 'ok') return Boolean(answers[id] && answers[id].ok);
+      if (statusFilter === 'wrong') return Boolean(answers[id] && !answers[id].ok);
+      if (statusFilter === 'unanswered') return !answers[id];
+      return true;
+    }
+    [{ key:'t1', title:'🧬 PHẦN I · HỢP CHẤT CHỨA NITROGEN' }, { key:'t2', title:'🧴 PHẦN II · POLYMER & VẬT LIỆU' }, { key:'t3', title:'🔋 PHẦN III · PIN ĐIỆN & ĐIỆN PHÂN' }].forEach(pm => {
+      if (!filterWrong && statusFilter === 'none' && curTab !== 'all' && curTab !== pm.key) return;
+      const list = MCQS.filter(q => q.tab === pm.key && matchSt(q.id));
+      if (!list.length) return;
+      visibleCount += list.length;
+      const sb = document.createElement('div'); sb.className = 'sec-banner ' + pm.key;
+      sb.innerHTML = `<span>${pm.title}</span><span>${list.length} câu</span>`;
+      root.appendChild(sb);
+      list.forEach(q => root.appendChild(buildMCQCard(q, pm.key)));
+    });
+
+    if ((filterWrong || statusFilter !== 'none') && visibleCount === 0) {
+      root.innerHTML = `<div class="empty-box"><div style="font-size:40px;margin-bottom:8px;">📋</div><h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Không có câu hỏi nào trong mục đang lọc!</h3><button type="button" class="btn btn-dark" id="btn-empty-back">← Quay lại toàn bộ đề</button></div>`;
+      document.getElementById('btn-empty-back').addEventListener('click', () => { filterWrong = false; statusFilter = 'none'; retryIds.clear(); render(); });
+    }
+    if (!filterWrong && statusFilter === 'none') {
+      const subZone = document.createElement('div'); subZone.className = 'submit-zone';
+      subZone.innerHTML = `<div><div style="font-weight:800;font-size:14.5px;color:#0F172A;">${isSubmitted ? '✅ Đã nộp bài! Câu đúng (xanh), sai (đỏ) và chưa làm (xám) đã được đánh dấu.' : '📝 Hoàn thành bài làm và bấm Nộp bài để đánh dấu trạng thái toàn bộ Đề số 03'}</div><div style="font-size:12.5px;color:#64748B;margin-top:2px;">Các câu chưa làm (màu xám) vẫn được mở khóa để em tiếp tục hoàn thiện.</div></div><button type="button" class="btn btn-submit" id="btn-bottom-submit">📩 Nộp bài &amp; Xem kết quả</button>`;
+      root.appendChild(subZone);
+      document.getElementById('btn-bottom-submit').addEventListener('click', submitQuiz);
+    }
+    updateStats();
+  }
+
+  function submitQuiz() { isSubmitted = true; stopTimer(); render(); openResultsModal(); showToast('Đã nộp bài Đề số 03!', '📩'); }
+  function calcGroup(list) { let done = 0, ok = 0, err = 0; list.forEach(q => { const r = answers[q.id]; if (r) { done++; if (r.ok) ok++; else err++; } }); return { total: list.length, done, ok, err }; }
+  function updateStats() {
+    const st = calcGroup(MCQS);
+    if (st.done === TOTAL_ITEMS && timerRunning) { stopTimer(); showToast('Chúc mừng em đã hoàn thành 100% Đề số 03!', '🎉'); }
+    const scoreStr = ((st.ok / TOTAL_ITEMS) * 10).toFixed(2).replace('.', ',');
+    document.getElementById('st-done').textContent = st.done;
+    document.getElementById('st-ok').textContent = st.ok;
+    document.getElementById('st-err').textContent = st.err;
+    document.getElementById('st-score').textContent = scoreStr;
+    document.getElementById('fab-score').textContent = scoreStr + 'đ';
+    document.getElementById('btn-wrong-filter').classList.toggle('has-err', st.err > 0);
+    document.getElementById('wrong-tag').style.display = st.err > 0 ? 'inline-block' : 'none';
+  }
+
+  function loadHistory() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveHistory(arr) { try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 20))); return true; } catch (e) { return false; } }
+  function getOverviewData() {
+    const parts = [
+      { key:'t1', label:'Phần I · Hợp chất chứa Nitrogen', color:'#0D9488', st:calcGroup(MCQS.filter(q => q.tab === 't1')) },
+      { key:'t2', label:'Phần II · Polymer & Vật liệu', color:'#2563EB', st:calcGroup(MCQS.filter(q => q.tab === 't2')) },
+      { key:'t3', label:'Phần III · Pin điện & Điện phân', color:'#EA580C', st:calcGroup(MCQS.filter(q => q.tab === 't3')) }
+    ];
+    let done = 0, ok = 0, err = 0; parts.forEach(p => { done += p.st.done; ok += p.st.ok; err += p.st.err; });
+    return { total: TOTAL_ITEMS, done, ok, err, un: TOTAL_ITEMS - done, score: (ok / TOTAL_ITEMS) * 10, parts };
+  }
+  function jumpToQuestion(cardId, tabKey) {
+    document.getElementById('modal-results').classList.remove('open');
+    filterWrong = false; statusFilter = 'none'; retryIds.clear();
+    if (curTab !== 'all' && curTab !== tabKey) curTab = tabKey;
+    render();
+    setTimeout(() => { const el = document.getElementById('card_' + cardId); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('q-flash'); setTimeout(() => el.classList.remove('q-flash'), 1500); } }, 60);
+  }
+  function copyReportText() {
+    const d = getOverviewData(), stuName = document.getElementById('stu-name').value.trim() || 'Chưa nhập tên', stuCls = document.getElementById('stu-cls').value.trim() || 'Chưa nhập lớp';
+    const lines = ['=== BẢNG KẾT QUẢ HỌC TẬP – ĐỀ SỐ 03 HÓA HỌC 12 ===', `Học sinh: ${stuName} | Lớp: ${stuCls}`, `Thời gian: ${fmtTime(elapsedSec)} | Điểm: ${d.score.toFixed(2).replace('.', ',')}/10 (${d.done}/40 câu)`];
+    d.parts.forEach(p => lines.push(`- ${p.label}: ${Math.round((p.st.ok / p.st.total) * 100)}% (${p.st.ok}/${p.st.total})`));
+    const ta = document.createElement('textarea'); ta.value = lines.join('\n'); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Đã sao chép báo cáo kết quả!', '📋'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function renderResultsDashboard() {
+    const d = getOverviewData(), stuName = document.getElementById('stu-name').value.trim() || 'Chưa nhập tên', stuCls = document.getElementById('stu-cls').value.trim() || 'Chưa nhập lớp', scoreStr = d.score.toFixed(2).replace('.', ',');
+    const topicBarsHtml = d.parts.map(p => {
+      const pctOk = Math.round((p.st.ok / p.st.total) * 100);
+      return `<div class="tbar-item"><div class="tbar-top"><span class="tbar-name">${p.label}</span><span class="tbar-pct">${pctOk}% <small>(${p.st.ok}/${p.st.total})</small></span></div><div class="prog-track"><div class="prog-fill" style="width:${pctOk}%;background:${p.color};"></div></div></div>`;
+    }).join('');
+    let drawerHtml = '';
+    if (qmapFilter !== 'none') {
+      const titles = { ok:`✅ Các câu đã làm đúng (${d.ok})`, wrong:`❌ Các câu làm sai (${d.err})`, unanswered:`⏳ Các câu chưa làm (${d.un})` };
+      const groups = d.parts.map(p => {
+        const cells = [];
+        MCQS.filter(q => q.tab === p.key).forEach(q => {
+          const st = answers[q.id] ? (answers[q.id].ok ? 'ok' : 'err') : 'unanswered';
+          if ((qmapFilter === 'ok' && st !== 'ok') || (qmapFilter === 'wrong' && st !== 'err') || (qmapFilter === 'unanswered' && st !== 'unanswered')) return;
+          cells.push(`<button type="button" class="qmap-cell ${st==='ok'?'st-ok':(st==='err'?'st-err':'st-un')}" data-jump="${q.id}" data-jtab="${p.key}">${q.num}</button>`);
+        });
+        return { title: p.label, html: cells.join('') };
+      }).filter(g => g.html.length > 0);
+      drawerHtml = `<div class="qmap-drawer" id="qmap-drawer-box"><div class="qmap-drawer-head"><span>${titles[qmapFilter]}</span><div style="display:flex;gap:6px;">${groups.length?'<button type="button" class="t-btn" id="btn-apply-sheet-filter" style="background:#0F172A;color:#fff;border-color:#0F172A;">📋 Lọc hiện trên phiếu</button>':''}<button type="button" class="t-btn" id="btn-close-qmap">✕ Đóng</button></div></div>${groups.length ? groups.map(g=>`<div class="qmap-group"><div class="qmap-gtitle">${g.title}</div><div class="qmap-grid">${g.html}</div></div>`).join('') : '<div style="font-size:13px;color:#64748B;">Không có câu hỏi nào trong mục này.</div>'}</div>`;
+    }
+    const hist = loadHistory();
+    let histDrawerHtml = '';
+    if (showHistPanel) {
+      const rows = hist.length ? `<div class="sum-tbl-wrap" style="margin-top:8px;"><table class="sum-tbl"><thead><tr><th>Thời điểm</th><th>Học sinh</th><th>Đã làm</th><th>Điểm</th><th>Thời gian</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.time)}</td><td>${esc(h.name)} (${esc(h.cls)})</td><td>${h.done}/40</td><td style="font-weight:800;color:#15803D;">${esc(h.score)}/10</td><td>${esc(h.dur)}</td></tr>`).join('')}</tbody></table></div>` : '<div style="font-size:13px;color:#64748B;margin-top:6px;">Chưa có lịch sử lưu.</div>';
+      const clr = hist.length ? (confirmClearHist ? '<span class="inline-confirm">Xóa? <button type="button" class="t-btn" id="btn-yes-clear-hist" style="background:#DC2626;color:#fff;">Xóa</button><button type="button" class="t-btn" id="btn-no-clear-hist">Hủy</button></span>' : '<button type="button" class="t-btn" id="btn-ask-clear-hist">🗑️ Xóa</button>') : '';
+      histDrawerHtml = `<div class="hist-wrap"><div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;"><span>🕒 Lịch sử Đề số 03</span><div style="display:flex;gap:6px;">${clr}<button type="button" class="t-btn" id="btn-hide-hist">Ẩn</button></div></div>${rows}</div>`;
+    }
+    const box = document.getElementById('results-dash-content');
+    box.innerHTML = `<div class="dash-head"><h2>📊 Bảng kết quả học tập · Đề số 03</h2><button type="button" class="dash-close" id="btn-close-dash">✕</button></div>
+      <div class="dash-body">
+        <div class="dash-meta-line"><span>👤 <b>${esc(stuName)}</b> • Lớp: <b>${esc(stuCls)}</b></span><span>⏱ Thời gian làm bài: <b>${fmtTime(elapsedSec)}</b></span></div>
+        <div class="dash-metrics-2col"><div class="metric-block"><div class="metric-lbl">Điểm số</div><div class="metric-val-score">${scoreStr}</div><div class="metric-sub">/ 10 điểm</div></div><div class="metric-block"><div class="metric-lbl">Hoàn thành</div><div class="metric-val-done">${d.done}/40</div><div class="metric-sub">Câu đã trả lời</div></div></div>
+        <div><div class="dash-sec-title">Kết quả theo chủ đề</div><div class="topic-bars">${topicBarsHtml}</div></div>
+        <hr class="dash-divider">
+        <div><div class="dash-sec-title">Thao tác nhanh</div><div class="action-pills">
+          <button type="button" class="apill apill-ok ${qmapFilter==='ok'?'active':''}" data-qmf="ok">Xem câu đúng (${d.ok})</button>
+          <button type="button" class="apill apill-err ${qmapFilter==='wrong'?'active':''}" data-qmf="wrong">Xem câu sai (${d.err})</button>
+          <button type="button" class="apill apill-un ${qmapFilter==='unanswered'?'active':''}" data-qmf="unanswered">Xem câu chưa làm (${d.un})</button>
+          <button type="button" class="apill apill-retry" id="btn-dash-retry" ${d.err===0?'disabled':''}>Luyện lại câu sai</button>
+        </div>${drawerHtml}</div>${histDrawerHtml}
+      </div>
+      <div class="dash-foot"><div style="display:flex;gap:6px;"><button type="button" class="t-btn" id="btn-save-hist">💾 Lưu kết quả</button><button type="button" class="t-btn" id="btn-toggle-hist">🕒 Lịch sử (${hist.length})</button></div><div style="display:flex;gap:6px;"><button type="button" class="t-btn" id="btn-dash-copy">📋 Sao chép</button><button type="button" class="t-btn" id="btn-dash-print">🖨️ In phiếu</button></div></div>`;
+    document.getElementById('btn-close-dash').addEventListener('click', () => document.getElementById('modal-results').classList.remove('open'));
+    document.getElementById('btn-dash-retry').addEventListener('click', () => { document.getElementById('modal-results').classList.remove('open'); activateWrongRetry(); });
+    document.getElementById('btn-dash-copy').addEventListener('click', copyReportText);
+    document.getElementById('btn-dash-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-toggle-hist').addEventListener('click', () => { showHistPanel = !showHistPanel; renderResultsDashboard(); });
+    if (document.getElementById('btn-hide-hist')) document.getElementById('btn-hide-hist').addEventListener('click', () => { showHistPanel = false; renderResultsDashboard(); });
+    document.getElementById('btn-save-hist').addEventListener('click', () => { const list = loadHistory(); list.unshift({ time: new Date().toLocaleString('vi-VN'), name: stuName, cls: stuCls, done: d.done, score: scoreStr, dur: fmtTime(elapsedSec) }); saveHistory(list); confirmClearHist = false; showHistPanel = true; renderResultsDashboard(); showToast('Đã lưu kết quả Đề số 03!', '💾'); });
+    if (document.getElementById('btn-ask-clear-hist')) document.getElementById('btn-ask-clear-hist').addEventListener('click', () => { confirmClearHist = true; renderResultsDashboard(); });
+    if (document.getElementById('btn-yes-clear-hist')) document.getElementById('btn-yes-clear-hist').addEventListener('click', () => { saveHistory([]); confirmClearHist = false; renderResultsDashboard(); });
+    if (document.getElementById('btn-no-clear-hist')) document.getElementById('btn-no-clear-hist').addEventListener('click', () => { confirmClearHist = false; renderResultsDashboard(); });
+    if (document.getElementById('btn-close-qmap')) document.getElementById('btn-close-qmap').addEventListener('click', () => { qmapFilter = 'none'; renderResultsDashboard(); });
+    if (document.getElementById('btn-apply-sheet-filter')) document.getElementById('btn-apply-sheet-filter').addEventListener('click', () => { statusFilter = qmapFilter; filterWrong = false; retryIds.clear(); document.getElementById('modal-results').classList.remove('open'); render(); window.scrollTo({ top:0, behavior:'smooth' }); });
+    box.querySelectorAll('.apill[data-qmf]').forEach(b => b.addEventListener('click', () => { const m = b.getAttribute('data-qmf'); qmapFilter = (qmapFilter === m) ? 'none' : m; renderResultsDashboard(); if (qmapFilter !== 'none') setTimeout(() => { const dr = document.getElementById('qmap-drawer-box'); if (dr) dr.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 30); }));
+    box.querySelectorAll('.qmap-cell').forEach(b => b.addEventListener('click', () => jumpToQuestion(b.getAttribute('data-jump'), b.getAttribute('data-jtab'))));
+  }
+  function openResultsModal() { confirmClearHist = false; qmapFilter = 'none'; renderResultsDashboard(); document.getElementById('modal-results').classList.add('open'); }
+
+  document.getElementById('quiz-root').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-act]'); if (!btn || btn.disabled) return;
+    const act = btn.getAttribute('data-act'), id = btn.getAttribute('data-id');
+    if (act === 'mcq' && !answers[id]) {
+      const q = MCQS.find(x => x.id === id); if (!q) return;
+      autoStartTimerIfNeeded(); const key = btn.getAttribute('data-key'), chosen = q.opts.find(o => o.k === key);
+      answers[id] = { choice: key, ok: Boolean(chosen && chosen.isCorrect) }; render();
+    } else if (act === 'toggle-exp') { showExp[id] = !showExp[id]; render(); }
+  });
+  document.getElementById('tabs-bar').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (!b) return; filterWrong = false; statusFilter = 'none'; retryIds.clear(); curTab = b.getAttribute('data-tab'); render(); });
+  function activateWrongRetry() {
+    const wrongKeys = Object.keys(answers).filter(id => !answers[id].ok);
+    if (!wrongKeys.length) { showToast('Tuyệt vời! Hiện chưa có câu làm sai nào.', '🎉'); return; }
+    retryIds = new Set(wrongKeys); wrongKeys.forEach(id => { delete answers[id]; delete showExp[id]; }); filterWrong = true; statusFilter = 'none'; render(); window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  document.getElementById('btn-wrong-filter').addEventListener('click', activateWrongRetry);
+
+  function fisherYates(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+  function applyQuestionShuffle() {
+    const doQs = document.getElementById('chk-shuf-qs').checked, doOpts = document.getElementById('chk-shuf-opts').checked, doReset = document.getElementById('chk-shuf-reset').checked;
+    if (!doQs && !doOpts) { showToast('Chọn ít nhất 1 tùy chọn đảo đề!', '⚠️'); return; }
+    const tags = [];
+    if (doQs) {
+      const g1 = fisherYates(MCQS.filter(q => q.tab === 't1')), g2 = fisherYates(MCQS.filter(q => q.tab === 't2')), g3 = fisherYates(MCQS.filter(q => q.tab === 't3'));
+      MCQS.length = 0; g1.concat(g2, g3).forEach((q, idx) => { q.num = 'Câu ' + (idx + 1); MCQS.push(q); }); tags.push('Thứ tự câu hỏi');
+    }
+    if (doOpts) {
+      const targets = []; for (let i = 0; i < MCQS.length; i++) targets.push(i % 4); fisherYates(targets);
+      for (let i = 3; i < MCQS.length; i++) if (targets[i]===targets[i-1]&&targets[i]===targets[i-2]&&targets[i]===targets[i-3]) for (let k = i+1; k < MCQS.length; k++) if (targets[k]!==targets[i]) { [targets[i], targets[k]] = [targets[k], targets[i]]; break; }
+      MCQS.forEach((q, idx) => {
+        const cObj = q.opts.find(o => o.isCorrect), wObjs = fisherYates(q.opts.filter(o => !o.isCorrect)), placed = []; let w = 0;
+        for (let p = 0; p < 4; p++) { const it = (p === targets[idx]) ? cObj : wObjs[w++]; placed.push({ k: KEYS[p], t: it.t, isCorrect: Boolean(it.isCorrect) }); }
+        q.opts = placed;
+      });
+      tags.push('Đáp án A–D cân bằng');
+    }
+    if (doReset) { answers = {}; showExp = {}; filterWrong = false; statusFilter = 'none'; retryIds.clear(); isSubmitted = false; }
+    isShuffledOrder = true; shuffleSummaryText = tags.join(' • '); document.getElementById('modal-qshuffle').classList.remove('open'); render();
+  }
+  function restoreOriginalOrder() {
+    const map = {}; MCQS.forEach(q => map[q.id] = q); MCQS.length = 0;
+    ORIG_MCQ_IDS.forEach((id, idx) => { const q = map[id]; if (q) { q.num = 'Câu ' + (idx + 1); q.opts = ORIG_OPTS_MAP[id].map(o => ({ k: o.k, t: o.t, isCorrect: Boolean(o.isCorrect) })); MCQS.push(q); } });
+    isShuffledOrder = false; document.getElementById('modal-qshuffle').classList.remove('open'); render();
+  }
+
+  const mQ = document.getElementById('modal-qshuffle'), mRes = document.getElementById('modal-results'), mRst = document.getElementById('modal-reset'), mTo = document.getElementById('modal-timeout');
+  function syncPills() { const a = document.getElementById('chk-shuf-qs').checked, b = document.getElementById('chk-shuf-opts').checked; document.getElementById('btn-qmode-all').classList.toggle('active', a && b); document.getElementById('btn-qmode-opts').classList.toggle('active', !a && b); }
+  document.getElementById('btn-qmode-all').addEventListener('click', () => { document.getElementById('chk-shuf-qs').checked = true; document.getElementById('chk-shuf-opts').checked = true; syncPills(); });
+  document.getElementById('btn-qmode-opts').addEventListener('click', () => { document.getElementById('chk-shuf-qs').checked = false; document.getElementById('chk-shuf-opts').checked = true; syncPills(); });
+  ['chk-shuf-qs','chk-shuf-opts'].forEach(id => document.getElementById(id).addEventListener('change', syncPills));
+  document.getElementById('btn-qshuffle').addEventListener('click', () => { document.getElementById('chk-reset-wrap').style.display = Object.keys(answers).length ? 'flex' : 'none'; document.getElementById('btn-restore-order').style.display = isShuffledOrder ? 'inline-flex' : 'none'; syncPills(); mQ.classList.add('open'); });
+  document.getElementById('cancel-qshuffle').addEventListener('click', () => mQ.classList.remove('open'));
+  document.getElementById('confirm-qshuffle').addEventListener('click', applyQuestionShuffle);
+  document.getElementById('btn-restore-order').addEventListener('click', restoreOriginalOrder);
+  document.getElementById('btn-results').addEventListener('click', openResultsModal);
+  document.getElementById('btn-submit-all').addEventListener('click', submitQuiz);
+  document.getElementById('btn-reset').addEventListener('click', () => mRst.classList.add('open'));
+  document.getElementById('cancel-reset').addEventListener('click', () => mRst.classList.remove('open'));
+  document.getElementById('confirm-reset').addEventListener('click', () => { answers = {}; showExp = {}; filterWrong = false; statusFilter = 'none'; retryIds.clear(); isSubmitted = false; resetTimer(); mRst.classList.remove('open'); render(); window.scrollTo({ top:0, behavior:'smooth' }); });
+  document.getElementById('close-timeout').addEventListener('click', () => mTo.classList.remove('open'));
+  document.getElementById('goto-summary').addEventListener('click', () => { mTo.classList.remove('open'); openResultsModal(); });
+  [mQ, mRes, mRst, mTo].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+  document.getElementById('btn-timer-toggle').addEventListener('click', () => timerRunning ? stopTimer() : startTimer());
+  document.getElementById('btn-mode-up').addEventListener('click', function () { timerMode = 'up'; this.classList.add('active'); document.getElementById('btn-mode-down').classList.remove('active'); document.getElementById('timer-presets').classList.remove('show'); updateTimerUI(); });
+  document.getElementById('btn-mode-down').addEventListener('click', function () { timerMode = 'down'; this.classList.add('active'); document.getElementById('btn-mode-up').classList.remove('active'); document.getElementById('timer-presets').classList.add('show'); if (remainingSec <= 0) remainingSec = countdownTarget; updateTimerUI(); });
+  document.getElementById('timer-presets').addEventListener('click', e => { const b = e.target.closest('button[data-min]'); if (!b) return; const m = parseInt(b.getAttribute('data-min'), 10); document.getElementById('custom-min').value = m; countdownTarget = m * 60; remainingSec = countdownTarget; updateTimerUI(); });
+  document.getElementById('custom-min').addEventListener('change', function () { let m = Math.min(180, Math.max(1, parseInt(this.value, 10) || 50)); this.value = m; countdownTarget = m * 60; remainingSec = countdownTarget; updateTimerUI(); });
+
+  updateTimerUI(); render();
+});
+</script>
+</body>
+</html>
