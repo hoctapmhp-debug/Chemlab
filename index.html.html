@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="chemlab-bundled-data" name="chemlab-bundled-data" content="" />
+  <title>ChemLab Edu — Cổng học liệu &amp; bài tập Hóa học tương tác</title>
+  <style>
+    :root {
+      /* 60% Màu chủ đạo */
+      --bg-canvas: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* 30% Khối bề mặt & Thanh điều hướng */
+      --bg-card: #ffffff;
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-hover: #1e293b;
+      --border-light: #e2e8f0;
+
+      /* 10% Màu nhấn & Phân loại */
+      --brand-teal: #0d9488;
+      --brand-teal-hover: #0f766e;
+      --brand-teal-soft: #f0fdfa;
+
+      --color-lesson: #2563eb;
+      --color-lesson-soft: #eff6ff;
+      --color-exercise: #d97706;
+      --color-exercise-soft: #fffbeb;
+
+      /* Nhận diện khối lớp */
+      --grade-10: #10b981;
+      --grade-10-soft: #ecfdf5;
+      --grade-11: #0284c7;
+      --grade-11-soft: #f0f9ff;
+      --grade-12: #7c3aed;
+      --grade-12-soft: #f5f3ff;
+
+      /* Trạng thái hệ thống */
+      --status-valid: #16a34a;
+      --status-valid-soft: #dcfce7;
+      --status-expired: #dc2626;
+      --status-expired-soft: #fee2e2;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Định dạng công thức hóa học chuẩn xác, sát chữ */
+    .chem {
+      display: inline-block;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      letter-spacing: 0;
+    }
+
+    sub { vertical-align: sub; }
+    sup { vertical-align: super; }
+
+    /* ================= BUTTONS & FORMS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #ffffff;
+    }
+
+    .btn-lesson {
+      background-color: var(--color-lesson);
+      border-color: var(--color-lesson);
+      color: #ffffff;
+    }
+
+    .btn-exercise {
+      background-color: var(--color-exercise);
+      border-color: var(--color-exercise);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: var(--status-expired-soft);
+      border-color: #fecaca;
+      color: var(--status-expired);
+    }
+
+    .btn-danger-solid {
+      background-color: var(--status-expired);
+      border-color: var(--status-expired);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+    }
+
+    @media (hover: hover) {
+      .btn:not(:disabled):hover { background-color: #f1f5f9; }
+      .btn-primary:not(:disabled):hover { background-color: var(--brand-teal-hover); }
+      .btn-lesson:not(:disabled):hover { background-color: #1d4ed8; }
+      .btn-exercise:not(:disabled):hover { background-color: #b45309; }
+      .btn-danger:not(:disabled):hover { background-color: #fecaca; }
+      .btn-danger-solid:not(:disabled):hover { background-color: #b91c1c; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    /* Trình soạn thảo mã HTML trực tiếp trên Web */
+    .code-editor-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border-color: #334155;
+      tab-size: 2;
+    }
+
+    .code-editor-area:focus {
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.28);
+    }
+
+    .template-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .input-with-action {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-action .form-control {
+      padding-right: 46px;
+    }
+
+    .input-action-btn {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= 1. TRANG ĐĂNG NHẬP CHÍNH (TẦNG 1) ================= */
+    .login-wrapper {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #ccfbf1 0%, var(--bg-canvas) 48%, #e0f2fe 100%);
+    }
+
+    .login-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Nút bánh răng cưa tròn 36x36px nằm gọn bên trong góc trên bên phải thẻ trắng */
+    .teacher-gear-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background-color: #f8fafc;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .teacher-gear-btn:hover {
+        color: var(--brand-teal);
+        border-color: var(--brand-teal);
+        background-color: var(--brand-teal-soft);
+        transform: rotate(45deg);
+      }
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* Vòng tròn logo tĩnh 124x124px, viền #5ba8f7 */
+    .brand-logo-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #5ba8f7;
+      background-color: #ffffff;
+      box-shadow: 0 10px 24px rgba(91, 168, 247, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .brand-logo-wrap img,
+    .brand-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .mini-avatar-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #5ba8f7;
+      background-color: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-avatar-wrap img,
+    .mini-avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .grade-access-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: var(--brand-teal-soft);
+      color: var(--brand-teal-hover);
+      border: 1px solid #ccfbf1;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background-color: var(--status-expired-soft);
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-info {
+      background-color: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    /* Hộp thoại Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--border-light);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-dialog-lg {
+      max-width: 780px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .close-icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ================= 2. PHÂN HỆ HỌC SINH ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .topbar-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--brand-teal-soft);
+      color: var(--brand-teal);
+    }
+
+    .student-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .crumb-link {
+      background: none;
+      border: none;
+      color: var(--brand-teal);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+    }
+
+    .crumb-link:hover { text-decoration: underline; }
+
+    .crumb-current {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Tầng 2: 3 Thẻ Khối lớp (Hóa 10, Hóa 11, Hóa 12) có trạng thái Mở khóa & Đã khóa */
+    .grade-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grade-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grade-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-top-width: 5px;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, opacity 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .grade-card[data-grade="10"] { border-top-color: var(--grade-10); }
+    .grade-card[data-grade="11"] { border-top-color: var(--grade-11); }
+    .grade-card[data-grade="12"] { border-top-color: var(--grade-12); }
+
+    .grade-card.unlocked[data-grade="10"] {
+      border-color: var(--grade-10);
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 34%);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.14);
+    }
+
+    .grade-card.unlocked[data-grade="11"] {
+      border-color: var(--grade-11);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 34%);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.14);
+    }
+
+    .grade-card.unlocked[data-grade="12"] {
+      border-color: var(--grade-12);
+      background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 34%);
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.14);
+    }
+
+    @media (hover: hover) {
+      .grade-card.unlocked:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    /* Trạng thái bị khóa cho 2 khối lớp khác */
+    .grade-card.locked {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      border-top-color: #cbd5e1;
+      border-style: dashed;
+      border-top-style: solid;
+      opacity: 0.62;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+
+    .grade-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grade-access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .grade-access-badge.open {
+      background: var(--status-valid-soft);
+      color: #15803d;
+    }
+
+    .grade-access-badge.locked {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .grade-card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .grade-card.unlocked[data-grade="10"] .grade-card-cta {
+      background: var(--grade-10);
+      color: #ffffff;
+    }
+
+    .grade-card.unlocked[data-grade="11"] .grade-card-cta {
+      background: var(--grade-11);
+      color: #ffffff;
+    }
+
+    .grade-card.unlocked[data-grade="12"] .grade-card-cta {
+      background: var(--grade-12);
+      color: #ffffff;
+    }
+
+    .grade-card.locked .grade-card-cta {
+      background: #e2e8f0;
+      color: #64748b;
+    }
+
+    .grade-pill {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .grade-10-pill { background: var(--grade-10-soft); color: #047857; }
+    .grade-11-pill { background: var(--grade-11-soft); color: #0369a1; }
+    .grade-12-pill { background: var(--grade-12-soft); color: #6d28d9; }
+
+    /* Tầng 3: 2 Thẻ lớn đối xứng (Chọn Bài học hoặc Bài tập trong khối lớp) */
+    .category-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (hover: hover) {
+      .category-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+      }
+      .category-card.lesson:hover { border-color: var(--color-lesson); }
+      .category-card.exercise:hover { border-color: var(--color-exercise); }
+    }
+
+    .cat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+    }
+
+    .category-card.lesson .cat-icon {
+      background-color: var(--color-lesson-soft);
+      color: var(--color-lesson);
+    }
+
+    .category-card.exercise .cat-icon {
+      background-color: var(--color-exercise-soft);
+      color: var(--color-exercise);
+    }
+
+    .cat-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cat-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .cat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .category-card.lesson .cat-footer { color: var(--color-lesson); }
+    .category-card.exercise .cat-footer { color: var(--color-exercise); }
+
+    /* Tầng 4: Danh sách bài tương tác */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .material-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .material-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .material-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    .material-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* ================= 3. PHÂN HỆ GIÁO VIÊN ================= */
+    .teacher-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .teacher-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      background-color: var(--bg-sidebar);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 40;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+    }
+
+    .teacher-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 35;
+    }
+
+    @media (min-width: 1024px) {
+      .teacher-sidebar {
+        position: sticky;
+        height: 100vh;
+        transform: translateX(0);
+        flex-shrink: 0;
+      }
+      .sidebar-backdrop, .mobile-menu-btn {
+        display: none !important;
+      }
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-scroll-body {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      padding: 12px 12px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #e2e8f0;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+      transition: background-color 0.15s;
+    }
+
+    .nav-item:hover { background-color: var(--bg-sidebar-hover); }
+
+    .nav-item.active {
+      background-color: var(--brand-teal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-sublist {
+      padding-left: 16px;
+      margin-bottom: 8px;
+      border-left: 1px solid #334155;
+      margin-left: 16px;
+    }
+
+    .nav-subitem {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .nav-subitem:hover {
+      background-color: var(--bg-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .nav-subitem.active {
+      background-color: #1e293b;
+      color: #5eead4;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 14px 12px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .teacher-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .teacher-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .save-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--status-valid-soft);
+      color: var(--status-valid);
+      border: 1px solid #bbf7d0;
+    }
+
+    .save-status-pill.cloud {
+      background-color: #f0f9ff;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .save-status-pill.syncing {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .teacher-content {
+      padding: 24px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .panel-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .two-col-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      background-color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--brand-teal);
+      background-color: var(--brand-teal-soft);
+    }
+
+    .duration-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #ffffff;
+    }
+
+    .qr-preview-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    #qr-code-target {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      width: 214px;
+      height: 214px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .status-badge.valid {
+      background: var(--status-valid-soft);
+      color: var(--status-valid);
+    }
+
+    .status-badge.expired {
+      background: var(--status-expired-soft);
+      color: var(--status-expired);
+    }
+
+    .countdown-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    /* ================= 4. CỬA SỔ TRÌNH CHIẾU BÀI TƯƠNG TÁC ================= */
+    .viewer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.78);
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .viewer-modal {
+        padding: 24px;
+      }
+    }
+
+    .viewer-shell {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .viewer-header {
+      padding: 12px 18px;
+      background: var(--bg-sidebar);
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .viewer-iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--bg-sidebar);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      max-width: 380px;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. TRANG ĐĂNG NHẬP CHÍNH (TẦNG 1) ==================== -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <!-- Nút bánh răng cưa tròn nhỏ 36x36px nằm gọn bên trong góc trên bên phải thẻ trắng -->
+      <button type="button" id="open-teacher-modal-btn" class="teacher-gear-btn" title="Đăng nhập Giáo viên" aria-label="Đăng nhập Giáo viên">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <div class="brand-header">
+        <!-- Vòng tròn logo tĩnh 124x124px, viền #5ba8f7 -->
+        <div id="login-logo-box" class="brand-logo-wrap" data-brand-logo="124"></div>
+        <h1 class="brand-title">ChemLab Edu</h1>
+        <p class="brand-subtitle">Cổng học liệu &amp; bài tập Hóa học tương tác</p>
+      </div>
+
+      <div id="student-login-alert" class="alert-box alert-error hidden"></div>
+
+      <form id="student-login-form">
+        <div class="form-group">
+          <label class="form-label" for="student-name-input">Họ và tên học sinh (tùy chọn)</label>
+          <input type="text" id="student-name-input" class="form-control" placeholder="Nhập họ và tên của bạn" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="student-class-select">Lớp của bạn</label>
+          <select id="student-class-select" class="form-control" required></select>
+          <input type="text" id="student-custom-class-input" class="form-control hidden" style="margin-top: 8px;" placeholder="Nhập tên lớp (bắt đầu bằng 10, 11 hoặc 12, VD: 10A5)" autocomplete="off" />
+          <div id="login-grade-hint" class="grade-access-hint">🔑 Quyền truy cập: Chỉ vào Hóa 10</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="student-code-input">Mã truy cập lớp học</label>
+          <input type="text" id="student-code-input" class="form-control" placeholder="Nhập mã do giáo viên cung cấp" autocomplete="off" required />
+        </div>
+        <button type="submit" id="student-login-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Vào học Hóa học</button>
+      </form>
+
+      <!-- Thanh trạng thái & Kết nối kho học liệu trực tuyến của Giáo viên -->
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border-light); text-align: center;">
+        <div id="login-cloud-status-bar" style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;">
+          💻 Chế độ dữ liệu cục bộ trên thiết bị
+        </div>
+        <button type="button" id="toggle-student-cloud-connect-btn" class="btn btn-sm" style="width: 100%; font-size: 0.82rem;">
+          🔗 Kết nối kho bài trực tuyến của Giáo viên
+        </button>
+        <div id="student-cloud-connect-panel" class="hidden" style="margin-top: 10px; text-align: left; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border-light);">
+          <label class="form-label" for="student-gist-connect-input" style="font-size: 0.82rem;">Dán Link lớp học hoặc Gist ID do Giáo viên gửi:</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="student-gist-connect-input" class="form-control" style="min-height: 38px; font-size: 0.85rem;" placeholder="https://...?gist=... hoặc mã Gist ID" autocomplete="off" />
+            <button type="button" id="apply-student-cloud-connect-btn" class="btn btn-primary btn-sm">Kết nối</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hộp thoại chọn lớp khi Học sinh quét mã QR không cố định khối -->
+    <div id="qr-class-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qr-class-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="qr-class-modal-title" class="modal-title">Xác nhận lớp học của bạn</h2>
+          <button type="button" id="close-qr-class-modal-btn" class="close-icon-btn" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="alert-box alert-info">
+          ✓ Mã QR đã được xác thực hợp lệ! Vui lòng chọn đúng lớp của bạn để hệ thống mở quyền vào đúng môn Hóa tương ứng.
+        </div>
+
+        <div id="qr-class-alert" class="alert-box alert-error hidden"></div>
+
+        <form id="qr-class-form">
+          <div class="form-group">
+            <label class="form-label" for="qr-student-name-input">Họ và tên (tùy chọn)</label>
+            <input type="text" id="qr-student-name-input" class="form-control" placeholder="Nhập họ và tên của bạn" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qr-student-class-select">Chọn lớp</label>
+            <select id="qr-student-class-select" class="form-control" required></select>
+            <input type="text" id="qr-student-custom-class-input" class="form-control hidden" style="margin-top: 8px;" placeholder="Nhập tên lớp (VD: 10A5, 11A2, 12A1)" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Tiếp tục vào học</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Hộp thoại Đăng nhập Giáo viên -->
+    <div id="teacher-login-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="teacher-modal-title" class="modal-title">Đăng nhập Giáo viên</h2>
+          <button type="button" id="close-teacher-modal-btn" class="close-icon-btn" aria-label="Đóng">✕</button>
+        </div>
+
+        <div id="teacher-login-alert" class="alert-box alert-error hidden"></div>
+
+        <form id="teacher-login-form">
+          <div class="form-group">
+            <label class="form-label" for="teacher-pass-input">Mật khẩu quản trị</label>
+            <div class="input-with-action">
+              <input type="password" id="teacher-pass-input" class="form-control" placeholder="Nhập mật khẩu giáo viên" required />
+              <button type="button" id="toggle-teacher-pass" class="input-action-btn" title="Hiện/ẩn mật khẩu" aria-label="Hiện hoặc ẩn mật khẩu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 8px;">
+            <button type="button" id="cancel-teacher-modal-btn" class="btn" style="flex: 1;">Hủy</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1.4;">Đăng nhập</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PHÂN HỆ HỌC SINH ==================== -->
+  <section id="student-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="mini-avatar-wrap" data-brand-logo="36"></div>
+          <span>ChemLab Edu</span>
+          <span id="student-badge" class="topbar-badge">Học sinh</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="student-cloud-pill" class="status-badge valid hidden">☁️ Đã đồng bộ bài từ GV</span>
+          <button type="button" id="student-refresh-cloud-btn" class="btn btn-sm hidden" title="Tải bài học/bài tập mới nhất từ Giáo viên">🔄 Bài mới</button>
+          <span id="student-qr-timer-pill" class="status-badge valid hidden"></span>
+          <button type="button" id="student-logout-btn" class="btn btn-sm">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="student-container">
+      <!-- Thanh điều hướng Breadcrumb -->
+      <nav id="student-breadcrumb" class="breadcrumb" aria-label="Đường dẫn điều hướng"></nav>
+
+      <!-- Tầng 2 (Sau đăng nhập): Chọn Khối lớp Hóa 10 / Hóa 11 / Hóa 12 (Khóa các khối khác) -->
+      <div id="student-tier-grade">
+        <div style="margin-bottom: 22px;">
+          <h2 id="student-grade-heading" style="font-size: 1.35rem; margin-bottom: 6px;">Chọn khối lớp Hóa học</h2>
+          <p id="student-grade-subtext" style="color: var(--text-secondary);">Hệ thống chỉ mở quyền truy cập đúng khối lớp mà bạn đã đăng nhập.</p>
+        </div>
+
+        <div class="grade-grid">
+          <!-- Thẻ Hóa 10 -->
+          <button type="button" class="grade-card" data-grade="10">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="grade-card-top">
+                <span class="grade-pill grade-10-pill">Chương trình GDPT 2018</span>
+                <span id="access-badge-10" class="grade-access-badge open">✓ Khối lớp của bạn</span>
+              </div>
+              <h3 style="font-size: 1.35rem;">Hóa 10</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Cấu tạo nguyên tử, Bảng tuần hoàn, Liên kết hóa học, Phản ứng oxi hóa – khử.</p>
+              <strong id="summary-grade-10" style="color: var(--grade-10); font-size: 0.9rem;">0 bài học • 0 bài tập</strong>
+            </div>
+            <div id="cta-grade-10" class="grade-card-cta">Vào Hóa 10 →</div>
+          </button>
+
+          <!-- Thẻ Hóa 11 -->
+          <button type="button" class="grade-card" data-grade="11">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="grade-card-top">
+                <span class="grade-pill grade-11-pill">Chương trình GDPT 2018</span>
+                <span id="access-badge-11" class="grade-access-badge locked">🔒 Đã khóa</span>
+              </div>
+              <h3 style="font-size: 1.35rem;">Hóa 11</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Cân bằng hóa học, Nitrogen – Sulfur, Đại cương Hóa học hữu cơ, Hydrocarbon.</p>
+              <strong id="summary-grade-11" style="color: var(--grade-11); font-size: 0.9rem;">0 bài học • 0 bài tập</strong>
+            </div>
+            <div id="cta-grade-11" class="grade-card-cta">🔒 Chỉ dành cho HS Lớp 11</div>
+          </button>
+
+          <!-- Thẻ Hóa 12 -->
+          <button type="button" class="grade-card" data-grade="12">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="grade-card-top">
+                <span class="grade-pill grade-12-pill">Chương trình GDPT 2018</span>
+                <span id="access-badge-12" class="grade-access-badge locked">🔒 Đã khóa</span>
+              </div>
+              <h3 style="font-size: 1.35rem;">Hóa 12</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Ester – Lipid, Carbohydrate, Hợp chất chứa Nitrogen, Polymer, Pin điện &amp; Điện phân.</p>
+              <strong id="summary-grade-12" style="color: var(--grade-12); font-size: 0.9rem;">0 bài học • 0 bài tập</strong>
+            </div>
+            <div id="cta-grade-12" class="grade-card-cta">🔒 Chỉ dành cho HS Lớp 12</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tầng 3: Sau khi vào Hóa 10 / 11 / 12 -> Chọn Bài học hoặc Bài tập để vào làm -->
+      <div id="student-tier-category" class="hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px;">
+          <div>
+            <h2 id="student-category-heading" style="font-size: 1.35rem; margin-bottom: 4px;">Hóa 10 — Chọn nội dung học tập</h2>
+            <p style="color: var(--text-secondary);">Chọn <strong>Bài học Hóa học</strong> để học lý thuyết/thí nghiệm hoặc <strong>Bài tập Hóa học</strong> để luyện tập:</p>
+          </div>
+          <button type="button" id="student-back-to-grade-btn" class="btn btn-sm">← Quay lại chọn khối lớp</button>
+        </div>
+
+        <div class="category-grid">
+          <button type="button" class="category-card lesson" data-category="lesson">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="cat-icon">🧪</div>
+              <div id="cat-lesson-title" class="cat-title">Bài học Hóa học</div>
+              <p class="cat-desc">Bài giảng trực quan, mô phỏng thí nghiệm và kiến thức trọng tâm tương tác dành riêng cho khối lớp của bạn.</p>
+            </div>
+            <div class="cat-footer">
+              <span id="count-cat-lesson">0 bài học tương tác</span>
+              <span>Vào học →</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card exercise" data-category="exercise">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="cat-icon">📝</div>
+              <div id="cat-exercise-title" class="cat-title">Bài tập Hóa học</div>
+              <p class="cat-desc">Phiếu luyện tập, cân bằng phương trình và bài trắc nghiệm tương tác hỗ trợ gợi ý từng bước.</p>
+            </div>
+            <div class="cat-footer">
+              <span id="count-cat-exercise">0 bài tập tương tác</span>
+              <span>Vào làm bài →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tầng 4: Danh sách bài tương tác để vào học / làm bài -->
+      <div id="student-tier-materials" class="hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;">
+          <div>
+            <h2 id="student-materials-heading" style="font-size: 1.35rem;">Danh sách bài tương tác</h2>
+            <p id="student-materials-subtext" style="color: var(--text-secondary); font-size: 0.92rem;">Nhấn vào bài bên dưới để bắt đầu học và thực hành.</p>
+          </div>
+          <button type="button" id="student-back-to-category-btn" class="btn btn-sm">← Chọn Bài học / Bài tập</button>
+        </div>
+        <div id="student-materials-list" class="materials-grid"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== 3. PHÂN HỆ GIÁO VIÊN ==================== -->
+  <section id="teacher-view" class="teacher-layout hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Thanh điều hướng dọc có thể cuộn lên xuống bên trái -->
+    <aside id="teacher-sidebar" class="teacher-sidebar" aria-label="Menu quản trị giáo viên">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="mini-avatar-wrap" data-brand-logo="36"></div>
+          <span>ChemLab Edu • GV</span>
+        </div>
+        <button type="button" id="close-sidebar-btn" class="btn btn-sm mobile-menu-btn" style="background: #1e293b; color: #fff; border-color: #334155;">✕</button>
+      </div>
+
+      <div class="sidebar-scroll-body">
+        <div class="sidebar-section-label">Kho học liệu (Xem &amp; Quản lý)</div>
+
+        <!-- Mục Bài học Hóa học -->
+        <button type="button" class="nav-item" id="nav-toggle-lesson">
+          <span>🧪 Bài học Hóa học</span>
+          <span id="arrow-lesson">▾</span>
+        </button>
+        <div id="subnav-lesson" class="nav-sublist">
+          <button type="button" class="nav-subitem" data-view="manage" data-category="lesson" data-grade="10">
+            <span>Lớp 10</span><span id="badge-lesson-10">0</span>
+          </button>
+          <button type="button" class="nav-subitem" data-view="manage" data-category="lesson" data-grade="11">
+            <span>Lớp 11</span><span id="badge-lesson-11">0</span>
+          </button>
+          <button type="button" class="nav-subitem" data-view="manage" data-category="lesson" data-grade="12">
+            <span>Lớp 12</span><span id="badge-lesson-12">0</span>
+          </button>
+        </div>
+
+        <!-- Mục Bài tập Hóa học -->
+        <button type="button" class="nav-item" id="nav-toggle-exercise">
+          <span>📝 Bài tập Hóa học</span>
+          <span id="arrow-exercise">▾</span>
+        </button>
+        <div id="subnav-exercise" class="nav-sublist">
+          <button type="button" class="nav-subitem" data-view="manage" data-category="exercise" data-grade="10">
+            <span>Lớp 10</span><span id="badge-exercise-10">0</span>
+          </button>
+          <button type="button" class="nav-subitem" data-view="manage" data-category="exercise" data-grade="11">
+            <span>Lớp 11</span><span id="badge-exercise-11">0</span>
+          </button>
+          <button type="button" class="nav-subitem" data-view="manage" data-category="exercise" data-grade="12">
+            <span>Lớp 12</span><span id="badge-exercise-12">0</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section-label">Công cụ giảng dạy</div>
+        <button type="button" class="nav-item active" data-view="upload">
+          <span>✍️ Soạn &amp; Tải bài lên Web</span>
+        </button>
+
+        <div class="sidebar-section-label">Hệ thống</div>
+        <button type="button" class="nav-item" data-view="settings">
+          <span>⚙️ Cài đặt &amp; Đồng bộ Web</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="teacher-logout-btn" class="nav-item" style="color: #fca5a5;">
+          <span>🚪 Đăng xuất</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Vùng làm việc bên phải -->
+    <div class="teacher-main">
+      <header class="teacher-topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" id="open-sidebar-btn" class="btn btn-sm mobile-menu-btn">☰ Menu</button>
+          <strong id="teacher-page-heading" style="font-size: 1.05rem;">Soạn &amp; Tải bài lên Web</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="teacher-save-status" class="save-status-pill">✓ Đã lưu trực tiếp trên Web</span>
+          <span id="teacher-cloud-status" class="save-status-pill cloud hidden">☁️ Đã đồng bộ trực tuyến</span>
+          <button type="button" id="topbar-sync-now-btn" class="btn btn-sm hidden" title="Đồng bộ ngay với tài khoản chính">🔄 Đồng bộ</button>
+          <button type="button" id="topbar-quick-export-btn" class="btn btn-sm" title="Xuất tệp index.html trọn gói">📦 Xuất index.html</button>
+        </div>
+      </header>
+
+      <div class="teacher-content">
+        <!-- TAB A: SOẠN THẢO & TẢI LÊN BÀI TƯƠNG TÁC TRỰC TIẾP TRÊN WEB -->
+        <div id="teacher-panel-upload" class="panel-card">
+          <h2 class="panel-title">Soạn thảo hoặc tải lên bài tương tác trực tiếp trên Web</h2>
+          <p class="panel-subtitle">Bạn có thể tải tệp HTML (.html) từ máy, dán đường dẫn nhúng hoặc dùng khung mẫu soạn trực tiếp ngay trên trình duyệt web. Dữ liệu tự động lưu bền vững.</p>
+
+          <form id="upload-material-form">
+            <div class="two-col-grid">
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="upload-category">Phân loại nội dung</label>
+                  <select id="upload-category" class="form-control">
+                    <option value="lesson">Bài học Hóa học</option>
+                    <option value="exercise">Bài tập Hóa học</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="upload-grade">Khối lớp áp dụng</label>
+                  <select id="upload-grade" class="form-control">
+                    <option value="10">Lớp 10</option>
+                    <option value="11">Lớp 11</option>
+                    <option value="12">Lớp 12</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="upload-title">Tiêu đề bài tương tác</label>
+                  <input type="text" id="upload-title" class="form-control" placeholder="Ví dụ: Thí nghiệm mô phỏng Pin điện hóa Zn – Cu" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="upload-desc">Mô tả ngắn gọn</label>
+                  <textarea id="upload-desc" class="form-control" rows="3" placeholder="Mục tiêu bài học hoặc hướng dẫn ngắn cho học sinh..."></textarea>
+                </div>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label class="form-label">1. Chọn tệp bài tương tác từ máy tính (.html)</label>
+                  <div id="file-dropzone" class="dropzone">
+                    <p style="font-weight: 600; color: var(--brand-teal); margin-bottom: 4px;">Nhấn để chọn tệp HTML hoặc kéo thả vào đây</p>
+                    <p id="selected-file-name" style="font-size: 0.85rem; color: var(--text-muted);">Chưa chọn tệp nào</p>
+                    <input type="file" id="upload-file-input" accept=".html,.htm" class="hidden" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="upload-raw-code">2. Hoặc soạn trực tiếp mã HTML / Link URL trên Web</label>
+                  <div class="template-toolbar">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">Khung mẫu nhanh:</span>
+                    <button type="button" id="insert-tpl-lesson-btn" class="btn btn-sm">+ Mẫu Bài giảng</button>
+                    <button type="button" id="insert-tpl-exercise-btn" class="btn btn-sm">+ Mẫu Bài tập gợi ý</button>
+                  </div>
+                  <textarea id="upload-raw-code" class="form-control code-editor-area" rows="8" placeholder="Soạn trực tiếp mã HTML hoàn chỉnh hoặc dán đường dẫn https://..."></textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+                  <button type="button" id="preview-upload-btn" class="btn">👁️ Xem trước</button>
+                  <button type="submit" class="btn btn-primary" style="flex: 1;">💾 Đăng &amp; Lưu trực tiếp trên Web</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB B: QUẢN LÝ KHO BÀI THEO LỚP -->
+        <div id="teacher-panel-manage" class="panel-card hidden">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;">
+            <div>
+              <h2 id="manage-heading" class="panel-title">Danh sách học liệu</h2>
+              <p class="panel-subtitle" style="margin-bottom: 0;">Xem thử, chỉnh sửa trực tiếp trên web, nhân bản sang khối lớp khác hoặc xóa học liệu.</p>
+            </div>
+            <button type="button" id="quick-go-upload-btn" class="btn btn-primary btn-sm">+ Soạn / Thêm bài mới</button>
+          </div>
+          <div id="teacher-materials-list" class="materials-grid"></div>
+        </div>
+
+        <!-- TAB C: CÀI ĐẶT (ĐỒNG BỘ TRỰC TUYẾN, XUẤT TRỌN GÓI, LOGO, QR ĐỘNG & MẬT KHẨU) -->
+        <div id="teacher-panel-settings" class="hidden">
+          <!-- Khối 1: Lưu trữ trực tiếp trên Web, Đồng bộ Đám mây & Xuất tệp trọn gói -->
+          <div class="panel-card" style="border: 2px solid var(--brand-teal); background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 60%);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
+              <h2 class="panel-title" style="margin-bottom: 0; color: var(--brand-teal-hover);">Lưu trữ trên Web &amp; Đồng bộ Trực tuyến</h2>
+              <span id="storage-persist-badge" class="status-badge valid">IndexedDB + localStorage</span>
+            </div>
+            <p class="panel-subtitle">
+              Mọi bài học/bài tập bạn soạn hoặc chỉnh sửa đều được lưu ngay lập tức trên trình duyệt web. Để học sinh truy cập từ xa trên điện thoại/máy tính khác thấy ngay bài mới mà không cần tải lại tệp lên hosting, bạn có thể gắn <strong>GitHub Gist</strong> bên dưới hoặc xuất tệp <strong>index.html</strong> trọn gói.
+            </p>
+
+            <div id="bundle-summary-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 18px;"></div>
+
+            <!-- Tùy chọn Đồng bộ Trực tuyến GitHub Gist -->
+            <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 12px; padding: 16px; margin-bottom: 18px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                <h3 style="font-size: 1rem; margin: 0; color: var(--text-main);">☁️ Kết nối &amp; Cập nhật Tài khoản Chính đa địa chỉ / đa thiết bị</h3>
+                <span id="cloud-role-badge" class="status-badge expired">Chưa kết nối tài khoản chính</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+                Gắn <strong>GitHub Gist</strong> làm kho dữ liệu trung tâm để mọi địa chỉ web, máy tính hay điện thoại khác khi đăng nhập đúng <strong>Mật khẩu Giáo viên</strong> đều có thể tải về và cập nhật bài tương tác trực tiếp vào tài khoản chính.
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label" for="setting-gist-id">GitHub Gist ID (Kho dữ liệu trung tâm)</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="text" id="setting-gist-id" class="form-control" placeholder="Ví dụ: a1b2c3d4e5f67890..." autocomplete="off" />
+                    <button type="button" id="auto-create-gist-btn" class="btn btn-sm" style="white-space: nowrap;" title="Tự động tạo Gist mới từ Token">✨ Tạo mới</button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 8px;">
+                  <label class="form-label" for="setting-gist-token">GitHub Personal Access Token (quyền gist)</label>
+                  <input type="password" id="setting-gist-token" class="form-control" placeholder="ghp_... hoặc github_pat_..." autocomplete="off" />
+                </div>
+              </div>
+
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-main); margin: 6px 0 12px; cursor: pointer; font-weight: 500;">
+                <input type="checkbox" id="setting-allow-cross-origin-write" checked style="width: 16px; height: 16px; accent-color: var(--brand-teal);" />
+                <span>Cho phép các địa chỉ web / thiết bị khác tự động mở quyền cập nhật tài khoản chính sau khi xác thực Mật khẩu Giáo viên (Token được mã hóa an toàn bằng Mật khẩu GV).</span>
+              </label>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                <button type="button" id="save-cloud-sync-btn" class="btn btn-primary btn-sm">☁️ Lưu &amp; Đẩy lên Tài khoản chính</button>
+                <button type="button" id="pull-cloud-sync-btn" class="btn btn-sm">🔄 Tải bản mới nhất từ Tài khoản chính</button>
+                <button type="button" id="copy-student-web-link-btn" class="btn btn-sm">🔗 Copy link cho Học sinh</button>
+              </div>
+
+              <div id="teacher-combined-code-box" class="hidden" style="margin-top: 12px; padding: 10px 12px; background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="font-size: 0.82rem; color: var(--text-main);">
+                  <strong>Mã vào lớp kèm đồng bộ (cho HS mở trực tiếp tên miền gốc):</strong>
+                  <code id="teacher-combined-code-text" style="display: inline-block; margin-left: 4px; padding: 2px 6px; background: #ffffff; border: 1px solid #99f6e4; border-radius: 4px; font-weight: 700; color: var(--brand-teal-hover);"></code>
+                </div>
+                <button type="button" id="copy-combined-student-code-btn" class="btn btn-sm">📋 Copy mã lớp đồng bộ</button>
+              </div>
+
+              <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-light); display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);">Kết nối nhanh từ địa chỉ khác:</span>
+                <button type="button" id="copy-teacher-sync-link-btn" class="btn btn-sm">🔑 Copy Link quản trị đa thiết bị</button>
+                <button type="button" id="copy-sync-key-btn" class="btn btn-sm">📋 Copy Mã kết nối</button>
+                <button type="button" id="toggle-import-sync-key-btn" class="btn btn-sm">📥 Nhập Mã kết nối từ máy khác</button>
+              </div>
+
+              <div id="import-sync-key-box" class="hidden" style="margin-top: 10px; padding: 12px; background: #f8fafc; border: 1px solid var(--border-light); border-radius: 8px;">
+                <label class="form-label" for="import-sync-key-input" style="font-size: 0.84rem;">Dán Mã kết nối tài khoản chính (CHEMLAB-SYNC:...) từ địa chỉ gốc:</label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <input type="text" id="import-sync-key-input" class="form-control" placeholder="CHEMLAB-SYNC:..." autocomplete="off" />
+                  <button type="button" id="apply-sync-key-btn" class="btn btn-primary btn-sm">Kết nối ngay</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+              <button type="button" id="export-bundled-html-btn" class="btn btn-primary" style="min-height: 46px; padding: 0 20px;">
+                📦 Xuất tệp index.html trọn gói (Chạy Offline &amp; Đăng lên Web)
+              </button>
+              <button type="button" id="export-backup-json-btn" class="btn btn-sm">💾 Xuất sao lưu (.json)</button>
+              <button type="button" id="import-backup-json-btn" class="btn btn-sm">📂 Khôi phục từ (.json)</button>
+              <input type="file" id="import-json-file-input" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Khối 2: Cài đặt Logo Giáo viên -->
+          <div class="panel-card">
+            <h2 class="panel-title">Cài đặt Logo Giáo viên</h2>
+            <p class="panel-subtitle">Tải lên ảnh logo cá nhân (.jpg, .png, .webp) để hiển thị đồng bộ trên trang đăng nhập chính và thanh tiêu đề Học sinh/Giáo viên.</p>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+              <div class="brand-logo-wrap" style="margin: 0; width: 116px; height: 116px;" data-brand-logo="116"></div>
+              <input type="file" id="logo-file-input" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" />
+              <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <button type="button" id="settings-select-logo-btn" class="btn btn-primary btn-sm">🖼️ Chọn ảnh logo từ máy</button>
+                  <button type="button" id="settings-clear-logo-btn" class="btn btn-sm btn-danger">🗑️ Khôi phục logo mặc định</button>
+                </div>
+                <p id="logo-status-hint" style="font-size: 0.84rem; color: var(--text-muted);">
+                  Đang kiểm tra trạng thái ảnh logo...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối 3: Tạo mã QR truy cập cho Học sinh & Danh sách lớp -->
+          <div class="panel-card">
+            <h2 class="panel-title">Tạo mã QR truy cập cho Học sinh</h2>
+            <p class="panel-subtitle">Học sinh quét mã QR sẽ tự động xác thực và được phân quyền vào đúng khối lớp Hóa học trong thời gian hiệu lực.</p>
+
+            <div class="two-col-grid">
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="setting-student-code">Mã đăng nhập cấp cho Học sinh</label>
+                  <input type="text" id="setting-student-code" class="form-control" placeholder="Ví dụ: HOA2026" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="setting-class-list">Danh sách lớp học (cách nhau bằng dấu phẩy)</label>
+                  <input type="text" id="setting-class-list" class="form-control" placeholder="10A1, 10A2, 11A1, 12A1..." />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="setting-qr-grade">Phạm vi khối lớp của mã QR</label>
+                  <select id="setting-qr-grade" class="form-control">
+                    <option value="">Tất cả khối (Học sinh chọn lớp sau khi quét)</option>
+                    <option value="10">Khóa riêng cho Khối 10 (Chỉ vào Hóa 10)</option>
+                    <option value="11">Khóa riêng cho Khối 11 (Chỉ vào Hóa 11)</option>
+                    <option value="12">Khóa riêng cho Khối 12 (Chỉ vào Hóa 12)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Thời hạn hiệu lực của mã QR</label>
+                  <div class="duration-chips" id="duration-chips">
+                    <button type="button" class="chip-btn" data-minutes="15">15 phút</button>
+                    <button type="button" class="chip-btn active" data-minutes="45">45 phút (1 tiết)</button>
+                    <button type="button" class="chip-btn" data-minutes="1440">24 giờ</button>
+                    <button type="button" class="chip-btn" data-minutes="10080">7 ngày</button>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="number" id="custom-minutes-input" class="form-control" min="1" max="43200" value="45" style="max-width: 140px;" />
+                    <span style="font-size: 0.9rem; color: var(--text-secondary);">phút kể từ lúc tạo</span>
+                  </div>
+                </div>
+
+                <button type="button" id="generate-qr-btn" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                  Tạo mã QR &amp; Lưu cấu hình lớp
+                </button>
+              </div>
+
+              <div class="qr-preview-box">
+                <span id="qr-status-badge" class="status-badge expired">Chưa kích hoạt mã QR</span>
+                <div id="qr-code-target">
+                  <span style="font-size: 0.85rem; color: var(--text-muted); padding: 12px;">Nhấn "Tạo mã QR" để hiển thị mã quét</span>
+                </div>
+                <div>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">Thời gian hiệu lực còn lại</div>
+                  <div id="qr-countdown-display" class="countdown-text">--:--</div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; width: 100%; justify-content: center;">
+                  <button type="button" id="download-qr-btn" class="btn btn-sm" disabled>⬇️ Tải ảnh QR (PNG)</button>
+                  <button type="button" id="copy-qr-link-btn" class="btn btn-sm" disabled>🔗 Sao chép link</button>
+                  <button type="button" id="test-qr-scan-btn" class="btn btn-sm btn-primary" disabled>📱 Thử nghiệm HS quét mã QR</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối 4: Cập nhật mật khẩu Giáo viên -->
+          <div class="panel-card">
+            <h2 class="panel-title">Cập nhật mật khẩu Giáo viên</h2>
+            <p class="panel-subtitle">Đổi mật khẩu quản trị hệ thống và lưu vĩnh viễn.</p>
+
+            <form id="change-password-form" style="max-width: 480px;">
+              <div class="form-group">
+                <label class="form-label" for="old-teacher-pass">Mật khẩu hiện tại</label>
+                <input type="password" id="old-teacher-pass" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new-teacher-pass">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                <input type="password" id="new-teacher-pass" class="form-control" minlength="6" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm-teacher-pass">Nhập lại mật khẩu mới</label>
+                <input type="password" id="confirm-teacher-pass" class="form-control" minlength="6" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Lưu mật khẩu mới</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. HỘP THOẠI CHỈNH SỬA BÀI TƯƠNG TÁC TRỰC TIẾP TRÊN WEB ==================== -->
+  <div id="edit-material-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <h2 id="edit-modal-title" class="modal-title">Chỉnh sửa bài tương tác trực tiếp trên Web</h2>
+        <button type="button" id="close-edit-modal-btn" class="close-icon-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="edit-material-form">
+        <input type="hidden" id="edit-material-id" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label" for="edit-category">Phân loại</label>
+            <select id="edit-category" class="form-control">
+              <option value="lesson">Bài học Hóa học</option>
+              <option value="exercise">Bài tập Hóa học</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-grade">Khối lớp</label>
+            <select id="edit-grade" class="form-control">
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-title">Tiêu đề bài tương tác</label>
+          <input type="text" id="edit-title" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edit-desc">Mô tả ngắn gọn</label>
+          <textarea id="edit-desc" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+            <label class="form-label" for="edit-raw-code" style="margin-bottom: 0;">Mã HTML / Đường dẫn nhúng (Chỉnh sửa trực tiếp)</label>
+            <button type="button" id="edit-replace-file-btn" class="btn btn-sm">📂 Thay bằng tệp .html mới</button>
+            <input type="file" id="edit-file-input" accept=".html,.htm" class="hidden" />
+          </div>
+          <textarea id="edit-raw-code" class="form-control code-editor-area" rows="11" required></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+          <button type="button" id="edit-preview-btn" class="btn">👁️ Xem trước</button>
+          <button type="button" id="cancel-edit-modal-btn" class="btn">Hủy</button>
+          <button type="submit" class="btn btn-primary">💾 Lưu thay đổi trên Web</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 5. CỬA SỔ TRÌNH CHIẾU BÀI TƯƠNG TÁC ==================== -->
+  <div id="viewer-modal" class="viewer-modal hidden" role="dialog" aria-modal="true">
+    <div class="viewer-shell">
+      <div class="viewer-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="viewer-badge" class="topbar-badge">Hóa 10</span>
+          <strong id="viewer-title">Tiêu đề bài tương tác</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" id="viewer-fullscreen-btn" class="btn btn-sm" style="background: #1e293b; color: #fff; border-color: #334155;">⛶ Toàn màn hình</button>
+          <button type="button" id="viewer-close-btn" class="btn btn-sm btn-danger">✕ Đóng bài</button>
+        </div>
+      </div>
+      <iframe id="viewer-iframe" class="viewer-iframe" title="Nội dung tương tác"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 1. KIẾN TRÚC LƯU TRỮ BỀN VỮNG ĐA TẦNG ==================== */
+      const DB_NAME = "ChemLabEdu_DurableDB";
+      const DB_VERSION = 1;
+      const STORE_MATERIALS = "materials";
+      const STORE_SETTINGS = "settings";
+
+      const STORAGE_KEYS = {
+        TEACHER_PASS: "chemlab_teacher_password_v9",
+        STUDENT_CODE: "chemlab_student_access_code_v9",
+        CLASS_LIST: "chemlab_class_list_v9",
+        ACTIVE_QR: "chemlab_active_qr_session_v9",
+        MATERIALS: "chemlab_materials_list_v9",
+        DELETED_IDS: "chemlab_deleted_ids_v9",
+        CUSTOM_LOGO: "chemlab_custom_logo_v9",
+        GIST_ID: "chemlab_cloud_gist_id_v9",
+        GIST_RAW_URL: "chemlab_cloud_gist_raw_url_v9",
+        PRIVATE_GIST_TOKEN: "chemlab_private_gist_token_v9",
+        ENCRYPTED_GIST_TOKEN: "chemlab_encrypted_gist_token_v9",
+        ALLOW_CROSS_ORIGIN_WRITE: "chemlab_allow_cross_origin_write_v9",
+        SETTINGS_UPDATED_AT: "chemlab_settings_updated_at_v9"
+      };
+// ... existing code ... -->
+        if (roleBadge) {
+          if (!gistId) {
+            roleBadge.className = "status-badge expired";
+            roleBadge.textContent = "Chưa gắn Gist trung tâm";
+          } else if (hasWriteToken) {
+            roleBadge.className = "status-badge valid";
+            roleBadge.textContent = "✓ Quyền cập nhật tài khoản chính";
+          } else {
+            roleBadge.className = "status-badge expired";
+            roleBadge.textContent = "🔒 Chỉ đọc (Cần nhập Token hoặc Mã kết nối)";
+          }
+        }
+
+        const combinedBox = document.getElementById("teacher-combined-code-box");
+        const combinedText = document.getElementById("teacher-combined-code-text");
+        if (combinedBox && combinedText) {
+          if (gistId) {
+            combinedBox.classList.remove("hidden");
+            combinedText.textContent = `${getStudentAccessCode()}#${gistId}`;
+          } else {
+            combinedBox.classList.add("hidden");
+          }
+        }
+
+        updateLoginCloudStatusUI();
+
+        if (!cloudPill) return;
+// ... existing code ... -->
+      async function pullStateFromCloudGist(silent = true) {
+        let gistId = getCloudGistId();
+        try {
+          const searchParams = new URLSearchParams(window.location.search);
+          const hashStr = window.location.hash && window.location.hash.includes("=")
+            ? window.location.hash.replace(/^#/, "")
+            : "";
+          const hashParams = new URLSearchParams(hashStr);
+          const urlGist = searchParams.get("gist") || hashParams.get("gist");
+          const urlSync = searchParams.get("sync") || hashParams.get("sync");
+          if (urlGist) {
+            gistId = urlGist.trim();
+            safeLocalSet(STORAGE_KEYS.GIST_ID, gistId);
+          }
+          if (urlSync && urlSync.startsWith("ENC1:")) {
+            safeLocalSet(STORAGE_KEYS.ENCRYPTED_GIST_TOKEN, urlSync.trim());
+          }
+        } catch (_) {}
+
+        if (!gistId) return null;
+
+        let remotePayload = null;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5500);
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}?t=${Date.now()}`, {
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const filesObj = (data && data.files) || {};
+            let fileObj = filesObj["chemlab-edu-data.json"];
+            if (!fileObj) {
+              const allFiles = Object.values(filesObj);
+              fileObj = allFiles.find((f) => f && f.filename && f.filename.endsWith(".json")) || allFiles[0];
+            }
+            if (fileObj) {
+              if (fileObj.raw_url) {
+                safeLocalSet(STORAGE_KEYS.GIST_RAW_URL, fileObj.raw_url);
+              }
+              if (fileObj.truncated && fileObj.raw_url) {
+                const rawRes = await fetch(`${fileObj.raw_url}?t=${Date.now()}`);
+                if (rawRes.ok) remotePayload = await rawRes.json();
+              } else if (fileObj.content) {
+                remotePayload = JSON.parse(fileObj.content);
+              }
+            }
+          }
+        } catch (_) {}
+
+        // Dự phòng khi mạng Wi-Fi trường học chạm giới hạn API của GitHub: tải trực tiếp qua raw_url
+        if (!remotePayload) {
+          const cachedRawUrl = (safeLocalGet(STORAGE_KEYS.GIST_RAW_URL) || "").trim();
+          if (cachedRawUrl && cachedRawUrl.includes(gistId)) {
+            try {
+              const rawRes = await fetch(`${cachedRawUrl}?t=${Date.now()}`);
+              if (rawRes.ok) remotePayload = await rawRes.json();
+            } catch (_) {}
+          }
+        }
+
+        if (!remotePayload || typeof remotePayload !== "object") return null;
+        remotePayload.gistId = gistId;
+        if (!silent) showToast("Đã tải dữ liệu mới nhất từ Tài khoản chính!");
+        return remotePayload;
+      }
+// ... existing code ... -->
+      /* ==================== CẤU HÌNH ĐỒNG BỘ TRỰC TUYẾN ĐA ĐỊA CHỈ ==================== */
+      document.getElementById("setting-gist-id").addEventListener("change", (e) => {
+        safeLocalSet(STORAGE_KEYS.GIST_ID, e.target.value.trim());
+        updateCloudStatusPill();
+      });
+
+      document.getElementById("setting-gist-token").addEventListener("change", (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          safeLocalSet(STORAGE_KEYS.PRIVATE_GIST_TOKEN, val);
+          updateCloudStatusPill();
+        }
+      });
+
+      document.getElementById("copy-combined-student-code-btn").addEventListener("click", () => {
+        const gistId = getCloudGistId();
+        if (!gistId) return;
+        copyTextSafely(
+          `${getStudentAccessCode()}#${gistId}`,
+          "Đã sao chép Mã vào lớp kèm đồng bộ! Học sinh nhập mã này trên bất kỳ thiết bị nào cũng sẽ tải được bài mới."
+        );
+      });
+
+      document.getElementById("auto-create-gist-btn").addEventListener("click", async () => {
+// ... existing code ... -->
+      function updateLoginCloudStatusUI() {
+        const statusBar = document.getElementById("login-cloud-status-bar");
+        const toggleBtn = document.getElementById("toggle-student-cloud-connect-btn");
+        if (!statusBar || !toggleBtn) return;
+        const gistId = getCloudGistId();
+        if (gistId) {
+          statusBar.innerHTML = `<span style="color: var(--status-valid); font-weight: 600;">☁️ Đã liên kết kho học liệu trực tuyến của Giáo viên</span>`;
+          toggleBtn.textContent = "🔄 Đổi liên kết / Gist ID kho bài Giáo viên";
+        } else {
+          statusBar.textContent = "💻 Chế độ dữ liệu cục bộ trên thiết bị";
+          toggleBtn.textContent = "🔗 Kết nối kho bài trực tuyến của Giáo viên";
+        }
+      }
+
+      function extractGistIdFromUserInput(rawInput) {
+        const val = String(rawInput || "").trim();
+        if (!val) return "";
+        if (val.startsWith("CHEMLAB-SYNC:")) {
+          try {
+            const parsed = JSON.parse(decodeUTF8Base64(val.slice("CHEMLAB-SYNC:".length)));
+            return parsed && parsed.g ? String(parsed.g).trim() : "";
+          } catch (_) {
+            return "";
+          }
+        }
+        if (val.includes("gist=")) {
+          try {
+            const u = new URL(val, window.location.origin);
+            return (u.searchParams.get("gist") || "").trim();
+          } catch (_) {
+            const m = val.match(/[?&#]gist=([a-zA-Z0-9]+)/);
+            return m ? m[1] : "";
+          }
+        }
+        const cleanHex = val.replace(/[^a-fA-F0-9]/g, "");
+        return cleanHex.length >= 20 ? cleanHex : "";
+      }
+
+      document.getElementById("toggle-student-cloud-connect-btn").addEventListener("click", () => {
+        const panel = document.getElementById("student-cloud-connect-panel");
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden")) {
+          const inp = document.getElementById("student-gist-connect-input");
+          inp.value = getCloudGistId();
+          inp.focus();
+        }
+      });
+
+      document.getElementById("apply-student-cloud-connect-btn").addEventListener("click", async () => {
+        const raw = document.getElementById("student-gist-connect-input").value;
+        const extracted = extractGistIdFromUserInput(raw);
+        if (!extracted) {
+          showToast("Không nhận diện được Gist ID hợp lệ từ nội dung bạn dán.");
+          return;
+        }
+        const btn = document.getElementById("apply-student-cloud-connect-btn");
+        btn.disabled = true;
+        btn.textContent = "Đang tải...";
+        try {
+          safeLocalSet(STORAGE_KEYS.GIST_ID, extracted);
+          const ok = await refreshFromMainAccount(false);
+          updateLoginCloudStatusUI();
+          if (ok) {
+            document.getElementById("student-cloud-connect-panel").classList.add("hidden");
+            showToast(`Đã kết nối thành công kho học liệu của Giáo viên (${state.materials.length} bài)!`);
+          } else {
+            showToast("Không tải được dữ liệu từ Gist ID này. Vui lòng kiểm tra lại.");
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Kết nối";
+        }
+      });
+
+      document.getElementById("student-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        studentLoginAlert.classList.add("hidden");
+
+        let inputCode = document.getElementById("student-code-input").value.trim();
+        // Hỗ trợ cú pháp mã lớp đồng bộ nhanh: MÃ_LỚP#GIST_ID
+        if (inputCode.includes("#")) {
+          const hashIdx = inputCode.indexOf("#");
+          const codePart = inputCode.slice(0, hashIdx).trim();
+          const gistPart = extractGistIdFromUserInput(inputCode.slice(hashIdx + 1));
+          if (gistPart) {
+            safeLocalSet(STORAGE_KEYS.GIST_ID, gistPart);
+            updateLoginCloudStatusUI();
+          }
+          inputCode = codePart;
+        }
+
+        const selectedClass = studentClassSelect.value === "__other__"
+          ? studentCustomClassInput.value.trim()
+          : studentClassSelect.value;
+
+        if (!selectedClass) {
+          studentLoginAlert.textContent = "Vui lòng chọn hoặc nhập tên lớp của bạn.";
+          studentLoginAlert.classList.remove("hidden");
+          return;
+        }
+
+        const detectedGrade = extractGradeFromClass(selectedClass);
+        if (!detectedGrade) {
+          studentLoginAlert.textContent = "Tên lớp phải bao gồm khối lớp 10, 11 hoặc 12 (ví dụ: 10A5, 11A2, 12A1) để hệ thống phân quyền chính xác.";
+          studentLoginAlert.classList.remove("hidden");
+          return;
+        }
+
+        const submitBtn = document.getElementById("student-login-submit-btn");
+        if (getCloudGistId() && submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Đang tải bài mới từ Giáo viên...";
+          try {
+            await refreshFromMainAccount(false);
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Vào học Hóa học";
+          }
+        }
+
+        const expectedCode = getStudentAccessCode();
+        if (!inputCode || inputCode.toUpperCase() !== expectedCode.toUpperCase()) {
+          studentLoginAlert.textContent = "Mã truy cập lớp học không đúng. Vui lòng kiểm tra lại hoặc liên hệ giáo viên.";
+          studentLoginAlert.classList.remove("hidden");
+          return;
+        }
+
+        const name = document.getElementById("student-name-input").value.trim();
+        enterStudentPortal(name || "Học sinh", selectedClass, detectedGrade, null);
+      });
+
+      document.getElementById("teacher-login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        teacherLoginAlert.classList.add("hidden");
+
+        const enteredPass = teacherPassInput.value;
+        if (enteredPass !== getTeacherPassword()) {
+          teacherLoginAlert.textContent = "Mật khẩu giáo viên không chính xác.";
+          teacherLoginAlert.classList.remove("hidden");
+          return;
+        }
+
+        // Tự động mở khóa quyền cập nhật tài khoản chính trên địa chỉ/thiết bị mới bằng Mật khẩu GV
+        const unlockedNow = tryUnlockCloudTokenWithPassword(enteredPass);
+
+        closeTeacherModal();
+        await enterTeacherPortal(unlockedNow);
+      });
+
+      function validateAndProcessQRParams(queryString) {
+        const params = new URLSearchParams(queryString);
+        const code = params.get("code");
+        const exp = Number(params.get("exp"));
+        const sig = params.get("sig");
+        const qrGrade = params.get("grade") || "";
+
+        if (!code || !exp || !sig) return false;
+
+        if (qrGrade && !["10", "11", "12"].includes(qrGrade)) {
+          studentLoginAlert.textContent = "Liên kết mã QR chứa thông tin khối lớp không hợp lệ.";
+          studentLoginAlert.classList.remove("hidden");
+          return false;
+        }
+
+        const expectedSig = createSignature(code, exp, qrGrade);
+        if (sig !== expectedSig) {
+          studentLoginAlert.textContent = "Liên kết mã QR không hợp lệ hoặc đã bị thay đổi.";
+          studentLoginAlert.classList.remove("hidden");
+          return false;
+        }
+
+        if (Date.now() > exp) {
+          studentLoginAlert.textContent = "Mã QR này đã hết thời hạn truy cập. Vui lòng xin mã QR mới từ giáo viên.";
+          studentLoginAlert.classList.remove("hidden");
+          return false;
+        }
+
+        document.getElementById("student-code-input").value = code;
+
+        if (qrGrade) {
+          enterStudentPortal("Học sinh (Quét QR)", `Khối ${qrGrade}`, qrGrade, exp);
+          showToast(`Đã xác thực mã QR — Chỉ mở quyền Hóa ${qrGrade}!`);
+          return true;
+        }
+
+        switchScreen("login");
+        openQrClassModal(exp);
+        return true;
+      }
+
+      /* ==================== 3. PHÂN HỆ HỌC SINH (PHÂN QUYỀN KHỐI LỚP -> CHỌN BÀI HỌC / BÀI TẬP -> VÀO LÀM) ==================== */
+      function enterStudentPortal(studentName, studentClass, allowedGrade, qrExpiresAt) {
+        state.role = "student";
+        state.studentName = studentName;
+        state.studentClass = studentClass;
+        state.studentAllowedGrade = allowedGrade;
+        state.studentGrade = null;
+        state.studentCategory = null;
+        state.studentQrExp = qrExpiresAt;
+
+        const classLabel = studentClass.toLowerCase().startsWith("khối")
+          ? studentClass
+          : `Lớp ${studentClass}`;
+        document.getElementById("student-badge").textContent = `${studentName} • ${classLabel}`;
+
+        const hasCloud = Boolean(getCloudGistId());
+        const stCloudPill = document.getElementById("student-cloud-pill");
+        const stRefreshBtn = document.getElementById("student-refresh-cloud-btn");
+        if (stCloudPill) stCloudPill.classList.toggle("hidden", !hasCloud);
+        if (stRefreshBtn) stRefreshBtn.classList.toggle("hidden", !hasCloud);
+
+        switchScreen("student");
+        renderStudentView();
+// ... existing code ... -->
+      document.getElementById("student-materials-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-open-id]");
+        if (btn) openMaterialById(btn.dataset.openId);
+      });
+
+      document.getElementById("student-refresh-cloud-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("student-refresh-cloud-btn");
+        btn.disabled = true;
+        btn.textContent = "↻ Đang tải...";
+        try {
+          const ok = await refreshFromMainAccount(false);
+          renderStudentView();
+          if (ok) {
+            showToast("Đã cập nhật bài học & bài tập mới nhất từ Giáo viên!");
+          } else {
+            showToast("Không thể kết nối máy chủ đồng bộ lúc này.");
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🔄 Bài mới";
+        }
+      });
+
+      document.getElementById("student-logout-btn").addEventListener("click", () => {
+// ... existing code ... -->
+      /* ==================== KHỞI TẠO HỆ THỐNG ==================== */
+      async function initApp() {
+        await hydrateDurableState();
+        populateStudentClassSelect();
+        updateLoginCloudStatusUI();
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("admin") === "1") {
+            openTeacherModal();
+            return;
+          }
+          validateAndProcessQRParams(window.location.search);
+        } catch (_) {}
+      }
